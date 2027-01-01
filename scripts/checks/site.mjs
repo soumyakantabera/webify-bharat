@@ -80,6 +80,8 @@ await Promise.all([1440, 390].flatMap((width) => Array.from({ length: Math.min(T
     at = `${path} at ${width}`;
     await page.goto(url + path);
     await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
+    /* Sections drawn late change height, which moves text between reading its place and taking the picture. */
+    await page.addStyleTag({ content: "* { content-visibility: visible !important; }" });
     await settle(page);
     const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
     if (over > 0) found.overflow.push(`${at} by ${over}px`);
