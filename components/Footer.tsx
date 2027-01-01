@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Photo } from "@/components/site/Photo";
 import { Mark } from "@/components/site/Mark";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { TRADEMARK_DISCLAIMER } from "@/lib/logos";
@@ -20,6 +21,7 @@ export default function Footer({ cta }: { cta?: CtaBand }) {
   return (
     <>
       <section className="nx-close tone-blue" data-wa-zone="pre-footer" aria-labelledby="cta-band-title">
+        <div className="nx-close-photo" aria-hidden="true"><Photo id="IMG-BL05" alt="" sizes="(min-width: 900px) 50vw, 100vw" /></div>
         <div className="nx-wrap nx-close-row">
           <h2 id="cta-band-title">{cta?.title ?? "Tell us how your business runs today."}</h2>
           <div className="nx-close-act">

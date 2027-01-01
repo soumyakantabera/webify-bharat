@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { Prototypes } from "@/components/site/Prototypes";
+import { Systems } from "@/components/proto";
 import { Section, Steps } from "@/components/site/sections";
 import { PageHero } from "@/components/tiles";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
@@ -20,7 +20,9 @@ export default function PrototypesPage() {
         sub="Three sample systems you can try right here. We rebuild the closest one around your business, in your brand."
         cta={<WhatsAppCTA message={WA_MSG.prototypes} context="hero" label="Ask for a walkthrough" />}
       />
-      <Prototypes />
+      <Section id="try" title="Be the customer. Then be the owner." tone="navy" lead="Everything here works. Names, prices and orders are samples, and no money moves.">
+        <Systems />
+      </Section>
       <Section id="more" title="Or ask for one closer to your trade">
         <ul className="nx-services nx-asks">
           {publishedPrototypes.map((p) => (

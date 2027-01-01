@@ -5,6 +5,7 @@ import { featureRows, getStage, limitRows, stages, type FeatureCell, type StageS
 import { asset } from "@/lib/asset";
 import { getLogo } from "@/lib/logos";
 import { gstNote } from "@/lib/site";
+import { AppWindow, ClipboardCheck, Flag, ListChecks, MessageCircle } from "lucide-react";
 import { services, tradeGroups } from "@/lib/services";
 import { waTier } from "@/lib/wa";
 
@@ -77,19 +78,19 @@ export function TradeCards() {
   );
 }
 
-const STEPS = [
-  ["Say hello", "Message us on WhatsApp. A real person replies within a few hours."],
-  ["See a prototype", "We walk you through the one closest to your business."],
-  ["Approve the scope", "What we'll build, the setup fee and the monthly price, in writing."],
-  ["Review the build", "You get a private preview. Nothing goes live without your OK."],
-  ["Go live", "We train your team, then run and improve the system every month."],
+const STEPS: [typeof Flag, string, string][] = [
+  [MessageCircle, "Say hello", "Message us on WhatsApp. A real person replies within a few hours."],
+  [AppWindow, "See a prototype", "We walk you through the one closest to your business."],
+  [ClipboardCheck, "Approve the scope", "What we'll build, the setup fee and the monthly price, in writing."],
+  [ListChecks, "Review the build", "You get a private preview. Nothing goes live without your OK."],
+  [Flag, "Go live", "We train your team, then run and improve the system every month."],
 ];
 
 export function Steps() {
   return (
     <ol className="nx-steps">
-      {STEPS.map(([name, text]) => (
-        <li key={name}><h3>{name}</h3><p>{text}</p></li>
+      {STEPS.map(([I, name, text]) => (
+        <li key={name}><I size={34} strokeWidth={1.5} aria-hidden="true" /><h3>{name}</h3><p>{text}</p></li>
       ))}
     </ol>
   );

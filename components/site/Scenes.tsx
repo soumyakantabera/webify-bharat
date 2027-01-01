@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Lock, Navigation, Search } from "lucide-react";
+import { ArrowUpRight, Check, Globe, LayoutDashboard, Lock, Megaphone, Navigation, Search, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import { area, curveMonotoneX, line } from "d3-shape";
 import { LogoChip } from "@/components/LogoChip";
@@ -107,6 +107,8 @@ function Marketing() {
   );
 }
 
+const MARK = { website: Globe, orders: ShoppingBag, system: LayoutDashboard, marketing: Megaphone } as Record<string, typeof Globe>;
+
 const SCENE = { website: Site, orders: Orders, system: System, marketing: Marketing } as Record<string, () => React.JSX.Element>;
 
 export function ServiceScenes() {
@@ -114,9 +116,11 @@ export function ServiceScenes() {
     <ul className="sc-grid">
       {services.map((s) => {
         const Scene = SCENE[s.slug];
+        const I = MARK[s.slug];
         return (
           <li key={s.slug} className={`sc is-${s.slug}`}>
             <div className="sc-copy">
+              <I className="sc-mark" size={48} strokeWidth={1.4} aria-hidden="true" />
               <h3><Link href={s.href}>{s.name}<ArrowUpRight size={22} strokeWidth={2} aria-hidden="true" /></Link></h3>
               <p>{s.line}</p>
               <p className="sc-price"><strong>{s.price}</strong> a month</p>

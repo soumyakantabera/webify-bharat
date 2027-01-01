@@ -1,16 +1,19 @@
 # Project rules
-- Source of truth for copy, prices and business decisions: content-plan.md. Its design sections (§6 theme, §6.12 mascot, §7–8 header/footer, §17 brand assets) are replaced by the "Navy theme" rules below.
+- Source of truth for copy, prices and business decisions: content-plan.md. Its design sections (§6 theme, §6.12 mascot, §7–8 header/footer, §17 brand assets) are replaced by `DESIGN.md`.
 - Never invent numbers, stats, testimonials or client names. Placeholders stay hidden (published:false).
-- Navy theme, five colours with fixed jobs: navy (ground), blue (action, main series), green (paid, done), ochre (waiting, second series), brick (cost, loss). White and mist sections between. Tokens are in `app/globals.css`; `app/theme.css` loads last. `app/glass.css` loads after it. Dark sections use soft light (radial gradients in navy, blue, green) with frosted-glass panels on top. No stripes, slanted bands or line textures: the owner rejected them. Corners 10–18px, hairline borders.
+- **Design rules are in `DESIGN.md`. Read it before any visual change and update it in the same commit.** In short: light pages; navy and blue are the only surface colours; green, ochre and brick only inside data; no borders on tiles or slabs, no box in a box, no shadows; white line icons only on navy, blue or photos; lists stay open. `/` and `/prototypes` are the finished examples. `app/clear.css` and `app/proto.css` load last.
+- The work is split into phases in `PLAN.md`. Do one phase at a time and stop for the owner's yes after each. Start one with `/phase N`.
+- Work on `redesign/clear`. Never push to `main`: that publishes the site.
 - Graphics are working views or charts with real sample content, never grey placeholder bars (see `components/site/views.tsx`, `Scenes.tsx`, `Flow.tsx`, `blocks.tsx`, `Trades.tsx`, `CostChart.tsx`). Chart colours are the `--s1`…`--s5` tokens, which switch on dark glass. Flows use d3-sankey. India map: `lib/india-map.ts`, built by `scripts/brand/build_map.py` (MapSVG, CC BY 4.0, keep the credit). Text stays HTML so it is readable on phones. No decorative illustration.
 - Lead with four services (`lib/services.ts`): website, online orders and payments, business system, marketing. Prices come from `lib/offers.ts`.
 - New pages are built from `components/site/*` and `nx-*` classes. Older pages still use the previous markup and should move over.
-- No mascot, no Hinglish lines, no staged photos on new pages. Show working prototypes (`components/site/Prototypes.tsx`) and label sample data as sample.
+- No mascot, no Hinglish lines. Photos come from `lib/photos.ts` through `components/site/Photo.tsx`, never `public/images/real` (old logo painted in). They show kinds of business, not clients.
+- Sample systems are in `components/proto`; their rules are in `PROTOTYPES.md`. Money rules live in `components/proto/logic`, never in a screen. Label sample data as sample.
 - Every CTA uses waLink() with the page-specific message (§4.2). Messages live in `lib/wa.ts`.
-- Fonts: Archivo (headings) / IBM Plex Sans (text) / JetBrains Mono (older pages only), in `app/fonts.ts`. ₹ comes from small companion files.
-- No drop shadows (box-shadow, drop-shadow, text-shadow) — flat surfaces with hairline borders. Use icons (`<Icon>`, `<Arw>`, all Lucide, one colour) instead of text symbols or emoji. No small label above section headings.
+- Fonts: Stack Sans Notch for headings (`--font-display`), Sora for everything else (`--font-body`), in `app/fonts.ts`.
+- No drop shadows (box-shadow, drop-shadow, text-shadow). Use icons (`<Icon>`, `<Arw>`, all Lucide) instead of text symbols or emoji. No small label above section headings.
 - Diagrams and sample screens use example business names from `lib/examples.ts`, never "YOUR SHOP".
-- Run `npm run build` and `npm run lint` before finishing any task. Fix all errors.
+- Before finishing any task run `npm run lint`, `npm run build`, `npm run check -- /changed/pages/` and, if prototypes changed, `npm run check:prototypes`. Then `npm run shots -- /changed/pages/` and look at the pictures in `.shots/`. Fix what you find.
 - Commit at the end of each phase with message "Phase N: <summary>".
 - The site is hosted only on GitHub Pages: `npm run build` always writes a static export to `out/` under the `/webify-bharat` base path (no Vercel). Redirects are static stub pages (see `lib/redirects.ts`); always wrap public-file paths in `asset()`; absolute URLs come from `SITE_URL` in `lib/site-url.ts`.
 - Logo: a folded W (blue, navy, blue, ochre). On dark grounds use `<Mark onDark>` or the on-navy file.

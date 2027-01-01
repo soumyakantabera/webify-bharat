@@ -51,9 +51,9 @@
   --shadow-sticker: none;
 
   /* Type (repo fonts) */
-  --font-display: var(--font-sora-rupee), var(--font-sora), Arial, Helvetica, sans-serif;
-  --font-body: var(--font-display);
-  --font-mono: var(--font-display);
+  --font-display: var(--font-notch), var(--font-sora), Arial, Helvetica, sans-serif;
+  --font-body: var(--font-sora-rupee), var(--font-sora), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-body);
 
   /* Layout */
   --header-h: 72px;

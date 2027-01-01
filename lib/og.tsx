@@ -25,7 +25,7 @@ let assets: Promise<{ display: Buffer; text: Buffer; logo: string }> | undefined
 function loadAssets() {
   assets ??= (async () => {
     const [display, text, mark] = await Promise.all([
-      readFile(join(root, "assets/og/sora-600.ttf")),
+      readFile(join(root, "assets/og/stack-sans-notch-600.ttf")),
       readFile(join(root, "assets/og/sora-400.ttf")),
       readFile(join(root, "public/brand/logo/webify-bharat-mono-white.svg"), "utf8"),
     ]);
@@ -50,7 +50,7 @@ export async function ogImage({ title: rawTitle, kicker, accent = "rani" }: OgIn
         <img src={a.logo} height={54} width={413} />
         <div style={{ display: "flex", flexDirection: "column" }}>
           {kicker ? <div style={{ display: "flex", fontSize: 30, color: "#F0B94A", marginBottom: 18 }}>{safe(kicker)}</div> : null}
-          <div style={{ display: "flex", fontWeight: 600, fontSize: size, lineHeight: 1.12, letterSpacing: -3 }}>{title}</div>
+          <div style={{ display: "flex", fontWeight: 600, fontSize: size, lineHeight: 1.12, letterSpacing: -2 }}>{title}</div>
         </div>
       </div>
     ),
