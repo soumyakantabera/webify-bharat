@@ -41,7 +41,7 @@ export function PayFlow() {
         id="pay" height={290} format={inr}
         label="UPI ₹38,400, cards ₹14,200, netbanking ₹4,100 go through Razorpay. Overseas cards ₹12,500 go through Stripe. ₹69,200 reaches your bank before gateway fees."
         nodes={[
-          { id: "u", name: "UPI", c: "s2" }, { id: "c", name: "Cards", c: "s1" }, { id: "n", name: "Netbanking", c: "s3" }, { id: "o", name: "Overseas cards", c: "s4" },
+          { id: "u", name: "UPI", c: "s2" }, { id: "c", name: "Cards", c: "s1" }, { id: "n", name: "Netbanking", c: "s3" }, { id: "o", name: "From abroad", c: "s4" },
           { id: "r", name: "Razorpay", c: "s1" }, { id: "s", name: "Stripe", c: "s4" }, { id: "b", name: "Your bank", c: "s2" },
         ]}
         links={[{ source: "u", target: "r", value: 38400 }, { source: "c", target: "r", value: 14200 }, { source: "n", target: "r", value: 4100 }, { source: "o", target: "s", value: 12500 }, { source: "r", target: "b", value: 56700 }, { source: "s", target: "b", value: 12500 }]}

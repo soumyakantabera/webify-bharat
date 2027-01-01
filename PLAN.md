@@ -10,7 +10,7 @@ Branch `redesign/clear`. It starts from the version the owner preferred (`21416f
 4. Say clearly that we do both consulting and implementation, customised, with a smooth rollout.
 5. Home page and prototypes first, then a yes from the owner, then the other pages.
 
-**Done:** colour system, buttons, home page, prototype screens. Phase 2 shared parts. Phase 3, services and pricing. Phase 4, industries and cities. **Next:** phase 5. Where a phase below says "navy or blue", the tile colours in `DESIGN.md` section 2 are allowed too.
+**Done:** colour system, buttons, home page, prototype screens. Phase 2 shared parts. Phase 3, services and pricing. Phase 4, industries and cities. Phase 5, marketing, strategy, integrations, solutions and systems (waiting for the owner's yes). **Next:** phase 6. Where a phase below says "navy or blue", the tile colours in `DESIGN.md` section 2 are allowed too.
 
 ## Where things stand
 
@@ -84,9 +84,9 @@ Added at the owner's request: every kind of business on equal footing (`KindFind
 
 **Done when** all prices match `lib/offers.ts` exactly and the estimator gives the same answers as before.
 
-## Phase 4: Industries and cities (built 1 January 2027, waiting for the owner's yes)
+## Phase 4: Industries and cities (done)
 
-Also added: a hotel sample for the map and AI answers, used on cities where tourism leads, and a city search. `Climb`, the old red boxes, is still on the `/systems/` part pages and goes in phase 5.
+Also added: a hotel sample for the map and AI answers, used on cities where tourism leads, and a city search.
 
 **Pages.** 8 under `/industries/`, 34 under `/cities/`.
 
@@ -98,7 +98,9 @@ Also added: a hotel sample for the map and AI answers, used on cities where tour
 
 **Done when** every industry page has one photo, one chart and one link to something that works.
 
-## Phase 5: Marketing, strategy, integrations, solutions, systems
+## Phase 5: Marketing, strategy, integrations, solutions, systems (built 1 January 2027, waiting for the owner's yes)
+
+Also added: a finder that turns a problem into one piece of advice with its price, a six-month roadmap sample, a launch checklist, a chart of hours spent by hand, and the matching working system on eight part pages. The old red boxes are gone.
 
 **Pages.** 6, 1, 1, 4 and 12.
 

@@ -1,137 +1,91 @@
-import Link from "next/link";
+import { Check, ReceiptText, Wrench } from "lucide-react";
 import type { Metadata } from "next";
-import { glossify } from "@/components/clarity/glossify";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { LogoChip } from "@/components/LogoChip";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { GlossaryChip } from "@/components/clarity";
+import { BuildRoutes } from "@/components/site/blocks";
 import { OrderPath } from "@/components/site/OrderPath";
-import { PageHero, SectionHead } from "@/components/tiles";
+import { Section } from "@/components/site/sections";
+import { PageHero } from "@/components/tiles";
 import { AccessView, BrandView, ConnectView } from "@/components/site/views";
-import { BUILD_ROUTES, WHITE_LABEL_LINE } from "@/lib/build-routes";
 import { getLogo, type Logo } from "@/lib/logos";
 import { pageMetadata } from "@/lib/page-seo";
 import { WA_MSG, waTool } from "@/lib/wa";
 
 export const metadata: Metadata = pageMetadata("integrations");
 
-const BY_JOB: { job: string; icon: string; ids: string[]; extra?: string[] }[] = [
-  { job: "Accounting", icon: "Receipt", ids: ["tally", "zoho", "odoo"], extra: ["Zoho Books"] },
-  { job: "CRM / ERP", icon: "Kanban", ids: ["zoho", "odoo", "erpnext"], extra: ["Microsoft Dynamics (on request)"] },
-  { job: "Office", icon: "Briefcase", ids: ["google-workspace", "microsoft-365"] },
-  { job: "Payments", icon: "CreditCard", ids: ["razorpay", "cashfree", "stripe"] },
-  { job: "Chat", icon: "ChatCircleDots", ids: ["whatsapp"] },
-  { job: "Shipping", icon: "Boat", ids: ["shiprocket"] },
+const ASK = waTool("Zoho / Tally / Odoo / Google / Microsoft");
+
+const BY_JOB: { job: string; what: string; icon: string; ids: string[]; extra?: string }[] = [
+  { job: "Accounting", what: "Bills and payments land in your books", icon: "Receipt", ids: ["tally", "zoho", "odoo"] },
+  { job: "CRM and ERP", what: "Customers, orders and stock in step", icon: "Kanban", ids: ["zoho", "odoo", "erpnext"], extra: "Microsoft Dynamics on request" },
+  { job: "Office", what: "Mail, files and sheets you already use", icon: "Briefcase", ids: ["google-workspace", "microsoft-365"] },
+  { job: "Payments", what: "Each payment matched to its order", icon: "CreditCard", ids: ["razorpay", "cashfree", "stripe"] },
+  { job: "Chat", what: "Orders and reminders on your number", icon: "ChatCircleDots", ids: ["whatsapp"] },
+  { job: "Shipping", what: "Labels made, parcels tracked", icon: "Boat", ids: ["shiprocket"] },
 ];
+
+const DATA = ["Each person sees only what their role allows", "Automatic backups of every business database", "Take your data out any time, and all of it if you leave", "Domain, payment account and WhatsApp number in your name"];
 
 export default function Integrations() {
   return (
-    <Layout tools={false} cta={{ title: "Tell us what you use today.", message: waTool("Zoho / Tally / Odoo / Google / Microsoft"), label: "Ask about my tools" }}>
+    <Layout tools={false} cta={{ title: "Tell us what you use today.", message: ASK, label: "Ask about my tools" }}>
       <BreadcrumbLd seoKey={"integrations"} />
       <PageHero
         title="Keep Tally, Zoho or Google. We join them into one system."
-        sub="No starting over: we connect what you already use — Zoho, Odoo, Tally, Google Workspace, Microsoft 365 — or build only for you."
-        cta={<WhatsAppCTA message={waTool("Zoho / Tally / Odoo / Google / Microsoft")} context="hero" label="Ask about my tools" />}
+        sub="No starting over. We connect what you already use, or build only for you."
+        cta={<WhatsAppCTA message={ASK} context="hero" label="Ask about my tools" />}
         visual={<ConnectView />}
       />
 
-      <section className="section" id="path" aria-labelledby="path-title">
-        <div className="container">
-          <SectionHead id="path-title" title="One order, from WhatsApp to your Tally" />
-          <OrderPath />
-        </div>
-      </section>
+      <Section id="path" title="One order, from WhatsApp to your Tally">
+        <OrderPath />
+      </Section>
 
-      <section className="burst burst-peacock" id="five-ways" aria-labelledby="five-title">
-        <div className="container">
-          <SectionHead id="five-title" title="Five ways to build it, one system at the end" sub="The route changes where we start, and the setup cost. Not who it's for." align="center" />
-          <div className="route-grid">
-            {BUILD_ROUTES.map((r) => (
-              <Link key={r.slug} href={r.href} className="route-tile link-card">
-                <div className="route-body">
-                  <span className="route-icon"><Icon name={r.icon} size={22} /></span>
-                  <h3>{r.name}</h3>
-                  <p>{glossify(r.when)}</p>
-                  <span className="cost-chip">{r.cost}</span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Section id="five-ways" title="Five ways to build it, one system at the end" tone="mist" lead="The route changes where we start and what setup costs. The system at the end is yours in every case.">
+        <BuildRoutes />
+      </Section>
 
-      <section className="section" id="by-job" aria-labelledby="job-title">
-        <div className="container">
-          <SectionHead id="job-title" title="The tools we build on and connect, by job." sub="Shown only to indicate compatibility — we're not an official partner unless stated." />
-          <div className="job-grid">
-            {BY_JOB.map((j) => (
-              <div key={j.job} className="job-card">
-                <h3><Icon name={j.icon} size={20} /> {j.job}</h3>
-                <ul className="logo-row">
-                  {j.ids.map((id) => getLogo(id)).filter((l): l is Logo => Boolean(l)).map((l) => (
-                    <li key={l.id}><LogoChip logo={l} showNote={false} /></li>
-                  ))}
-                  {j.extra?.map((e) => <li key={e}><span className="logo-chip is-partner"><span className="logo-wordmark">{e}</span></span></li>)}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Section id="by-job" title="The tools we connect, by job" lead="Logos show what works together. We're not an official partner unless we say so.">
+        <ul className="jb">
+          {BY_JOB.map((j) => (
+            <li key={j.job}>
+              <Icon name={j.icon} size={46} />
+              <div><h3>{j.job}</h3><p>{j.what}</p></div>
+              <div className="jb-logos">{j.ids.map((id) => getLogo(id)).filter((l): l is Logo => Boolean(l)).map((l) => <LogoChip key={l.id} logo={l} showNote={false} />)}{j.extra ? <span>{j.extra}</span> : null}</div>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
-      <section className="section surface-2" id="budget-route" aria-labelledby="budget-title">
-        <div className="container">
-          <SectionHead id="budget-title" title="Ready apps, configured for you." sub="Standard needs and a tight budget? We set up Zoho or Odoo properly instead of building from scratch." />
-          <div className="two-cards">
-            <div className="sticker-card tone-peacock">
-              <span className="sticker-icon"><Icon name="Wrench" size={26} /></span>
-              <h3>What we do</h3>
-              <ul className="ticks">
-                <li>Choose and set up the right apps</li>
-                <li>Import your data from Excel or Tally</li>
-                <li>Add the custom fields and screens you need</li>
-                <li>Train your staff and stay on for support</li>
-              </ul>
-            </div>
-            <div className="sticker-card tone-haldi">
-              <span className="sticker-icon"><Icon name="custom:rupee-coin" size={26} /></span>
-              <h3>What the vendor bills</h3>
-              <ul className="ticks">
-                <li>Licences, at the vendor&apos;s own price</li>
-                <li>Billed by Zoho, Odoo, Google or Microsoft directly</li>
-                <li>Shown separately in your written scope</li>
-              </ul>
-            </div>
-          </div>
-          <p className="center-note"><WhatsAppCTA message={WA_MSG.budget} context="budget-route" variant="ghost" label="Show me the budget route" /></p>
+      <Section id="budget-route" title="Ready apps, set up for you" tone="mist" lead="Standard needs and a tight budget? We set up Zoho or Odoo properly instead of building from zero.">
+        <div className="ow">
+          <article className="hue-indigo">
+            <Wrench size={54} strokeWidth={2.1} aria-hidden="true" />
+            <h3>What we do</h3>
+            <ul>{["Choose the right apps and set them up", "Bring in your data from Excel or Tally", "Add the fields and screens you need", "Train your staff and stay on for support"].map((l) => <li key={l}><Check size={20} strokeWidth={2.6} aria-hidden="true" />{l}</li>)}</ul>
+          </article>
+          <article className="hue-steel">
+            <ReceiptText size={54} strokeWidth={2.1} aria-hidden="true" />
+            <h3>What the app company bills</h3>
+            <ul>{["Licences at their own price", "Paid to Zoho, Odoo, Google or Microsoft directly", "Shown as a separate line in your written scope"].map((l) => <li key={l}><Check size={20} strokeWidth={2.6} aria-hidden="true" />{l}</li>)}</ul>
+          </article>
         </div>
-      </section>
+        <div className="sec-ask"><WhatsAppCTA message={WA_MSG.budget} context="budget-route" label="Ask about ready apps" /></div>
+      </Section>
 
-      <section className="section" id="white-label" aria-labelledby="wl-title">
-        <div className="container split">
-          <BrandView />
-          <div>
-            <SectionHead id="wl-title" title="Your logo on everything we build" sub={<><GlossaryChip term="White-label">White-labelling</GlossaryChip> is free on every plan.</>} />
-          </div>
-        </div>
-      </section>
+      <Section id="white-label" title="Your logo on everything we build" side lead="Free on every plan. Type your name, choose a colour and see it.">
+        <BrandView />
+      </Section>
 
-      <section className="section surface-2" id="data" aria-labelledby="data-title">
-        <div className="container split">
-          <div>
-            <SectionHead id="data-title" title="Your data stays yours, and only the right people see it" />
-            <ul className="ticks">
-              <li>Role-based access: each person sees only what their role allows</li>
-              <li>Automated backups for every business database</li>
-              <li>Export your data any time — and in full if you leave</li>
-              <li>Your domain, payment account and WhatsApp number stay in your name</li>
-            </ul>
-          </div>
+      <Section id="data" title="Only the right people see your data" tone="mist">
+        <div className="tv is-light">
+          <div><ul>{DATA.map((d) => <li key={d}><Check size={22} strokeWidth={2.6} aria-hidden="true" />{d}</li>)}</ul></div>
           <AccessView />
         </div>
-      </section>
+      </Section>
     </Layout>
   );
 }

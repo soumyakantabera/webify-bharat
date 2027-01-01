@@ -1,25 +1,13 @@
-import { ArrowRight, Check } from "lucide-react";
+import { Check } from "lucide-react";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import { Icon } from "@/components/Icon";
 import { blocks, getBlock, type BlockSlug } from "@/lib/blocks";
 import { BUILD_ROUTES } from "@/lib/build-routes";
-import type { ChannelSet } from "@/lib/channels";
 import { EXAMPLE } from "@/lib/examples";
 import type { DayMoment } from "@/lib/industries";
 import { registrations } from "@/lib/registrations";
 
 /** Tables and small diagrams shared by the inner pages. */
-
-/** Problem on the left, what we build on the right. */
-export function PairTable({ head, rows }: { head: [string, string]; rows: { a: ReactNode; b: ReactNode; href?: string; link?: string }[] }) {
-  return (
-    <table className="bt-pair">
-      <thead><tr><th scope="col">{head[0]}</th><th scope="col">{head[1]}</th></tr></thead>
-      <tbody>{rows.map((r, i) => <tr key={i}><th scope="row">{r.a}</th><td>{r.b}{r.href ? <> <Link href={r.href}>{r.link}</Link></> : null}</td></tr>)}</tbody>
-    </table>
-  );
-}
 
 /** A day as a timeline: time, what happens, which part does it. */
 export function DayLine({ day }: { day: DayMoment[] }) {
@@ -33,37 +21,12 @@ export function DayLine({ day }: { day: DayMoment[] }) {
   );
 }
 
-/** How a rented channel's costs stack up step by step, next to owning the channel. */
-export function Climb({ set }: { set: ChannelSet }) {
-  return (
-    <div className="bt-climb">
-      <div>
-        <h3>{set.rentLabel}</h3>
-        <p>{set.keep}</p>
-        <ol>
-          {set.stages.map((s, i) => (
-            <li key={s.name}>
-              <div aria-hidden="true">{set.stages.slice(0, i + 1).reverse().map((x, k) => <i key={x.name} className={k ? undefined : "is-new"}>{x.name}</i>)}</div>
-              <strong>{s.name}</strong>
-              <span>{s.detail}</span>
-            </li>
-          ))}
-        </ol>
-      </div>
-      <div className="is-own">
-        <h3>{set.ownLabel}</h3>
-        <ul>{set.own.map((o) => <li key={o}><Check size={18} strokeWidth={2.25} aria-hidden="true" />{o}</li>)}</ul>
-      </div>
-    </div>
-  );
-}
-
-/** Same hours, before and after. */
+/** The same hours twice: today on the plain side, with a system on the coloured side. */
 export function DayTable({ rows }: { rows: { time: string; before: string; after: string }[] }) {
   return (
-    <table className="bt-hours">
+    <table className="dt">
       <thead><tr><th scope="col">Time</th><th scope="col">Today</th><th scope="col">With your system</th></tr></thead>
-      <tbody>{rows.map((r) => <tr key={r.time}><th scope="row">{r.time}</th><td>{r.before}</td><td><Check size={17} strokeWidth={2.25} aria-hidden="true" />{r.after}</td></tr>)}</tbody>
+      <tbody>{rows.map((r) => <tr key={r.time}><th scope="row">{r.time}</th><td>{r.before}</td><td><Check size={24} strokeWidth={2.8} aria-hidden="true" /><span className="sr-only">With your system: </span>{r.after}</td></tr>)}</tbody>
     </table>
   );
 }
@@ -78,10 +41,6 @@ export function Parts({ on, label }: { on: BlockSlug[]; label: string }) {
       })}
     </ul>
   );
-}
-
-export function TagGrid({ items }: { items: string[] }) {
-  return <ul className="bt-tags">{items.map((i) => <li key={i}><Check size={17} strokeWidth={2.25} aria-hidden="true" />{i}</li>)}</ul>;
 }
 
 const num = (s: string) => Number(s.replace(/[^\d]/g, "")) || 0;
@@ -112,27 +71,26 @@ export function FeeBars({ slugs = ["gst", "udyam", "iec"] }: { slugs?: string[] 
   );
 }
 
-const ROUTES: [string, string, string, string][] = [
-  ["Your needs are standard and the budget is tight", `${EXAMPLE.kirana.name}: billing and stock`, "Zoho or Odoo, set up properly", "budget"],
-  ["You already run on Google or Microsoft", `${EXAMPLE.clinic.name}: on Google Workspace`, "Build around the tools you have", "your-tools"],
-  ["You work in a way no app handles", `${EXAMPLE.traders.name}: a price list per dealer`, "A custom build", "scratch"],
-  ["You're close to one of our prototypes", `${EXAMPLE.restaurant.name}: direct ordering`, "Adapt the prototype", "prototype"],
-];
+const ROUTES: Record<string, string> = {
+  prototype: `${EXAMPLE.restaurant.name} takes direct orders on a system close to our restaurant one`,
+  scratch: `${EXAMPLE.traders.name} has a price list per dealer that no app handles`,
+  "open-source": "A workshop wants ERPNext, with its own job card on top",
+  budget: `${EXAMPLE.kirana.name} needs billing and stock, and nothing unusual`,
+  "your-tools": `${EXAMPLE.clinic.name} already runs on Google Workspace`,
+};
 
-/** Build or buy, as four if-then lines. */
-export function RouteTable() {
+/** The five ways to build, as one open list: when it suits you, an example, and the cost. */
+export function BuildRoutes() {
   return (
-    <ul className="bt-routes">
-      {ROUTES.map(([when, eg, then, slug]) => {
-        const r = BUILD_ROUTES.find((x) => x.slug === slug)!;
-        return (
-          <li key={slug}>
-            <div><strong>{when}</strong><span>{eg}</span></div>
-            <ArrowRight size={22} strokeWidth={1.75} aria-hidden="true" />
-            <Link href={r.href}><Icon name={r.icon} size={20} /><span><strong>{then}</strong>{r.cost.replace(" — ", ": ")}</span></Link>
-          </li>
-        );
-      })}
+    <ul className="br">
+      {BUILD_ROUTES.map((r) => (
+        <li key={r.slug}>
+          <Icon name={r.icon} size={46} />
+          <div><h3>{r.name}</h3><p>{r.when}</p></div>
+          <p>{ROUTES[r.slug]}</p>
+          <b>{r.cost}</b>
+        </li>
+      ))}
     </ul>
   );
 }

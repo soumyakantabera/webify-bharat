@@ -62,8 +62,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     [],
   ),
   organise: page(
-    "Organise your business in one simple system — easy for staff",
-    "Your business already works. We map how you sell, collect and follow up — then build one custom system around it, connected to the tools you already use.",
+    "Organise your business in one simple system, easy for staff",
+    "Your business already works. We map how you sell, collect and follow up, then build one custom system around it, connected to the tools you already use.",
     "/solutions/organise",
     ["custom system for small business", "replace Excel and WhatsApp chaos", "MSME CRM India"],
     [{ name: "Solutions", path: "/solutions/organise" }, { name: "Organise", path: "/solutions/organise" }],
@@ -71,7 +71,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   ),
   launch: page(
     "Launch a new business: registrations, website, payments in one go",
-    "Registrations, brand, website, payments, WhatsApp and books — a new business set up and ready on launch day, with our fee and government fees shown separately.",
+    "Registrations, brand, website, payments, WhatsApp and books: a new business set up and ready on launch day, with our fee and government fees shown separately.",
     "/solutions/launch",
     ["start a business India", "GST Udyam registration help", "new business website and payments"],
     [{ name: "Solutions", path: "/solutions/launch" }, { name: "Launch", path: "/solutions/launch" }],
@@ -79,7 +79,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   ),
   grow: page(
     "Grow: more customers, and keep more of what they pay",
-    "Direct ordering, dealer portals, international payments, automation, dashboards and marketing on Google, maps, ads and AI — for businesses already selling.",
+    "Direct ordering, dealer portals, international payments, automation, dashboards and marketing on Google, maps, ads and AI, for businesses already selling.",
     "/solutions/grow",
     ["grow small business online India", "direct ordering restaurant", "dealer portal", "international payments Stripe India"],
     [{ name: "Solutions", path: "/solutions/grow" }, { name: "Grow", path: "/solutions/grow" }],
@@ -110,15 +110,15 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     [],
   ),
   systems: page(
-    "Custom business software modules — own your customers, not rent them",
-    "Eleven building blocks — website, store, payments, WhatsApp, CRM/ERP, staff portal, email, GST invoicing, registrations, dashboards, integrations — combined into one system for your business.",
+    "Custom business software modules: own your customers, not rent them",
+    "Eleven building blocks (website, store, payments, WhatsApp, CRM/ERP, staff portal, email, GST invoicing, registrations, dashboards, integrations) combined into one system for your business.",
     "/systems",
     ["custom software for small business India", "CRM ERP for MSME", "website and payments setup", "WhatsApp Business API setup"],
     [{ name: "Systems", path: "/systems" }],
     [],
   ),
   strategy: page(
-    "Strategy: Webify Compass — know what to build before you spend",
+    "Webify Compass strategy: know what to build before you spend",
     "Paid strategy sessions, digital audits and roadmaps for Indian MSMEs: build vs buy, Zoho or Odoo vs Google or Microsoft vs custom, with budget ranges. Session ₹5,000, audit ₹15,000, roadmap ₹30,000. Ongoing advisory: year-end statements, profitability, marketing strategy, with a free weekly live meeting.",
     "/strategy",
     ["digital strategy small business India", "Zoho vs Odoo vs custom", "business software roadmap", "profitability consulting MSME", "monthly MIS and annual report"],
@@ -126,7 +126,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     [],
   ),
   marketing: page(
-    "Marketing: get found on Google, maps, ads and AI — Webify Reach",
+    "Marketing: get found on Google, maps, ads and AI with Webify Reach",
     "SEO, Google and Meta ads, local maps listings, AI visibility and WhatsApp campaigns for Indian MSMEs. Honest work, no guaranteed rankings, ad spend paid to the platforms directly.",
     "/marketing",
     ["SEO for small business India", "Google Business Profile management", "AI visibility ChatGPT business", "Meta ads for local business"],

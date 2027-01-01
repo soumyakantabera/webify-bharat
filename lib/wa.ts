@@ -34,7 +34,7 @@ export const waPrototypes = (industry: string) => `Hi! I'd like to see prototype
 export const waTier = (tier: string) =>
   `Hi! I'm interested in the ${tier} starting point. Can you scope it for me?`;
 export const waCompass = (offer: string) => `Hi! I'd like to book a ${offer}.`;
-export const waAdvisory = (plan: string) => `Hi! I'm interested in ${plan} — reports, profit review and live sessions. Can we talk?`;
+export const waAdvisory = (plan: string) => `Hi! I'm interested in ${plan}: reports, profit review and live sessions. Can we talk?`;
 export const waFiling = (filing: string) => `Hi! I want help with ${filing} registration.`;
 export const waPost = (title: string) => `Hi! I read "${title}" and have a question.`;
 /** The three things that help us reply, put together by the visitor on the contact page. */
@@ -44,6 +44,9 @@ export const waKind = (phrase: string) => `Hi Webify Bharat! I run ${phrase}. Wh
 /** What the visitor has ready and what they need help with, from the checklist on how we work. */
 export const waReady = (have: string[], need: string[]) =>
   `Hi Webify Bharat! I want to start. ${have.length ? `I have these ready: ${have.join(", ").toLowerCase()}. ` : ""}${need.length ? `I need help with: ${need.join(", ").toLowerCase()}.` : "I have everything you asked for."}`.replace("kyc", "KYC");
+/** The launch checklist: what a new business has and what it needs. */
+export const waStart = (have: string[], need: string[]) =>
+  `Hi! I'm starting a business. ${have.length ? `I already have: ${have.join("; ")}. ` : ""}${need.length ? `I need: ${need.join("; ")}.` : "I have everything on your list. Can you check it once?"}`;
 export const waEstimate = (o: { kind?: string; path: string; tier: string; addons: string[]; from: string }) =>
   `Hi! ${o.kind ? `My business: ${o.kind}. ` : ""}My rough scope: Path ${o.path}; Tier ${o.tier}; Add-ons ${o.addons.length ? o.addons.join(", ") : "none"}; Estimated from ${o.from}. Please share an exact quote.`;
 

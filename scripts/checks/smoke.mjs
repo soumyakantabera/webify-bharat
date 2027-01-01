@@ -5,7 +5,7 @@
  */
 import { open, settle } from "./serve.mjs";
 
-const PAGES = ["", "prototypes", "what-we-do", "marketing", "marketing/local", "marketing/ads", "marketing/ai-visibility", "systems", "systems/store", "systems/pulse", "systems/team", "systems/ledger", "industries", "industries/retail", "industries/restaurant", "industries/healthcare", "industries/education", "industries/manufacturing", "industries/exporters", "industries/real-estate", "cities", "cities/jaipur", "cities/shimla", "cities/kolkata", "pricing", "pricing/business", "pricing/starter", "pricing/command", "pricing/custom", "solutions/launch", "solutions/organise", "solutions/grow", "registrations", "strategy", "how-we-work", "integrations", "contact", "faq", "blog", "about"];
+const PAGES = ["", "prototypes", "what-we-do", "marketing", "marketing/local", "marketing/ads", "marketing/ai-visibility", "systems", "systems/store", "systems/pulse", "systems/team", "systems/ledger", "systems/pay", "systems/chat", "systems/desk", "marketing/campaigns", "industries", "industries/retail", "industries/restaurant", "industries/healthcare", "industries/education", "industries/manufacturing", "industries/exporters", "industries/real-estate", "cities", "cities/jaipur", "cities/shimla", "cities/kolkata", "pricing", "pricing/business", "pricing/starter", "pricing/command", "pricing/custom", "solutions/launch", "solutions/organise", "solutions/grow", "registrations", "strategy", "how-we-work", "integrations", "contact", "faq", "blog", "about"];
 const [part, of] = (process.env.PART ?? "1/1").split("/").map(Number);
 const mine = PAGES.filter((_, i) => i % of === part - 1);
 const WIDTHS = [[360, 740], [768, 1024], [1440, 900]];

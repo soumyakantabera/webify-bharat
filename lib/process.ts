@@ -50,13 +50,13 @@ export const NEEDS_FROM_YOU = ["Logo", "Photos", "Product or service list", "Pay
 
 /** Launch checklist (§9.3 #2). */
 export const LAUNCH_CHECKLIST: { item: string; block?: string }[] = [
-  { item: "Registrations — GST, Udyam, IEC if exporting", block: "file" },
+  { item: "GST, Udyam, and IEC if you export", block: "file" },
   { item: "Name, logo and brand basics" },
-  { item: "Domain + business email", block: "workspace" },
+  { item: "Domain and business email", block: "workspace" },
   { item: "Custom website or store", block: "site" },
-  { item: "Payment gateway account + KYC help (Razorpay/Cashfree, Stripe for abroad)", block: "pay" },
-  { item: "WhatsApp Business number + workflows", block: "chat" },
-  { item: "Google Business Profile + Maps" },
+  { item: "Payment account and KYC, for India and abroad", block: "pay" },
+  { item: "WhatsApp Business number, set up", block: "chat" },
+  { item: "Google Business Profile and maps" },
   { item: "Invoicing from day one", block: "ledger" },
   { item: "Owner dashboard", block: "pulse" },
 ];

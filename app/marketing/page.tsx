@@ -1,150 +1,84 @@
-import { Arw } from "@/components/Glyph";
+import { Landmark, Megaphone, MessageCircle, MapPin, Sparkles, Wallet, Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { GlossaryChip } from "@/components/clarity";
 import { FaqList } from "@/components/FaqList";
-import { PageHero, SectionHead } from "@/components/tiles";
+import { Section } from "@/components/site/sections";
+import { Tabs } from "@/components/site/Tabs";
+import { LinkTiles } from "@/components/site/Tiles";
+import { PageHero } from "@/components/tiles";
 import { AdsView, AiView, CampaignView, EnquiryFlow, LocalView, ReportView, SearchView } from "@/components/site/views";
 import { pageMetadata } from "@/lib/page-seo";
-import { REACH_HUB_FAQS, REACH_WHY, reachServices } from "@/lib/reach";
+import { REACH_HUB_FAQS, REACH_HUE, REACH_LINE, REACH_WHY, reachServices } from "@/lib/reach";
 import { WA_MSG } from "@/lib/wa";
 
 export const metadata: Metadata = pageMetadata("marketing");
 
-const LOOK = [
-  { icon: "MagnifyingGlass", title: "Google search", text: "People search for what you sell, and for your name.", href: "/marketing/seo" },
-  { icon: "MapPin", title: "Maps", text: "“Near me” searches show the map before anything else.", href: "/marketing/local" },
-  { icon: "DeviceMobile", title: "Instagram & Facebook", text: "Where people browse, compare and ask friends.", href: "/marketing/ads" },
-  { icon: "Sparkle", title: "AI assistants", text: "More customers now ask ChatGPT-style tools to recommend a business.", href: "/marketing/ai-visibility" },
+const ic = { size: 30, strokeWidth: 2.2, "aria-hidden": true } as const;
+const SIDE = [
+  { id: "on-the-map", name: "On the map", icon: <MapPin {...ic} />, title: "“Near me” opens the map first", lines: ["Your profile filled in, with photos and hours", "The same name and address on every listing", "An honest way to ask happy customers for a review"], href: "/marketing/local", more: "More on maps", view: <LocalView trade="restaurant" /> },
+  { id: "ai-visibility", name: "In AI answers", icon: <Sparkles {...ic} />, title: "Assistants repeat what they can check", lines: ["They look for businesses they can describe with confidence", "They trust the same details everywhere, clearly written", "We make your pages clear and answer-ready, then check every month. Nobody can promise a mention"], href: "/marketing/ai-visibility", more: "More on AI answers", view: <AiView /> },
+  { id: "in-ads", name: "In ads", icon: <Megaphone {...ic} />, title: "Every rupee traced to an enquiry", lines: ["Ads by city, area and what people type", "They land on your page or your WhatsApp", "Money moves from weak ads to strong ones"], href: "/marketing/ads", more: "More on ads", view: <AdsView /> },
+  { id: "on-whatsapp", name: "On WhatsApp", icon: <MessageCircle {...ic} />, title: "Bring back people who already like you", lines: ["Only to customers who agreed to hear from you", "Festival and season offers, planned ahead", "One word stops the messages"], href: "/marketing/campaigns", more: "More on campaigns", view: <CampaignView /> },
 ];
-
-const REACH_HUE: Record<string, string> = { seo: "hue-blue", ads: "hue-steel", local: "hue-teal", "ai-visibility": "hue-indigo", campaigns: "hue-slate" };
 
 export default function MarketingHub() {
   return (
     <Layout cta={{ title: "Tell us where you want to be found.", message: WA_MSG.marketing, label: "Help me get found" }}>
       <BreadcrumbLd seoKey={"marketing"} />
       <PageHero
-        tone="marigold"
         title="Get found on Google, maps, ads and AI."
         sub="Get found, then keep them: every enquiry lands on your WhatsApp and in your own customer list."
         cta={<WhatsAppCTA message={WA_MSG.marketing} context="hero" label="Help me get found" />}
-        visual={
-          <SearchView kind="kirana" />
-        }
+        visual={<SearchView kind="kirana" />}
       />
 
-      <section className="section" id="where" aria-labelledby="where-title">
-        <div className="container">
-          <SectionHead id="where-title" title="Four places customers decide." sub={REACH_WHY} />
-          <div className="look-grid">
-            {LOOK.map((l) => (
-              <Link key={l.title} href={l.href} className="look-tile link-card">
-                <div>
-                  <h3><Icon name={l.icon} size={20} /> {l.title}</h3>
-                  <p>{l.text}</p>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Section id="services" title="Five ways customers find you" lead={`${REACH_WHY} Take one, or combine them.`}>
+        <LinkTiles items={reachServices.map((r) => ({ href: `/marketing/${r.slug}`, icon: r.icon, name: r.short, text: r.promise, hue: REACH_HUE[r.slug], price: REACH_LINE[r.slug] }))} />
+      </Section>
 
-      <section className="nx-sec tone-navy" id="maps" aria-labelledby="maps-title">
-        <div className="container">
-          <SectionHead id="maps-title" title="See it from your customer's side." sub="Tap around. A map search, an ad and a WhatsApp offer, each with sample data." />
-          <div className="mk-try">
-            <LocalView trade="restaurant" />
-            <AdsView />
-            <CampaignView />
-          </div>
+      <Section id="maps" title="See it from your customer's side" tone="navy" lead="Four samples you can use. Choose one and tap around.">
+        <div className="vt-tabs">
+          <Tabs label="Where customers see you" items={SIDE.map((s) => ({
+            id: s.id, name: s.name, icon: s.icon,
+            body: (
+              <div className="tv">
+                <div><h3>{s.title}</h3><ul>{s.lines.map((l) => <li key={l}><Check size={22} strokeWidth={2.6} aria-hidden="true" />{l}</li>)}</ul><Link href={s.href}>{s.more}</Link></div>
+                {s.view}
+              </div>
+            ),
+          }))} />
         </div>
-      </section>
+      </Section>
 
-      <section className="section surface-2" id="services" aria-labelledby="services-title">
-        <div className="container">
-          <SectionHead id="services-title" title="Pick one, or combine them." sub="Search (SEO), ads (SEM), local maps, AI visibility and WhatsApp campaigns — run for you, reported monthly." />
-          <div className="reach-bento">
-            {reachServices.map((r) => (
-              <Link key={r.slug} href={`/marketing/${r.slug}`} className={`reach-tile ${REACH_HUE[r.slug]}${r.slug === "ai-visibility" ? " is-featured" : ""}`}>
-                {r.slug === "ai-visibility" ? <span className="new-badge">New</span> : null}
-                <span className="reach-tile-icon"><Icon name={r.icon} size={26} /></span>
-                <span className="reach-tile-kicker">{r.short}</span>
-                <span className="reach-tile-title">{r.promise}</span>
-                <span className="block-tile-more" aria-hidden="true">Explore <Arw /></span>
-              </Link>
-            ))}
-          </div>
-          <div className="caveat-box" role="note">
-            <Icon name="HandHeart" size={22} />
-            <p>
-              <strong>The honest part:</strong> no one can guarantee Google rankings or AI mentions. We do the work that improves your chances and report results every month. Ad spend is paid directly to Google or Meta.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Section id="connects" title="Every enquiry, from first search to order" lead="They find you, message you on WhatsApp, and land in your customer list. You see which place brought them.">
+        <EnquiryFlow />
+      </Section>
 
-      <section className="burst burst-dusk" id="ai-visibility" aria-labelledby="ai-title">
-        <div className="container split">
-          <div>
-            <SectionHead id="ai-title" title="What is AI visibility?" />
-            <ol className="ai-steps">
-              <li><strong>AI assistants read the web.</strong> When someone asks for a recommendation, they look for businesses they can describe confidently.</li>
-              <li><strong>They trust clear, consistent information.</strong> The same name, address, hours and services everywhere — in structured form.</li>
-              <li><strong>We make yours clear and answer-ready.</strong> Structured data, llms.txt, consistent listings and FAQ-style content.</li>
-            </ol>
-            <p className="caveat">No one can guarantee AI mentions. We improve the signals these tools use — and check how you appear every month.</p>
-            <WhatsAppCTA message={WA_MSG.aiVisibility} context="ai-visibility" label="Check my AI visibility" />
-          </div>
-          <AiView />
-        </div>
-      </section>
+      <Section id="report" title="A short report you'll actually read" tone="mist" side lead="Once a month: where enquiries came from, what people typed, and what we do next.">
+        <ReportView />
+      </Section>
 
-      <section className="section" id="connects" aria-labelledby="connects-title">
-        <div className="container">
-          <SectionHead id="connects-title" title="Every enquiry, from first search to order" sub="Ads, search and AI bring people to your site; they message you on WhatsApp; the enquiry lands in your CRM and shows up on your dashboard." />
-          <EnquiryFlow />
+      <Section id="pay-for" title="What you pay us, and what you pay them" lead={<>Two separate bills, so you always know which is which. <Link href="/pricing#reach">All marketing prices</Link>.</>}>
+        <div className="ow">
+          <article className="hue-teal">
+            <Wallet size={54} strokeWidth={2.1} aria-hidden="true" />
+            <h3>Our fee, from ₹8,000 a month</h3>
+            <ul>{["Planning, running and reporting", "Business plans include Google profile posts", "Command plans include AI basics", "Stop any time with 30 days' notice"].map((l) => <li key={l}><Check size={20} strokeWidth={2.6} aria-hidden="true" />{l}</li>)}</ul>
+          </article>
+          <article className="hue-slate">
+            <Landmark size={54} strokeWidth={2.1} aria-hidden="true" />
+            <h3>Ad and message charges, straight to them</h3>
+            <ul>{["Ads are paid to Google or Meta from your account", "WhatsApp messages are billed by Meta or its partner", "We never add anything on top", "You can see every rupee in your own login"].map((l) => <li key={l}><Check size={20} strokeWidth={2.6} aria-hidden="true" />{l}</li>)}</ul>
+          </article>
         </div>
-      </section>
+      </Section>
 
-      <section className="section surface-2" id="pay-for" aria-labelledby="pay-title">
-        <div className="container">
-          <SectionHead id="pay-title" title="Our fee, and what goes straight to the platforms." />
-          <div className="two-cards">
-            <div className="sticker-card tone-marigold">
-              <span className="sticker-icon"><Icon name="custom:rupee-coin" size={26} /></span>
-              <h3>Our monthly fee — from ₹8,000</h3>
-              <p>Business plans include Local Lite; Command includes AI Basic. Stop any time with 30 days&apos; notice.</p>
-            </div>
-            <div className="sticker-card tone-indigo">
-              <span className="sticker-icon"><Icon name="Target" size={26} /></span>
-              <h3>Ad spend — paid to Google or Meta directly</h3>
-              <p>We never mark up your ad spend. WhatsApp and Meta message charges are billed by them too.</p>
-            </div>
-          </div>
-          <p className="center-note"><Link href="/pricing#reach" className="text-link">See all Reach plans <Arw /></Link></p>
-        </div>
-      </section>
-
-      <section className="section" id="report" aria-labelledby="report-title">
-        <div className="container split">
-          <div>
-            <SectionHead id="report-title" title="A short report you'll actually read." sub={<>Enquiries by source, top searches and map views — and what we&apos;ll do next. Covers <GlossaryChip term="SEO" />, ads and <GlossaryChip term="AI visibility" />.</>} />
-          </div>
-          <ReportView />
-        </div>
-      </section>
-
-      <section className="section surface-2" id="faq" aria-labelledby="faq-title">
-        <div className="container narrow">
-          <SectionHead id="faq-title" title="Marketing questions, answered." />
-          <FaqList items={REACH_HUB_FAQS.map((f) => ({ ...f, category: "process" as const }))} />
-        </div>
-      </section>
+      <Section id="faq" title="Questions owners ask" tone="mist" side lead="No one can guarantee a Google rank or an AI mention, and we won't.">
+        <FaqList items={REACH_HUB_FAQS.map((f) => ({ ...f, category: "process" as const }))} />
+      </Section>
     </Layout>
   );
 }

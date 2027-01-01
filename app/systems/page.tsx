@@ -1,23 +1,26 @@
-import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
-import { ToolBand } from "@/components/site/ToolBand";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { GlossaryChip } from "@/components/clarity";
-import { BlockFilterGrid, BlockTile } from "@/components/blocks";
-import { TabbedShowcase } from "@/components/slides/TabbedShowcase";
-import { PageHero, SectionHead } from "@/components/tiles";
-import { Parts } from "@/components/site/blocks";
-import { BLOCK_FILTERS, BLOCK_REPEAT_LINE, blocks, getBlock } from "@/lib/blocks";
+import { PartSamples } from "@/components/site/PartSamples";
+import { Section } from "@/components/site/sections";
+import { ToolBand } from "@/components/site/ToolBand";
+import { TradeMoves } from "@/components/site/TradeMoves";
+import { PageHero } from "@/components/tiles";
+import { getBlock, type BlockSlug } from "@/lib/blocks";
 import { pageMetadata } from "@/lib/page-seo";
-import { getTrade, SHOWCASE_TRADES } from "@/lib/trades";
 import { WA_MSG } from "@/lib/wa";
 
 export const metadata: Metadata = pageMetadata("systems");
 
+const GROUPS: { name: string; hue: string; parts: BlockSlug[]; tools?: boolean }[] = [
+  { name: "Sell", hue: "blue", parts: ["site", "store", "chat"] },
+  { name: "Get paid and stay legal", hue: "teal", parts: ["pay", "ledger", "file"] },
+  { name: "Run the work", hue: "indigo", parts: ["desk", "team", "workspace"] },
+  { name: "See it all together", hue: "steel", parts: ["pulse", "connect"], tools: true },
+];
 
 export default function SystemsHub() {
   return (
@@ -25,71 +28,32 @@ export default function SystemsHub() {
       <BreadcrumbLd seoKey={"systems"} />
       <PageHero
         photo="IMG-B05"
-        tone="rani"
         title="Start with the parts you need. Add the rest later."
-        sub={
-          <>
-            Your website, store, payments, WhatsApp, a <GlossaryChip term="CRM" /> or <GlossaryChip term="ERP" />, staff portals and more — start with what you need today, add the rest later, all in one system. {BLOCK_REPEAT_LINE}
-          </>
-        }
+        sub="Website, orders, payments, WhatsApp, invoices, staff and reports. Eleven parts, all reading from the same customer list."
         cta={<WhatsAppCTA context="hero" />}
       />
 
-      <section className="section" id="blocks" aria-labelledby="blocks-title">
-        <div className="container">
-          <SectionHead id="blocks-title" title="Every part we can build" />
-          <BlockFilterGrid
-            label="Filter parts"
-            filters={BLOCK_FILTERS}
-            items={[
-              ...blocks.map((b) => ({ id: b.slug, filter: b.filter, node: <BlockTile block={b} /> })),
-              {
-                id: "integrations",
-                filter: "always",
-                node: (
-                  <Link href="/integrations" className="block-tile is-integrations">
-                    <span className="block-tile-icon"><Icon name="PlugsConnected" size={28} /></span>
-                    <span className="block-tile-name">Integrations</span>
-                    <span className="block-tile-line">Use our stack, or keep yours — Zoho, Odoo, Tally, Google, Microsoft.</span>
-                    <span className="block-tile-more" aria-hidden="true">Explore <Arw /></span>
-                  </Link>
-                ),
-              },
-            ]}
-          />
+      <Section id="blocks" title="Every part we can build" lead="Open any of them. Each page has a working sample.">
+        <div className="sg">
+          {GROUPS.map((g) => (
+            <article key={g.name} className={`hue-${g.hue}`}>
+              <h3>{g.name}</h3>
+              <ul>
+                {g.parts.map((p) => { const b = getBlock(p)!; return <li key={p}><Link href={`/systems/${p}`}><Icon name={b.icon} size={44} /><span><strong>{b.name}</strong>{b.becomes}</span></Link></li>; })}
+                {g.tools ? <li><Link href="/integrations"><Icon name="PuzzlePiece" size={44} /><span><strong>Your own tools</strong>Tally, Zoho, Google and others, kept and connected</span></Link></li> : null}
+              </ul>
+            </article>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="burst burst-dusk" id="combine" aria-labelledby="combine-title">
-        <div className="container">
-          <SectionHead id="combine-title" title="Pick a business to see its parts" sub="Every combination is a starting point. Yours will be different." align="center" />
-          <div className="on-light">
-            <TabbedShowcase
-              label="Business type"
-              tabs={SHOWCASE_TRADES.map((slug) => {
-                const t = getTrade(slug)!;
-                return {
-                  id: slug,
-                  label: (
-                    <>
-                      <Icon name={t.icon} size={20} /> {t.name}
-                    </>
-                  ),
-                  panel: (
-                    <div className="showcase-panel">
-                      <Parts on={t.blocks} label={`Parts for ${t.name}`} />
-                      <div>
-                        <h3>{t.blocks.map((b) => getBlock(b)!.short).join(" + ")}</h3>
-                        <ul className="ticks">{t.organise.map((o) => <li key={o}>{o}</li>)}</ul>
-                      </div>
-                    </div>
-                  ),
-                };
-              })}
-            />
-          </div>
-        </div>
-      </section>
+      <Section id="try" title="Try the parts" tone="navy" lead="Sample data, working buttons. Change something and see what happens.">
+        <PartSamples parts={["store", "chat", "pay", "ledger", "desk", "pulse"]} />
+      </Section>
+
+      <Section id="combine" title="Which parts your business starts with" tone="mist" lead="A starting point for each kind of business. Yours will be different.">
+        <TradeMoves show="parts" />
+      </Section>
 
       <div id="integrations"><ToolBand /></div>
     </Layout>

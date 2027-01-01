@@ -60,3 +60,38 @@ export function KeepEnquiry({ app, own }: { app: string; own: string }) {
     </div>
   );
 }
+
+/** What is counted, how long one takes, and how many times a month it comes round. */
+const TIME = {
+  pay: { many: "Payments a month", start: 200, each: "Minutes to match one", mins: 2, times: 1, job: "Matching payments to orders" },
+  chat: { many: "Messages a day", start: 30, each: "Minutes to answer one", mins: 3, times: 26, job: "Answering the same questions" },
+  pulse: { many: "Apps and sheets you check", start: 5, each: "Minutes for each, every day", mins: 6, times: 26, job: "Collecting your numbers" },
+  ledger: { many: "Bills a month", start: 120, each: "Minutes to make one", mins: 4, times: 1, job: "Making and matching bills" },
+} as const;
+export type TimeJob = keyof typeof TIME;
+
+/** Hours a month spent by hand, and what is left when the system does the routine part. */
+export function KeepTime({ job, by, own }: { job: TimeJob; by: string; own: string }) {
+  const t = TIME[job];
+  const [many, setMany] = useState<number>(t.start);
+  const [mins, setMins] = useState<number>(t.mins);
+  const [left, setLeft] = useState(10);
+  const hours = (m: number) => Math.round((m / 60) * 10) / 10;
+  const say = (h: number) => `${h} ${h === 1 ? "hour" : "hours"}`;
+  const all = many * mins * t.times;
+  const a = hours(all), b = hours((all * left) / 100), saved = Math.round((a - b) * 10) / 10;
+  return (
+    <div className="km">
+      <div className="km-in">
+        <Stepper label={t.many} note="Your own count" value={many} onChange={setMany} min={1} max={5000} step={t.start > 50 ? 10 : 1} />
+        <Stepper label={t.each} note={t.times > 1 ? "Counted over 26 working days" : "Time it once to be sure"} value={mins} onChange={setMins} min={1} max={60} />
+        <Stepper label="Still needs a person, %" note="The unusual ones" value={left} onChange={setLeft} max={100} step={5} />
+      </div>
+      <figure className="km-out">
+        <Row name={by} total={1} end={`${say(a)} a month`} segs={[{ n: 1, kind: "new", label: `${t.job} by hand, ${say(a)}` }]} />
+        <Row name={own} total={100} end={`${say(b)} a month`} segs={[{ n: 100 - left, kind: "you", label: `Runs by itself, ${say(saved)} back` }, { n: left, kind: "new", label: `Needs a person, ${say(b)}` }]} />
+        <figcaption aria-live="polite"><strong>{saved ? `About ${say(saved)} a month back for you or your staff.` : "Nothing saved yet. Keep doing it by hand for now."}</strong> Example numbers to start with. How much still needs a person depends on how you work, and we agree it in writing.</figcaption>
+      </figure>
+    </div>
+  );
+}

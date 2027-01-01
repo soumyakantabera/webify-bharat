@@ -6,8 +6,6 @@ import { addons } from "@/lib/offers";
 import type { Block, BlockSlug } from "@/lib/blocks";
 import { glossify } from "@/components/clarity/glossify";
 
-export { BlockFilterGrid } from "./BlockFilterGrid";
-
 /** BlockTile (content-plan §6.6): icon, name, "Built for you to…", two tailoring chips. */
 export function BlockTile({ block, headingLevel = "h3" }: { block: Block; headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;

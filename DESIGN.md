@@ -133,6 +133,20 @@ A section has one idea and one graphic. If two sections look the same, one of th
 
 **City pages.** The map in the header, a shop photo beside coloured trade tiles, then the same chart and samples. Only Kolkata's photo has a place in its caption; no other photo is given a city's name. The hub lists cities as plain links by region with a search box, never as cards.
 
+**Coloured link tiles.** `LinkTiles` (`components/site/Tiles.tsx`, `.ln`) for four, five or seven links of equal weight: 54px white icon, name, one line, price. On a phone the icon moves to the left. Used for marketing services and growth moves.
+
+**Marketing pages.** Five services as link tiles, then one navy section with four samples behind tabs, each beside three plain lines. A service page: reasons as an open list beside one coloured tile with what we do and the price, the month as steps, the report, the other four services.
+
+**Strategy.** The visitor says what is wrong (`AdviceFinder`) and sees one offer with its price. Then the roadmap sample (`RoadmapView`), then every price in three tabs. Never rows of price cards.
+
+**Integrations.** Ways to build and tools by job are open lists with a 46px icon. What we do and what the vendor bills are two coloured tiles.
+
+**Part pages (`/systems/`).** Four coloured tiles for four kinds of business, each leading to its working system; the whole sample system where the part does most of the work; then the cost: `KeepOrder` for the store, `KeepEnquiry` for the site, `KeepTime` (hours by hand in steel, what runs by itself in blue) for payments, chat, reports and invoices. Brick is never used for a full-width bar.
+
+**Before and after.** One table, today on the plain side, the system on one teal column (`DayTable`). On a phone each hour becomes its own pair.
+
+**Kinds of business behind tabs.** `TradeMoves` shows all eight in alphabetical order with a chart, a list and a link to the working system. Never a shortlist of favourites.
+
 **Working samples.** A sample screen is never still. It has one hint line (`<Try>`), and every button changes something. Trade pages carry their full system right under the header. Inside the systems three parts stay white; the fourth is one deep colour per page (title band, menu button), solid figure tiles and initials. Bronze is waiting, brick is late.
 
 **Logos of the sample businesses.** Every sample business has a logo drawn from its trade (`components/proto/ShopMark.tsx`): plate and cutlery, basket, tooth, book, valve, weave, flats. Icon rules apply: big, thick lines, one plain colour, no box. It sits in the customer app's header and at the top of the owner's menu. A new sample business needs one.
@@ -203,6 +217,7 @@ And these mark a page as machine-made: three equal cards with an icon, title and
 | Colour, buttons, slides: loaded last | `app/colour.css` |
 | Inner page tiles, rows, tables, header photo | `app/parts.css` |
 | The layer before it | `app/clear.css` |
+| Inner page layouts, by page | `app/pages.css` |
 | Prototypes | `app/proto.css`, `components/proto/` |
 | Older layers being retired | every other file in `app/*.css` |
 | Fonts | `app/fonts.ts`, `app/fonts/` |

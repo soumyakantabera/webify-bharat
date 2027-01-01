@@ -1,265 +1,71 @@
 import type { Metadata } from "next";
-import { glossify } from "@/components/clarity/glossify";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { Icon } from "@/components/Icon";
+import { FaqList } from "@/components/FaqList";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { PageHero, SectionHead, StickerCard } from "@/components/tiles";
-import { RouteTable } from "@/components/site/blocks";
-import { BillingToggle, InfoCard } from "@/components/pricing";
-import { ADVISORY_RULES, ADVISORY_START, advisoryAddons, advisoryCompare, advisoryOneOffs, advisoryPlans, COMPASS_CREDIT, COMPASS_FREE_RULE, compassOffers, type AdvisoryPlan } from "@/lib/compass";
+import { AdviceTable } from "@/components/pricing/AdviceTable";
+import { Section } from "@/components/site/sections";
+import { Tabs } from "@/components/site/Tabs";
+import { PageHero } from "@/components/tiles";
+import { AdviceFinder } from "@/components/try/AdviceFinder";
+import { RoadmapView } from "@/components/try/RoadmapView";
+import { CalendarPlus, CircleDot, Repeat } from "lucide-react";
+import { ADVISORY_RULES, ADVISORY_START, advisoryAddons, advisoryOneOffs, COMPASS_CREDIT, compassOffers } from "@/lib/compass";
 import { pageMetadata } from "@/lib/page-seo";
 import { gstNote } from "@/lib/site";
-import { WA_MSG, waAdvisory, waCompass } from "@/lib/wa";
+import { WA_MSG, waCompass } from "@/lib/wa";
 
 export const metadata: Metadata = pageMetadata("strategy");
 
-const WHO = [
-  { icon: "RocketLaunch", title: "Starting a business and unsure where to begin" },
-  { icon: "PlugsConnected", title: "Using five apps that don't talk to each other" },
-  { icon: "Kanban", title: "Thinking about a CRM or ERP" },
-  { icon: "Target", title: "Spending on ads with no clear results" },
+const ic = { size: 30, strokeWidth: 2.2, "aria-hidden": true } as const;
+
+const FAQS = [
+  { q: "What is free and what is paid?", a: `The first WhatsApp chat is free: tell us what's not working and we say where to start. Written audits, roadmaps and monthly advice are paid, because they are written for your business alone.${COMPASS_CREDIT.compassCreditable ? " A session, audit or roadmap is credited in full against your setup if you sign within 60 days." : ""}` },
+  { q: "Will you tell me if I don't need custom software?", a: "Yes. If Zoho, Odoo, Google or Microsoft does the job, the roadmap says so, with the licence cost." },
+  { q: "What do you work from?", a: ADVISORY_RULES[0] },
+  { q: "Do you replace my CA?", a: ADVISORY_RULES[1] },
+  { q: "When can monthly advice start?", a: `${ADVISORY_START[1].text} Or start fresh: ${ADVISORY_START[0].text.charAt(0).toLowerCase()}${ADVISORY_START[0].text.slice(1)}` },
+  { q: "How do the weekly meetings work?", a: ADVISORY_RULES[2] },
+  { q: "Am I locked in?", a: ADVISORY_RULES[3] },
+  { q: "Can you promise a profit?", a: "No. We promise clear numbers, a plan, and follow-through every week." },
 ];
-
-
-const SAMPLE_PHASES = [
-  { name: "Foundations", items: ["Registrations and accounts in your name", "Website and payments", "Google Business Profile"] },
-  { name: "Systems", items: ["CRM or order desk", "WhatsApp workflows", "Invoicing and dashboard"] },
-  { name: "Growth", items: ["Search and local marketing", "Integrations", "New locations or markets"] },
-];
-
-function AdvisoryCard({ plan, gst }: { plan: AdvisoryPlan; gst: string }) {
-  return (
-    <article className={`stage-card${plan.popular ? " is-popular" : ""}`} id={`advisory-${plan.slug}`}>
-      {plan.popular ? <span className="ribbon-badge">Suggested start</span> : null}
-      <div className="tier-body">
-        <h3>
-          <Icon name={plan.icon} size={20} className="stage-ic" /> {plan.name}
-        </h3>
-        <p className="tier-tagline">{plan.tagline}</p>
-        <p className="tier-price price-monthly">
-          <span className="mono">{plan.monthly}</span>
-          <small>/month{gst ? ` ${gst}` : ""}</small>
-        </p>
-        <p className="tier-price price-annual">
-          <span className="mono">{plan.annual}</span>
-          <small>pay 10 months, get 12{gst ? ` · ${gst}` : ""}</small>
-        </p>
-        <p className="tier-setup">
-          {plan.deliverable} · {plan.bestFor}
-        </p>
-        <ul className="ticks">
-          {plan.features.map((f) => (
-            <li key={f}>{glossify(f)}</li>
-          ))}
-        </ul>
-        <WhatsAppCTA message={waAdvisory(plan.name)} context={`advisory-${plan.slug}`} label={`Start ${plan.name.replace("Compass ", "")}`} />
-      </div>
-    </article>
-  );
-}
-
-function CompareCell({ v }: { v: boolean | string }) {
-  if (v === true) return <span className="cell-yes" role="img" aria-label="Included"><Icon name="CheckCircle" size={20} /></span>;
-  if (v === false) return <span className="cell-no" role="img" aria-label="Not included"><Icon name="Minus" size={18} /></span>;
-  return <span className="cell-text">{v}</span>;
-}
 
 export default function Strategy() {
   const gst = gstNote();
+  const once = [...compassOffers, ...advisoryOneOffs];
   return (
     <Layout cta={{ title: "One session. A clear plan.", message: WA_MSG.strategy, label: "Book a strategy session" }}>
       <BreadcrumbLd seoKey={"strategy"} />
       <PageHero
         photo="IMG-R03"
         title="Know what to build before you spend a rupee on it."
-        sub="A practical plan for your website, payments, software and marketing — including whether Zoho, Odoo, Google, Microsoft or a custom build fits you best. Then, if you want it, ongoing help with your numbers, profit and marketing."
+        sub="A practical plan for your website, payments, software and marketing. If you want it, ongoing help with your numbers and profit."
         cta={<WhatsAppCTA message={WA_MSG.strategy} context="hero" label="Book a strategy session" />}
       />
 
-      <section className="section" id="who" aria-labelledby="who-title">
-        <div className="container">
-          <SectionHead id="who-title" title="Webify Compass is for you if…" />
-          <div className="sticker-grid is-four">
-            {WHO.map((w) => (
-              <StickerCard key={w.title} icon={w.icon} title={w.title} tone="indigo" />
-            ))}
-          </div>
-        </div>
-      </section>
+      <Section id="who" title="What sounds like you?" lead="Choose one. You see the piece of work that answers it, and what it costs.">
+        <AdviceFinder />
+      </Section>
 
-      <section className="section surface-2" id="offers" aria-labelledby="offers-title">
-        <div className="container">
-          <SectionHead id="offers-title" title="Session, audit or roadmap." sub={COMPASS_FREE_RULE} />
-          <div className="ticket-row is-three">
-            {compassOffers.map((o, i) => (
-              <article key={o.slug} className="tier-ticket">
-                <div className="tier-body">
-                  <h3>{o.name}</h3>
-                  <p className="tier-tagline">{glossify(o.what)}</p>
-                  <p className="tier-price">
-                    <span className="mono">{o.price}</span>
-                    {gst ? <small>{gst}</small> : null}
-                  </p>
-                  <ul className="mini-chips">
-                    <li>{o.deliverable}</li>
-                    {COMPASS_CREDIT.compassCreditable ? <li>Credited against your build</li> : null}
-                  </ul>
-                  <WhatsAppCTA message={waCompass(o.name)} context={`compass-${o.slug}`} label={`Book the ${o.slug}`} />
-                </div>
-              </article>
-            ))}
-          </div>
-          {COMPASS_CREDIT.compassCreditable ? <p className="center-note">{COMPASS_CREDIT.line}</p> : null}
-        </div>
-      </section>
+      <Section id="sample-roadmap" title="What a roadmap looks like" tone="mist" side lead="Not a thick report. What to do in which month, in what order, and why.">
+        <RoadmapView />
+      </Section>
 
-      <section className="section" id="advisory" aria-labelledby="advisory-title">
-        <div className="container">
-          <SectionHead
-            id="advisory-title"
-            title="Selling well, but not making money? Let's fix that together."
-            sub="Every plan includes a free weekly live meeting online to go through your situation. What the price changes is the depth of the strategy work: year-end statements, reports, profit review, marketing strategy and turnaround plans. Monthly, yearly or pay as you go."
-          />
-          <BillingToggle>
-            <div className="stage-row is-three">
-              {advisoryPlans.map((p) => (
-                <AdvisoryCard key={p.slug} plan={p} gst={gst} />
-              ))}
-            </div>
-          </BillingToggle>
+      <Section id="offers" title="Every session and plan, with its price" lead={`Once, or every month.${gst ? ` Prices ${gst}.` : ""} ${COMPASS_CREDIT.compassCreditable ? "A session, audit or roadmap comes off your setup fee if you sign within 60 days." : ""}`}>
+        <Tabs label="Kind of advice" items={[
+          { id: "pay-as-you-go", name: "One time", icon: <CircleDot {...ic} />, body: (
+            <ul className="of">{once.map((o) => <li key={o.slug}><div><h4>{o.name}</h4><p>{o.what}.</p></div><span>{o.deliverable}</span><b>{o.price}</b><WhatsAppCTA message={waCompass(o.name)} context={`once-${o.slug}`} variant="ghost">Ask<span className="sr-only"> about the {o.name}</span></WhatsAppCTA></li>)}</ul>
+          ) },
+          { id: "advisory", name: "Every month", icon: <Repeat {...ic} />, body: <AdviceTable /> },
+          { id: "advisory-addons", name: "Extras", icon: <CalendarPlus {...ic} />, body: (
+            <ul className="of is-3">{advisoryAddons.map((a) => <li key={a.name}><div><h4>{a.name}</h4></div><span>{a.note}</span><b>{a.price}</b></li>)}</ul>
+          ) },
+        ]} />
+      </Section>
 
-          <h3 className="advisory-sub" id="advisory-compare-title">Compare advisory plans</h3>
-          <div className="compare-wrap" tabIndex={0} role="region" aria-labelledby="advisory-compare-title">
-            <table className="compare">
-              <thead>
-                <tr>
-                  <th scope="col">What you get</th>
-                  {advisoryPlans.map((p) => (
-                    <th key={p.slug} scope="col">{p.name.replace("Compass ", "")}</th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {advisoryCompare.map((r) => (
-                  <tr key={r.label}>
-                    <th scope="row">{r.label}</th>
-                    {r.cells.map((c, i) => (
-                      <td key={i}><CompareCell v={c} /></td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <section className="section surface-2" id="pay-as-you-go" aria-labelledby="payg-title">
-        <div className="container">
-          <SectionHead id="payg-title" title="Need it once? Pay once." sub="No plan needed. Order a single piece of work, any time of year." />
-          <div className="ticket-row is-three">
-            {advisoryOneOffs.map((o) => (
-              <article key={o.slug} className="tier-ticket">
-                <div className="tier-body">
-                  <h3>{o.name}</h3>
-                  <p className="tier-tagline">{glossify(o.what)}</p>
-                  <p className="tier-price">
-                    <span className="mono">{o.price}</span>
-                    {gst ? <small>{gst}</small> : null}
-                  </p>
-                  <ul className="mini-chips">
-                    <li>{o.deliverable}</li>
-                  </ul>
-                  <WhatsAppCTA message={waCompass(o.name)} context={`advisory-${o.slug}`} label={`Order the ${o.name}`} />
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className="two-cards advisory-start">
-            {ADVISORY_START.map((s) => (
-              <div key={s.title} className="sticker-card tone-indigo">
-                <span className="sticker-icon"><Icon name={s.icon} size={26} /></span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="advisory-addons" aria-labelledby="adv-addons-title">
-        <div className="container">
-          <SectionHead id="adv-addons-title" title="Add what your business needs." />
-          <table className="addon-table">
-            <thead>
-              <tr>
-                <th scope="col">Add-on</th>
-                <th scope="col">Price</th>
-                <th scope="col">Notes</th>
-              </tr>
-            </thead>
-            <tbody>
-              {advisoryAddons.map((a) => (
-                <tr key={a.name}>
-                  <th scope="row">{a.name}</th>
-                  <td className="mono">{a.price}</td>
-                  <td>{a.note}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="info-grid advisory-rules">
-            <InfoCard icon="Scales" title="Straight answers">
-              <ul className="ticks">{ADVISORY_RULES.map((r) => <li key={r}>{r}</li>)}</ul>
-            </InfoCard>
-          </div>
-        </div>
-      </section>
-
-      <section className="burst burst-dusk" id="build-vs-buy" aria-labelledby="bvb-title">
-        <div className="container">
-          <SectionHead id="bvb-title" title="Build, buy, or build around what you have?" sub="This is the question Compass answers for your business — honestly, including when a ready app is the better choice." align="center" />
-          <RouteTable />
-        </div>
-      </section>
-
-      <section className="section" id="sample-roadmap" aria-labelledby="roadmap-title">
-        <div className="container">
-          <SectionHead id="roadmap-title" title="What a Compass Roadmap looks like." sub="Illustrative only — your roadmap is written for your business, with budget ranges for each phase." />
-          <ol className="sample-roadmap">
-            {SAMPLE_PHASES.map((p, i) => (
-              <li key={p.name}>
-                <span className="sample-chip-inline">Sample</span>
-                <span className="sr-phase mono">Phase {i + 1}</span>
-                <h3>{p.name}</h3>
-                <ul className="ticks">{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="section surface-2" id="free-vs-paid" aria-labelledby="fvp-title">
-        <div className="container">
-          <SectionHead id="fvp-title" title="What's free, and what Compass adds." />
-          <div className="two-cards">
-            <div className="sticker-card tone-mehendi">
-              <span className="sticker-icon"><Icon name="ChatCircleDots" size={26} /></span>
-              <h3>Free: the WhatsApp discovery chat</h3>
-              <p>Tell us your business and what&apos;s not working. We&apos;ll tell you honestly where to start — no charge, no obligation.</p>
-            </div>
-            <div className="sticker-card tone-indigo">
-              <span className="sticker-icon"><Icon name="Compass" size={26} /></span>
-              <h3>Paid: Webify Compass</h3>
-              <p>
-                Deeper work — an audit of your setup, a written roadmap with tool choices and budget ranges, or ongoing advisory on your numbers, profit and marketing.
-                {COMPASS_CREDIT.compassCreditable ? ` ${COMPASS_CREDIT.line}` : ""}
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Section id="faq" title="Questions owners ask" tone="mist" side>
+        <FaqList items={FAQS.map((f, i) => ({ key: `strategy-${i}`, q: f.q, a: f.a, category: "process" as const }))} />
+      </Section>
     </Layout>
   );
 }
