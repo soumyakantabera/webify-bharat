@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import QRCode from "qrcode";
+import { ToolBand } from "@/components/site/ToolBand";
 import Footer, { type CtaBand } from "./Footer";
 import Header from "./Header";
 import Motion from "./Motion";
@@ -21,7 +22,7 @@ async function waQr() {
   return qrCache;
 }
 
-export default async function Layout({ children, cta }: { children: ReactNode; cta?: CtaBand }) {
+export default async function Layout({ children, cta, tools = true }: { children: ReactNode; cta?: CtaBand; tools?: boolean }) {
   const qrSvg = await waQr();
   return (
     <>
@@ -31,7 +32,10 @@ export default async function Layout({ children, cta }: { children: ReactNode; c
       <OrgJsonLd />
       <Motion />
       <Header />
-      <main id="main-content">{children}</main>
+      <main id="main-content">
+        {children}
+        {tools ? <ToolBand /> : null}
+      </main>
       <Footer cta={cta} />
       <WaEnhancer qrSvg={qrSvg} href={WA_DEFAULT} />
       <GlossFloat />

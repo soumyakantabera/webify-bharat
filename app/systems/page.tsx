@@ -4,7 +4,7 @@ import Link from "next/link";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
-import { LogoChip } from "@/components/LogoChip";
+import { ToolBand } from "@/components/site/ToolBand";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { GlossaryChip } from "@/components/clarity";
 import { BlockFilterGrid, BlockTile } from "@/components/blocks";
@@ -12,18 +12,16 @@ import { TabbedShowcase } from "@/components/slides/TabbedShowcase";
 import { PageHero, SectionHead } from "@/components/tiles";
 import { Parts } from "@/components/site/blocks";
 import { BLOCK_FILTERS, BLOCK_REPEAT_LINE, blocks, getBlock } from "@/lib/blocks";
-import { getLogo } from "@/lib/logos";
 import { pageMetadata } from "@/lib/page-seo";
 import { getTrade, SHOWCASE_TRADES } from "@/lib/trades";
 import { WA_MSG } from "@/lib/wa";
 
 export const metadata: Metadata = pageMetadata("systems");
 
-const HONEY = ["razorpay", "cashfree", "stripe", "whatsapp", "google-workspace", "microsoft-365", "zoho", "odoo", "tally", "shiprocket", "google-sheets"];
 
 export default function SystemsHub() {
   return (
-    <Layout cta={{ title: "Not sure which parts you need? We'll tell you.", message: WA_MSG.default }}>
+    <Layout tools={false} cta={{ title: "Not sure which parts you need? We'll tell you.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"systems"} />
       <PageHero
         tone="rani"
@@ -92,17 +90,7 @@ export default function SystemsHub() {
         </div>
       </section>
 
-      <section className="section" id="integrations" aria-labelledby="int-title">
-        <div className="container">
-          <SectionHead id="int-title" title="Built around the tools you already use." sub="Shown only to indicate compatibility." />
-          <ul className="logo-honeycomb">
-            {HONEY.map((id) => getLogo(id)).filter(Boolean).map((l) => (
-              <li key={l!.id}><LogoChip logo={l!} showNote={false} /></li>
-            ))}
-          </ul>
-          <p className="center-note"><Link href="/integrations" className="text-link">How we work with your tools <Arw /></Link></p>
-        </div>
-      </section>
+      <div id="integrations"><ToolBand /></div>
     </Layout>
   );
 }

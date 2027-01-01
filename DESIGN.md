@@ -12,7 +12,7 @@ Read this before changing anything visual. If the code and this file disagree, f
 2. **Three parts theme, one part colour.** White, mist, navy and blue fill about three quarters of a page. The other quarter is deep and muted: teal, indigo, steel and slate, on tiles, slides, tabs and prototypes. Section backgrounds stay white, mist or navy. Never yellow, orange, red, lime or bright purple as a surface: the owner rejected them as not serious.
 3. **One surface per thing.** No box inside a box, no frame around a frame, no border around a tile or slab. Fill and space hold things together.
 4. **Lists stay open.** A comparison or a list is rows with thin lines between them, not a grid of boxes.
-5. **Icons are white line drawings**, on navy, a coloured tile or a photo. Nothing behind them. On a white or mist section, use no icon.
+5. **Icons are big, thick and plain.** Line drawings, stroke 2.2 or more, 42px on a small tile and 64px on a coloured one. White on navy and colour, navy on white. Never in their own colour, never in a box: they sit straight on the tile.
 6. **Glass only where something is behind it.** Blur belongs over a photo, a screen or a page that scrolls under it.
 7. **Show the real thing.** A working screen with a plausible day in it, labelled "Sample data". Never grey bars, stock phrases or invented results.
 
@@ -103,14 +103,15 @@ A section has one idea and one graphic. If two sections look the same, one of th
 |---|---|---|
 | Sheet (slab) | One chart or screen on one sheet. White on mist, mist on white. Padding 20 to 34px. Title left, "Sample data" right | `.vw`, `.nx-view` |
 | Slides | One coloured slide at a time, arrows, and tabs or dots. Swipe on a phone. Never move by themselves | `Slides.tsx` |
-| Service tile or slide | Its colour, 48px white icon, name, one line, price, then the real screen | `Scenes.tsx` |
+| Service tile or slide | Its colour, 64px white icon, name, one line, price, then the real screen | `Scenes.tsx` |
 | Advise and build | Two coloured tiles, a short ticked list, one white button | `Advise.tsx` |
 | Glass card | Navy at 80% with blur, white text, overlapping a screen or photo | `.sc-card`, `.pt-toast` |
 | Trade slide | Its colour, photo, problem and three answers, chart on a white sheet | `Trades.tsx` |
-| Steps | White 34px icons on navy, title, one line. Only for a real sequence | `Steps` |
+| Steps | White 42px icons on navy, title, one line. Only for a real sequence | `Steps` |
 | Plans | Four white tiles, the suggested one navy. Never more than one navy | `Plans` |
 | Open list | Rows with lines between | `GapList`, `Owns`, `Faq` |
 | Photo | 12px radius, no caption overlay unless it is a glass card | `Photo.tsx` |
+| Tool logos | One band on every page, each logo in its own colours at one height, sliding right to left like a share market ticker. It stops on hover and with the pause button; with reduced motion it is a still list. List in `CONNECTED`, `lib/logos.ts`. Never call them partners | `ToolBand.tsx` |
 | Field | White, 48px, 1px `#8894AA`, 3px blue outline on focus. The one place a border is allowed | |
 
 **Buttons.** WhatsApp: deep green `#147A47`, white text, the WhatsApp icon, on every ground, and the only green button. Everything else is blue. On a coloured tile: white with navy text and an arrow (`hue-btn`). 48 to 54px, flat.
@@ -143,6 +144,7 @@ Use `components/site/Photo.tsx` with an id from `lib/photos.ts`. Never `public/i
 - Motion answers an action: an order arrives, a sheet rises, a figure rolls (NumberFlow), a tab line grows. 160 to 500ms, `cubic-bezier(0.2, 0.7, 0.2, 1)`.
 - On scroll, one thing only: a chart draws once when it first appears.
 - No fade-up on every section, nothing that loops, bounces, floats or glows.
+- The one exception is the tool logo ticker, asked for by the owner. Nothing else moves by itself.
 - `prefers-reduced-motion` shows everything in its final state.
 
 ## 10. Words

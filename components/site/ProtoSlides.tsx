@@ -13,7 +13,7 @@ const SYSTEMS = [
 const SLIDES: Slide[] = SYSTEMS.map((x) => ({
   name: x.name,
   hue: x.hue,
-  icon: <x.icon size={20} strokeWidth={1.8} aria-hidden="true" />,
+  icon: <x.icon size={24} strokeWidth={2.3} aria-hidden="true" />,
   body: (
     <div className="ps">
       <div className="ps-copy">

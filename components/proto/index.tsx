@@ -25,7 +25,7 @@ export function Systems() {
   return (
     <div className="pt-all">
       <div className="pt-pick" role="group" aria-label="Choose a sample system">
-        {SYSTEMS.map((x, i) => <button key={x.id} type="button" className={`hue-${x.hue}`} aria-pressed={i === at} onClick={() => setAt(i)}><x.icon size={34} strokeWidth={1.5} aria-hidden="true" /><span><strong>{x.name}</strong>{x.does}</span></button>)}
+        {SYSTEMS.map((x, i) => <button key={x.id} type="button" className={`hue-${x.hue}`} aria-pressed={i === at} onClick={() => setAt(i)}><x.icon size={44} strokeWidth={2.2} aria-hidden="true" /><span><strong>{x.name}</strong>{x.does}</span></button>)}
       </div>
       {SYSTEMS.map((x, i) => <div key={x.id} hidden={i !== at}><x.View /></div>)}
     </div>

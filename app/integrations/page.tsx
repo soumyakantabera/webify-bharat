@@ -28,7 +28,7 @@ const BY_JOB: { job: string; icon: string; ids: string[]; extra?: string[] }[] =
 
 export default function Integrations() {
   return (
-    <Layout cta={{ title: "Tell us what you use today.", message: waTool("Zoho / Tally / Odoo / Google / Microsoft"), label: "Ask about my tools" }}>
+    <Layout tools={false} cta={{ title: "Tell us what you use today.", message: waTool("Zoho / Tally / Odoo / Google / Microsoft"), label: "Ask about my tools" }}>
       <BreadcrumbLd seoKey={"integrations"} />
       <PageHero
         title="Keep Tally, Zoho or Google. We join them into one system."

@@ -84,6 +84,12 @@ export const logos: Logo[] = [
   { id: "flipkart", name: "Flipkart", file: "/images/logos/flipkart.svg", group: "marketplace" },
 ];
 
+/** The tools in the band on every page (components/site/ToolBand.tsx), with a shorter label where the name is long. */
+export const CONNECTED: [id: string, label?: string][] = [
+  ["tally"], ["zoho"], ["odoo"], ["erpnext"], ["google-workspace"], ["microsoft-365"], ["whatsapp", "WhatsApp"], ["shiprocket"],
+  ["upi"], ["razorpay"], ["cashfree"], ["stripe"], ["google-maps", "Google Maps"], ["google-ads"], ["meta"], ["instagram"],
+];
+
 export const LOGO_GROUP_LABEL: Record<LogoGroup, string> = {
   pay: "Payments we set up",
   upi: "Payment methods your customers use",

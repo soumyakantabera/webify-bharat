@@ -20,7 +20,7 @@ export function Advise() {
     <div className="ad">
       {HALVES.map((x) => (
         <article key={x.name} className={`hue-${x.hue}`}>
-          <x.icon size={44} strokeWidth={1.4} aria-hidden="true" />
+          <x.icon size={64} strokeWidth={2.2} aria-hidden="true" />
           <h3>{x.name}<span>{x.title}</span></h3>
           <ul>{x.does.map((d) => <li key={d}><Check size={18} strokeWidth={2.4} aria-hidden="true" />{d}</li>)}</ul>
           <Link href={x.href} className="hue-btn">{x.go}<ArrowRight size={18} strokeWidth={2} aria-hidden="true" /></Link>

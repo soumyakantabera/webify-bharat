@@ -82,7 +82,7 @@ function Marketing() {
   );
 }
 
-const at = { size: 20, strokeWidth: 1.8, "aria-hidden": true } as const;
+const at = { size: 26, strokeWidth: 2.3, "aria-hidden": true } as const;
 const SCREENS: Slide[] = [
   { name: "Orders and payments", short: "Orders", hue: "teal", icon: <ShoppingBag {...at} />, body: <Dashboard /> },
   { name: "Website", hue: "blue", icon: <Globe {...at} />, body: <Website /> },

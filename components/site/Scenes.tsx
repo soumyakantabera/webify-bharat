@@ -1,9 +1,7 @@
 import { ArrowRight, ArrowUpRight, Check, Globe, LayoutDashboard, Lock, Megaphone, Navigation, Search, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import { area, curveMonotoneX, line } from "d3-shape";
-import { LogoChip } from "@/components/LogoChip";
 import { EXAMPLE } from "@/lib/examples";
-import { getLogo } from "@/lib/logos";
 import { Slides, type Hue } from "@/components/site/Slides";
 import { services } from "@/lib/services";
 
@@ -129,7 +127,7 @@ export function ServiceScenes() {
         return (
           <li key={s.slug} className={`sc is-${s.slug} hue-${HUE[s.slug]}`}>
             <div className="sc-copy">
-              <I className="sc-mark" size={48} strokeWidth={1.4} aria-hidden="true" />
+              <I className="sc-mark" size={64} strokeWidth={2.2} aria-hidden="true" />
               <h3><Link href={s.href}>{s.name}<ArrowUpRight size={22} strokeWidth={2} aria-hidden="true" /></Link></h3>
               <p>{s.line}</p>
               <p className="sc-price"><strong>{s.price}</strong> a month</p>
@@ -157,7 +155,7 @@ export function ServiceSlides() {
           body: (
             <div className={`sc is-${s.slug}`}>
               <div className="sc-copy">
-                <I className="sc-mark" size={48} strokeWidth={1.4} aria-hidden="true" />
+                <I className="sc-mark" size={64} strokeWidth={2.2} aria-hidden="true" />
                 <h3>{s.name}</h3>
                 <p>{s.line}</p>
                 <p className="sc-price"><strong>{s.price}</strong> a month</p>
@@ -170,9 +168,4 @@ export function ServiceSlides() {
       })}
     />
   );
-}
-
-/** Tools we connect, as their own logos in a ruled grid. */
-export function ToolGrid({ ids }: { ids: string[] }) {
-  return <ul className="sc-tools">{ids.map((id) => { const l = getLogo(id); return l ? <li key={id}><LogoChip logo={l} showNote={false} /></li> : null; })}</ul>;
 }

@@ -53,7 +53,7 @@ export function GapList() {
   return (
     <ul className="nx-gap">
       {GAP.map(([have, missing, us, logos]) => (
-        <li key={have}><div><strong>{have}</strong>{logos.length ? <p aria-hidden="true">{logos.map((id) => { const l = getLogo(id); return l?.file ? <i key={id}><img src={asset(l.file)} alt="" height={18} loading="lazy" /></i> : null; })}</p> : null}</div><span>{missing}</span><b>{us}</b></li>
+        <li key={have}><div><strong>{have}</strong>{logos.length ? <p aria-hidden="true">{logos.map((id) => { const l = getLogo(id); return l?.file ? <i key={id}><img src={asset(l.file)} alt="" height={26} loading="lazy" /></i> : null; })}</p> : null}</div><span>{missing}</span><b>{us}</b></li>
       ))}
     </ul>
   );
@@ -90,7 +90,7 @@ export function Steps() {
   return (
     <ol className="nx-steps">
       {STEPS.map(([I, name, text]) => (
-        <li key={name}><I size={34} strokeWidth={1.5} aria-hidden="true" /><h3>{name}</h3><p>{text}</p></li>
+        <li key={name}><I size={42} strokeWidth={2.2} aria-hidden="true" /><h3>{name}</h3><p>{text}</p></li>
       ))}
     </ol>
   );

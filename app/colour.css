@@ -43,7 +43,7 @@ a.wa-cta.wa-cta--ghost.wa-cta--ghost:hover, .nx-plans article:not(.is-pick) a.wa
 
 /* ---------- Home: screens under the headline ---------- */
 .sl-hero { margin-top: clamp(34px, 4vw, 56px); display: grid; } .sl-hero .sl-bar { margin: 0; gap: 12px; align-items: center; } .sl-hero .sl-nav { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.sl-hero .sl-nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 12px; border-radius: 10px 10px 0 0; background: #1B2B5B; color: #fff; font-weight: 500; transition: background-color 0.2s ease; } .sl-hero .sl-nav button svg { flex: none; color: var(--hue-night); } .sl-hero .sl-nav button:hover { background: #263A75; }
+.sl-hero .sl-nav button { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 0 12px; border-radius: 10px 10px 0 0; background: #1B2B5B; color: #fff; font-weight: 500; transition: background-color 0.2s ease; } .sl-hero .sl-nav button svg { flex: none; color: #fff; } .sl-hero .sl-nav button:hover { background: #263A75; }
 .sl-hero .sl-nav button[aria-pressed="true"] { background: var(--hue); color: var(--hue-on); font-weight: 600; } .sl-hero .sl-nav button[aria-pressed="true"] svg { color: inherit; } .sl-hero :is(.sl-nav, .sl-arrows) button:focus-visible { outline-color: #fff; outline-offset: -5px; }
 .sl-hero .sl-arrows button { background: #1B2B5B; } .sl-hero .sl-arrows button:hover:not(:disabled) { background: #2F5BEA; } .sl-hero .sl-arrows button:disabled { background: #15224A; color: #7583A8; }
 .sl-hero .sl-track { gap: 0; } .sl-hero .sl-slide { border-top: 8px solid var(--hue); background: #fff; } .sl-hero .nx-dash { margin: 0; border-radius: 0; height: 100%; }
@@ -95,11 +95,11 @@ a.wa-cta.wa-cta--ghost.wa-cta--ghost:hover, .nx-plans article:not(.is-pick) a.wa
 
 /* ---------- Home: smaller touches ---------- */
 .nx-path .nx-slip { background: color-mix(in srgb, var(--c) 13%, #fff); }
-.nx-steps li > svg { color: #AFC0F7; }
+.nx-steps li > svg { color: #fff; } .nx-steps li { padding-left: 70px; }
 .nx-plans article:not(.is-pick) { background: #fff; } .nx-plans article:not(.is-pick) { --soft: #3D4962; --rule: rgba(15, 28, 63, 0.13); } .nx-plans article:not(.is-pick) a.wa-cta.wa-cta--primary { background: var(--wa-green); color: var(--wa-ink); } .nx-plans article:not(.is-pick) a.wa-cta.wa-cta--primary:hover { background: var(--wa-hover); }
 
 /* ---------- Prototypes ---------- */
-.pt-pick button > svg { color: var(--hue-night); } .pt-pick button[aria-pressed="true"] { background: var(--hue); } .pt-pick button[aria-pressed="true"] > svg { color: #fff; } .pt-pick button[aria-pressed="true"] span { color: var(--hue-quiet); } .pt-pick button[aria-pressed="true"] strong { color: #fff; }
+.pt-pick button > svg { color: #fff; } .pt-pick button[aria-pressed="true"] { background: var(--hue); } .pt-pick button[aria-pressed="true"] > svg { color: #fff; } .pt-pick button[aria-pressed="true"] span { color: var(--hue-quiet); } .pt-pick button[aria-pressed="true"] strong { color: #fff; }
 .pt { --a: #1F45C9; --a-soft: #E9EEFB; } .pt-brick { --b: #3C3A85; --b-soft: #ECECF6; --a: #3C3A85; --a-soft: #ECECF6; } .pt-green { --b: #1D5F63; --b-soft: #E6F0F0; --a: #1D5F63; --a-soft: #E6F0F0; }
 .pt-rail button[aria-current] { background: var(--a); } .pt-desk .pt-chips button[aria-pressed="true"], .pt-tiers button[aria-pressed="true"], .pt-toggle[aria-checked="true"]::before { background: var(--a); } .pt-people button[aria-pressed="true"], .pt-board li.is-yours { background: var(--a-soft); } .pt-desk .pt-chips button:not([aria-pressed="true"]):hover { background: var(--a-soft); }
 
@@ -127,4 +127,35 @@ a.wa-cta.wa-cta--ghost.wa-cta--ghost:hover, .nx-plans article:not(.is-pick) a.wa
 .nx-path li:nth-child(1) { --n: #24527A; } .nx-path li:nth-child(2) { --c: #24527A; --n: #3C3A85; } .nx-path li:nth-child(3) { --c: #3C3A85; --n: #2A7377; } .nx-path li:nth-child(4) { --c: #2A7377; --n: #1D5F63; } .nx-path li:nth-child(5) { --c: #1D5F63; }
 .sc-card ol i:nth-child(1), .sc-card .sc-key span:nth-child(3)::before { background: #CDB07A !important; } .sc-card ol i:nth-child(2), .sc-card .sc-key span:nth-child(2)::before { background: #7FBFC1 !important; } .sc-card ol i:nth-child(3), .sc-card .sc-key span:nth-child(1)::before { background: #8FA5F5 !important; }
 .tr .vz-fees i { height: 46px; } .tr .vz-board :is(th, td) { padding-block: 17px; } .hs-photo .hs-book { z-index: 3; }
-@media (min-width: 760px) { .pt-line .is-at { flex: 1.5; } }
+@media (min-width: 760px) { .pt-line li { padding-right: 2px; font-size: 12px; letter-spacing: -0.035em; overflow-wrap: normal; } }
+
+/* ---------- Icons: big, thick, one plain colour, straight on the tile ---------- */
+/* White on navy and coloured tiles, navy on white and mist. Nothing behind them. */
+.lucide { stroke-width: 2.3; }
+.sticker-icon, .block-tile-icon, .reach-tile-icon, .industry-tile .industry-tile-icon, .path-card .path-card-icon, .route-icon, .orb-ring { width: auto !important; height: auto !important; padding: 0 !important; border: 0 !important; background: none !important; color: #0F1C3F !important; display: block; margin-top: 0; }
+:is(.sticker-icon, .block-tile-icon, .reach-tile-icon, .industry-tile-icon, .path-card-icon, .route-icon, .orb-ring) svg { display: block; width: 42px; height: 42px; color: #0F1C3F; } .orb-ring::before { display: none; }
+main :is(.info-card, .job-card, .tier-body, .price-cell) h3 > svg.lucide, .est-stage > svg.lucide { width: 32px; height: 32px; color: #0F1C3F; }
+:is(.contact-main, .contact-tile, .send-chips li, .bt-routes li, .launch-banner, .caveat-box, .start-steps li) > svg.lucide { width: 34px; height: 34px; color: #0F1C3F; flex: none; } .contact-main > svg.lucide { width: 54px; height: 54px; }
+:is(.tone-navy, .tone-blue, .tone-green, .surface-dark, .burst) > :is(.sticker-icon, .route-icon) svg { color: #fff; }
+.topic-tile > svg.lucide { width: 46px; height: 46px; } .nx-sec .sc .sc-mark { width: 64px; height: 64px; margin-left: -5px; } .pt-rail .lucide { width: 29px; height: 29px; stroke-width: 2.1; }
+
+/* ---------- Logos of the tools we connect: one band, one height, every page ---------- */
+.tb { background: #fff; padding-block: clamp(34px, 4vw, 56px); } .tb-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 26px; } .tb h2 { margin: 0; font-size: clamp(20px, 1.8vw, 25px); line-height: 1.3; letter-spacing: -0.02em; } .tb-head a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.tk { display: flex; align-items: center; gap: 14px; } .tk-view { flex: 1; min-width: 0; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.tk-run { display: flex; width: max-content; animation: tk 48s linear infinite; } .tk-view:hover .tk-run, .tk.is-paused .tk-run { animation-play-state: paused; } @keyframes tk { to { transform: translateX(-50%); } }
+.tk ul { list-style: none; margin: 0; padding: 0; display: flex; flex: none; } .tk li { flex: none; display: flex; align-items: center; gap: 11px; min-height: 64px; margin-right: clamp(38px, 4.4vw, 64px); font-weight: 600; font-size: 17px; letter-spacing: -0.02em; white-space: nowrap; }
+.tk button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 8px; background: var(--mist); color: #0F1C3F; cursor: pointer; } .tk button:hover { background: #E1E7F3; }
+@media (prefers-reduced-motion: reduce) { .tk-view { -webkit-mask: none; mask: none; } .tk-run { animation: none !important; width: auto; } .tk ul { flex: 1; flex-wrap: wrap; } .tk ul + ul, .tk button { display: none; } }
+.tb img { flex: none; width: 36px; height: 36px; object-fit: contain; } .tb img.is-word { width: auto; max-width: none; height: 32px; }
+.nx-gap li > div i { min-width: 52px; height: 46px; } .nx-gap img { max-width: 64px; max-height: 26px; }
+.logo-chip.logo-chip { border: 0 !important; background: none !important; padding: 0 !important; gap: 9px; font-weight: 600; font-size: 15px; color: var(--ink); } .logo-chip .logo-badge { border: 0 !important; background: none !important; padding: 0 !important; width: auto; height: auto; } .logo-chip .logo-badge img { width: 26px; height: 26px; object-fit: contain; } .logo-chip .logo-badge.is-wide img { width: auto; height: 26px; max-width: 110px; }
+
+/* Older pages: beat the boxed icon and boxed logo rules in glass.css. */
+body :is(.sticker-icon, .block-tile-icon, .reach-tile-icon, .industry-tile .industry-tile-icon, .path-card .path-card-icon, .route-icon, .orb-ring) { display: block !important; width: auto !important; height: auto !important; margin: 0 0 14px !important; border: 0 !important; border-radius: 0 !important; background: none !important; color: #0F1C3F !important; }
+body .blog-cover span { width: clamp(64px, 20%, 104px); border: 0 !important; background: none !important; backdrop-filter: none; } body .blog-cover span::before, body .blog-cover span::after { display: none; } body .blog-cover svg { width: 100%; height: 100%; }
+body .logo-chip .logo-badge { flex: none; width: auto !important; height: auto !important; max-width: none; overflow: visible; } body .logo-chip .logo-badge img { flex: none; max-width: none; } body .logo-chip .logo-badge.is-wide img { width: auto !important; height: 24px !important; max-width: none; } body .logo-chip { flex: none; max-width: none; overflow: visible; clip-path: none !important; } .job-card .logo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.phv-copy h1 > svg.lucide { display: none; } .bt-routes li svg.lucide { color: #0F1C3F; }
+body :is(.sticker-icon, .block-tile-icon, .reach-tile-icon, .industry-tile-icon, .path-card-icon, .route-icon, .orb-ring) { align-self: flex-start; justify-self: start; text-align: left; } body :is(.sticker-icon, .block-tile-icon, .reach-tile-icon, .industry-tile-icon, .path-card-icon, .route-icon) svg { margin: 0 !important; }
+main h3 > svg.lucide:first-child { color: #0F1C3F; }
+body .look-tile h3 svg { width: 32px; height: 32px; color: #0F1C3F !important; } body :is(.info-card, .job-card) h3 svg { color: #0F1C3F; }
+body .tabbed-tab { white-space: normal; text-align: left; }
