@@ -7,14 +7,15 @@ import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { BlockTile, Honeycomb } from "@/components/blocks";
+import { BlockTile } from "@/components/blocks";
 import { GlossaryChip } from "@/components/clarity";
 import { FaqList } from "@/components/FaqList";
 import { PageHero, SectionHead, StickerCard } from "@/components/tiles";
-import { AdCardMock, AiAnswerMock, BroadcastBubbles, MapPinCard, SearchResultMock } from "@/components/svg/mocks";
+import { AdsView, AiView, CampaignView, LocalView, SearchView } from "@/components/site/views";
 import { getBlock } from "@/lib/blocks";
 import { pageMetadata } from "@/lib/page-seo";
 import { getReachService, reachServices, type ReachSlug } from "@/lib/reach";
+import { TagGrid } from "@/components/site/blocks";
 
 export const dynamicParams = false;
 
@@ -31,11 +32,11 @@ const GLOSS_TERM: Partial<Record<ReachSlug, string>> = { seo: "SEO", ads: "SEM /
 const TONE: Record<ReachSlug, string> = { seo: "rani", ads: "marigold", local: "mehendi", "ai-visibility": "rani", campaigns: "marigold" };
 
 function Mock({ slug }: { slug: ReachSlug }) {
-  if (slug === "seo") return <SearchResultMock />;
-  if (slug === "ads") return <AdCardMock />;
-  if (slug === "local") return <MapPinCard />;
-  if (slug === "ai-visibility") return <AiAnswerMock />;
-  return <div className="phone-sm"><BroadcastBubbles /></div>;
+  if (slug === "seo") return <SearchView kind="kirana" />;
+  if (slug === "ads") return <AdsView />;
+  if (slug === "local") return <LocalView />;
+  if (slug === "ai-visibility") return <AiView />;
+  return <CampaignView />;
 }
 
 const STEPS = [
@@ -65,13 +66,13 @@ export default async function ReachPage({ params }: { params: Promise<{ slug: st
         }
         cta={<WhatsAppCTA message={r.waMessage} context="hero" label={`Talk about ${r.short}`} />}
         visual={
-          <div className="nx-mock"><Mock slug={r.slug} /></div>
+          <Mock slug={r.slug} />
         }
       />
 
       <section className="section" id="why" aria-labelledby="why-title">
         <div className="container">
-          <SectionHead kicker="Why it matters" id="why-title" title={`Why ${r.short.toLowerCase()} is worth doing.`} />
+          <SectionHead id="why-title" title={`Why ${r.short.toLowerCase()} is worth doing.`} />
           <div className="sticker-grid">
             {r.why.map((w) => (
               <StickerCard key={w.title} icon={r.icon} title={w.title} tone={TONE[r.slug]}>{w.text}</StickerCard>
@@ -82,14 +83,14 @@ export default async function ReachPage({ params }: { params: Promise<{ slug: st
 
       <section className="section surface-2" id="what" aria-labelledby="what-title">
         <div className="container">
-          <SectionHead kicker="What we do" id="what-title" title="The work, in plain words." />
-          <Honeycomb items={r.whatWeDo} accent={r.colour} />
+          <SectionHead id="what-title" title="The work, in plain words." />
+          <TagGrid items={r.whatWeDo} />
         </div>
       </section>
 
       <section className="section" id="how" aria-labelledby="how-title">
         <div className="container">
-          <SectionHead kicker="How it works" id="how-title" title="Audit → plan → do → report monthly." />
+          <SectionHead id="how-title" title="Audit → plan → do → report monthly." />
           <ol className="mini-road">
             {STEPS.map((s, i) => (
               <li key={s.name}>
@@ -109,7 +110,7 @@ export default async function ReachPage({ params }: { params: Promise<{ slug: st
 
       <section className="section surface-2" id="related" aria-labelledby="related-title">
         <div className="container">
-          <SectionHead kicker="Works best with" id="related-title" title="Pairs well with" sub={`Other Reach services: ${others.map((o) => o.short).join(", ")}.`} />
+          <SectionHead id="related-title" title="Pairs well with" sub={`Other Reach services: ${others.map((o) => o.short).join(", ")}.`} />
           <div className="related-grid">
             {r.related.map((b) => <BlockTile key={b} block={getBlock(b)!} />)}
           </div>
@@ -131,7 +132,7 @@ export default async function ReachPage({ params }: { params: Promise<{ slug: st
 
       <section className="section" id="faq" aria-labelledby="faq-title">
         <div className="container narrow">
-          <SectionHead kicker="Questions" id="faq-title" title={`${r.short}: questions, answered.`} />
+          <SectionHead id="faq-title" title={`${r.short}: questions, answered.`} />
           <FaqList items={r.faqs.map((f, i) => ({ key: `${r.slug}-${i}`, q: f.q, a: f.a, category: "process" as const }))} />
         </div>
       </section>

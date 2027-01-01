@@ -5,7 +5,7 @@ import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { PageHero, SectionHead, StickerCard } from "@/components/tiles";
-import { DecisionTree } from "@/components/svg/flows";
+import { RouteTable } from "@/components/site/blocks";
 import { BillingToggle, InfoCard } from "@/components/pricing";
 import { ADVISORY_RULES, ADVISORY_START, advisoryAddons, advisoryCompare, advisoryOneOffs, advisoryPlans, COMPASS_CREDIT, COMPASS_FREE_RULE, compassOffers, type AdvisoryPlan } from "@/lib/compass";
 import { pageMetadata } from "@/lib/page-seo";
@@ -60,8 +60,8 @@ function AdvisoryCard({ plan, gst }: { plan: AdvisoryPlan; gst: string }) {
 }
 
 function CompareCell({ v }: { v: boolean | string }) {
-  if (v === true) return <span className="cell-yes" role="img" aria-label="Included"><Icon name="CheckCircle" size={20} weight="fill" /></span>;
-  if (v === false) return <span className="cell-no" role="img" aria-label="Not included"><Icon name="Minus" size={18} weight="bold" /></span>;
+  if (v === true) return <span className="cell-yes" role="img" aria-label="Included"><Icon name="CheckCircle" size={20} /></span>;
+  if (v === false) return <span className="cell-no" role="img" aria-label="Not included"><Icon name="Minus" size={18} /></span>;
   return <span className="cell-text">{v}</span>;
 }
 
@@ -71,7 +71,6 @@ export default function Strategy() {
     <Layout cta={{ title: "One session. A clear plan.", message: WA_MSG.strategy, label: "Book a strategy session" }}>
       <BreadcrumbLd seoKey={"strategy"} />
       <PageHero
-        kicker="Strategy · paid consulting"
         title="Know what to build before you spend a rupee on it."
         sub="A practical plan for your website, payments, software and marketing — including whether Zoho, Odoo, Google, Microsoft or a custom build fits you best. Then, if you want it, ongoing help with your numbers, profit and marketing."
         cta={<WhatsAppCTA message={WA_MSG.strategy} context="hero" label="Book a strategy session" />}
@@ -79,7 +78,7 @@ export default function Strategy() {
 
       <section className="section" id="who" aria-labelledby="who-title">
         <div className="container">
-          <SectionHead kicker="Who it's for" id="who-title" title="Webify Compass is for you if…" />
+          <SectionHead id="who-title" title="Webify Compass is for you if…" />
           <div className="sticker-grid is-four">
             {WHO.map((w) => (
               <StickerCard key={w.title} icon={w.icon} title={w.title} tone="indigo" />
@@ -90,7 +89,7 @@ export default function Strategy() {
 
       <section className="section surface-2" id="offers" aria-labelledby="offers-title">
         <div className="container">
-          <SectionHead kicker="Three ways to start" id="offers-title" title="Session, audit or roadmap." sub={COMPASS_FREE_RULE} />
+          <SectionHead id="offers-title" title="Session, audit or roadmap." sub={COMPASS_FREE_RULE} />
           <div className="ticket-row is-three">
             {compassOffers.map((o, i) => (
               <article key={o.slug} className="tier-ticket">
@@ -110,14 +109,13 @@ export default function Strategy() {
               </article>
             ))}
           </div>
-          {COMPASS_CREDIT.compassCreditable ? <p className="center-note"><Icon name="custom:rupee-coin" size={18} /> {COMPASS_CREDIT.line}</p> : null}
+          {COMPASS_CREDIT.compassCreditable ? <p className="center-note">{COMPASS_CREDIT.line}</p> : null}
         </div>
       </section>
 
       <section className="section" id="advisory" aria-labelledby="advisory-title">
         <div className="container">
           <SectionHead
-            kicker="Ongoing · Compass Advisory"
             id="advisory-title"
             title="Selling well, but not making money? Let's fix that together."
             sub="Every plan includes a free weekly live meeting online to go through your situation. What the price changes is the depth of the strategy work: year-end statements, reports, profit review, marketing strategy and turnaround plans. Monthly, yearly or pay as you go."
@@ -158,7 +156,7 @@ export default function Strategy() {
 
       <section className="section surface-2" id="pay-as-you-go" aria-labelledby="payg-title">
         <div className="container">
-          <SectionHead kicker="Pay as you go" id="payg-title" title="Need it once? Pay once." sub="No plan needed. Order a single piece of work, any time of year." />
+          <SectionHead id="payg-title" title="Need it once? Pay once." sub="No plan needed. Order a single piece of work, any time of year." />
           <div className="ticket-row is-three">
             {advisoryOneOffs.map((o) => (
               <article key={o.slug} className="tier-ticket">
@@ -191,7 +189,7 @@ export default function Strategy() {
 
       <section className="section" id="advisory-addons" aria-labelledby="adv-addons-title">
         <div className="container">
-          <SectionHead kicker="Add-ons" id="adv-addons-title" title="Add what your business needs." />
+          <SectionHead id="adv-addons-title" title="Add what your business needs." />
           <table className="addon-table">
             <thead>
               <tr>
@@ -221,15 +219,13 @@ export default function Strategy() {
       <section className="burst burst-dusk" id="build-vs-buy" aria-labelledby="bvb-title">
         <div className="container">
           <SectionHead id="bvb-title" title="Build, buy, or build around what you have?" sub="This is the question Compass answers for your business — honestly, including when a ready app is the better choice." align="center" />
-          <div className="decision-card">
-            <DecisionTree />
-          </div>
+          <RouteTable />
         </div>
       </section>
 
       <section className="section" id="sample-roadmap" aria-labelledby="roadmap-title">
         <div className="container">
-          <SectionHead kicker="Sample roadmap" id="roadmap-title" title="What a Compass Roadmap looks like." sub="Illustrative only — your roadmap is written for your business, with budget ranges for each phase." />
+          <SectionHead id="roadmap-title" title="What a Compass Roadmap looks like." sub="Illustrative only — your roadmap is written for your business, with budget ranges for each phase." />
           <ol className="sample-roadmap">
             {SAMPLE_PHASES.map((p, i) => (
               <li key={p.name}>
@@ -245,7 +241,7 @@ export default function Strategy() {
 
       <section className="section surface-2" id="free-vs-paid" aria-labelledby="fvp-title">
         <div className="container">
-          <SectionHead kicker="Free vs paid" id="fvp-title" title="What's free, and what Compass adds." />
+          <SectionHead id="fvp-title" title="What's free, and what Compass adds." />
           <div className="two-cards">
             <div className="sticker-card tone-mehendi">
               <span className="sticker-icon"><Icon name="ChatCircleDots" size={26} /></span>

@@ -10,7 +10,7 @@ import { GlossaryChip } from "@/components/clarity";
 import { BlockFilterGrid, BlockTile } from "@/components/blocks";
 import { TabbedShowcase } from "@/components/slides/TabbedShowcase";
 import { PageHero, SectionHead } from "@/components/tiles";
-import { BlockStack } from "@/components/svg/BlockStack";
+import { Parts } from "@/components/site/blocks";
 import { BLOCK_FILTERS, BLOCK_REPEAT_LINE, blocks, getBlock } from "@/lib/blocks";
 import { getLogo } from "@/lib/logos";
 import { pageMetadata } from "@/lib/page-seo";
@@ -23,10 +23,9 @@ const HONEY = ["razorpay", "cashfree", "stripe", "whatsapp", "google-workspace",
 
 export default function SystemsHub() {
   return (
-    <Layout cta={{ title: "Not sure which blocks you need? That's our job.", message: WA_MSG.default }}>
+    <Layout cta={{ title: "Not sure which parts you need? We'll tell you.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"systems"} />
       <PageHero
-        kicker="What goes inside"
         tone="rani"
         title="Start with the parts you need. Add the rest later."
         sub={
@@ -41,7 +40,7 @@ export default function SystemsHub() {
         <div className="container">
           <SectionHead id="blocks-title" title="Every part we can build" />
           <BlockFilterGrid
-            label="Filter blocks"
+            label="Filter parts"
             filters={BLOCK_FILTERS}
             items={[
               ...blocks.map((b) => ({ id: b.slug, filter: b.filter, node: <BlockTile block={b} /> })),
@@ -64,7 +63,7 @@ export default function SystemsHub() {
 
       <section className="burst burst-dusk" id="combine" aria-labelledby="combine-title">
         <div className="container">
-          <SectionHead id="combine-title" title="How blocks combine — pick a business." sub="Every combination is a starting point. Yours will be different." align="center" />
+          <SectionHead id="combine-title" title="Pick a business to see its parts" sub="Every combination is a starting point. Yours will be different." align="center" />
           <div className="on-light">
             <TabbedShowcase
               label="Business type"
@@ -79,7 +78,7 @@ export default function SystemsHub() {
                   ),
                   panel: (
                     <div className="showcase-panel">
-                      <BlockStack highlight={t.blocks} label={`Blocks for ${t.name}`} />
+                      <Parts on={t.blocks} label={`Parts for ${t.name}`} />
                       <div>
                         <h3>{t.blocks.map((b) => getBlock(b)!.short).join(" + ")}</h3>
                         <ul className="ticks">{t.organise.map((o) => <li key={o}>{o}</li>)}</ul>
@@ -95,7 +94,7 @@ export default function SystemsHub() {
 
       <section className="section" id="integrations" aria-labelledby="int-title">
         <div className="container">
-          <SectionHead kicker="Works with" id="int-title" title="Built around the tools you already use." sub="Shown only to indicate compatibility." />
+          <SectionHead id="int-title" title="Built around the tools you already use." sub="Shown only to indicate compatibility." />
           <ul className="logo-honeycomb">
             {HONEY.map((id) => getLogo(id)).filter(Boolean).map((l) => (
               <li key={l!.id}><LogoChip logo={l!} showNote={false} /></li>

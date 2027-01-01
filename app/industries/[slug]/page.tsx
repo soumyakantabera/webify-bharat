@@ -9,21 +9,20 @@ import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { LogoChip } from "@/components/LogoChip";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { RentOwnStepper } from "@/components/blocks";
-import { DaySlide } from "@/components/industries";
-import { PrototypeTeaser } from "@/components/prototypes/PrototypeTeaser";
 import { FaqList } from "@/components/FaqList";
-import { StoryRail } from "@/components/slides/StoryRail";
-import { BlockStack } from "@/components/svg/BlockStack";
-import { MapPinCard, SearchResultMock } from "@/components/svg/mocks";
-import { FlipCard, PageHero, SectionHead } from "@/components/tiles";
+import { PageHero, SectionHead } from "@/components/tiles";
 import { getBlock } from "@/lib/blocks";
 import { getChannelSet } from "@/lib/channels";
 import { getIndustryPage, industryPages } from "@/lib/industries";
 import { getLogo } from "@/lib/logos";
 import { pageMetadata } from "@/lib/page-seo";
 import { publishedPrototypes } from "@/lib/prototypes";
-import { waIndustry, waPrototypes } from "@/lib/wa";
+import { waIndustry, waPrototype } from "@/lib/wa";
+import { Climb, DayLine, PairTable, Parts } from "@/components/site/blocks";
+import { LocalView } from "@/components/site/views";
+import { EXAMPLE } from "@/lib/examples";
+
+const LOCAL_NAME: Record<string, string> = { retail: EXAMPLE.kirana.name, restaurant: EXAMPLE.restaurant.name, healthcare: EXAMPLE.clinic.name, manufacturing: EXAMPLE.traders.name };
 
 export const dynamicParams = false;
 
@@ -58,52 +57,24 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           visual={ind.slug === "real-estate" ? undefined : <TradeView slug={ind.slug} />}
         />
 
-        <section className="section surface-2" id="day" aria-labelledby="day-title">
+        <section className="nx-sec tone-navy" id="day" aria-labelledby="day-title">
           <div className="container">
-            <SectionHead kicker="A day, made easier" id="day-title" title={`A day in your ${ind.place}.`} sub="Each moment names the block that quietly helps. Illustrative — your day shapes your build." />
-            <StoryRail label={`A day in your ${ind.place}`} slides={ind.day.map((m) => ({ id: m.time, node: <DaySlide moment={m} accent={ind.colour} /> }))} />
+            <SectionHead id="day-title" title={`A day in your ${ind.place}.`} sub="Each moment names the block that quietly helps. An example; your day shapes your build." />
+            <DayLine day={ind.day} />
           </div>
         </section>
 
         <section className="section" id="pain-fix" aria-labelledby="pf-title">
           <div className="container">
-            <SectionHead kicker="Sound familiar?" id="pf-title" title="The usual headaches — and what we'd build instead." sub="Flip a card to see the fix." />
-            <div className="flip-grid">
-              {ind.pains.map((p, i) => {
-                const block = getBlock(p.block);
-                return (
-                  <FlipCard
-                    key={p.pain}
-                    id={`${ind.slug}-pain-${i}`}
-                    label={p.pain}
-                    flipLabel="See the fix"
-                    front={
-                      <>
-                        <span className="pain-mark" aria-hidden="true">
-                          “
-                        </span>
-                        <span className="flip-quote">{p.pain}</span>
-                      </>
-                    }
-                    back={
-                      <>
-                        <span className="flip-title">
-                          {block ? <Icon name={block.icon} size={20} /> : null} {block?.name}
-                        </span>
-                        <span className="flip-quote">{p.fix}</span>
-                      </>
-                    }
-                  />
-                );
-              })}
-            </div>
+            <SectionHead id="pf-title" title="The usual headaches, and what we'd build" />
+            <PairTable head={["What goes wrong", "What we'd build"]} rows={ind.pains.map((p) => ({ a: p.pain, b: p.fix, href: `/systems/${p.block}`, link: getBlock(p.block)?.name }))} />
           </div>
         </section>
 
         <section className="section surface-2" id="stack" aria-labelledby="stack-title">
           <div className="container ind-stack">
             <div>
-              <SectionHead kicker="Starting stack" id="stack-title" title={`A typical starting stack for ${ind.howNoun}.`} sub="A starting point — we tailor from here." />
+              <SectionHead id="stack-title" title={`A typical starting stack for ${ind.howNoun}.`} sub="A starting point — we tailor from here." />
               <ul className="ind-stack-links">
                 {ind.stack.map((b) => {
                   const block = getBlock(b)!;
@@ -120,14 +91,14 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                 })}
               </ul>
             </div>
-            <BlockStack highlight={ind.stack} label={`Blocks ${ind.howNoun} usually starts with`} />
+            <Parts on={ind.stack} label={`Parts ${ind.howNoun} usually starts with`} />
           </div>
         </section>
 
         {channel ? (
           <section className="section ind-burst" id="rent-own" aria-labelledby="ro-title">
             <div className="container">
-              <SectionHead kicker="Rent + Own" id="ro-title" title="Keep the apps for new customers. Own the channel for regulars." />
+              <SectionHead id="ro-title" title="Keep the apps for new customers. Own the channel for regulars." />
               <div className="ro-logos" aria-label="Apps we work alongside">
                 <span>Works alongside</span>
                 {ind.marketplaces.map((m) => {
@@ -135,19 +106,16 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
                   return logo ? <LogoChip key={m} logo={logo} showNote={false} /> : null;
                 })}
               </div>
-              <RentOwnStepper set={channel} />
+              <Climb set={channel} />
             </div>
           </section>
         ) : null}
 
         <section className="section" id="local" aria-labelledby="local-title">
           <div className="container local-tile">
-            <div className="local-art" aria-hidden="true">
-              <MapPinCard className="local-map" />
-              <SearchResultMock query={ind.nearMe} className="local-search" />
-            </div>
+            <LocalView q={ind.nearMe} name={LOCAL_NAME[ind.slug] ?? "Your business"} />
             <div>
-              <SectionHead kicker="Get found" id="local-title" title={`Be found for “${ind.nearMe}”.`} sub="Google Business Profile, maps, reviews and city pages — set up properly, then kept up to date." />
+              <SectionHead id="local-title" title={`Be found for “${ind.nearMe}”.`} sub="Google Business Profile, maps, reviews and city pages — set up properly, then kept up to date." />
               <Link href="/marketing/local" className="text-link">
                 How Reach Local works <Arw />
               </Link>
@@ -157,21 +125,19 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
         <section className="section surface-2" id="prototype" aria-labelledby="proto-title">
           <div className="container">
-            <SectionHead kicker="Prototype Room" id="proto-title" title="Start from a prototype, not a blank page." sub="Concept views only. Ask on WhatsApp and we'll walk you through it — then rebuild it around you." />
-            <div className="proto-row">
+            <SectionHead id="proto-title" title="Start from a prototype, not a blank page." sub="Ask on WhatsApp and we'll walk you through it, then rebuild it around you." />
+            <ul className="nx-services nx-asks">
               {protos.map((p) => (
-                <PrototypeTeaser key={p.slug} proto={p} />
+                <li key={p.slug}><h3>{p.name}</h3><p>{p.shows.join(", ")}</p><WhatsAppCTA message={waPrototype(p.name)} context="industry-prototypes" variant="ghost" label="Ask about this" /></li>
               ))}
-            </div>
-            <div className="center-cta">
-              <WhatsAppCTA message={waPrototypes(ind.waLabel)} context="industry-prototypes" variant="ghost" label={own.length ? `Show me the ${ind.place} prototype` : "Show me a prototype like this"} />
-            </div>
+            </ul>
+            <p className="nx-after"><Link href="/prototypes">Try the working samples</Link></p>
           </div>
         </section>
 
         <section className="section" id="faq" aria-labelledby="faq-title">
           <div className="container narrow">
-            <SectionHead kicker="Questions" id="faq-title" title={`${ind.name}: questions, answered.`} />
+            <SectionHead id="faq-title" title={`${ind.name}: questions, answered.`} />
             <FaqList items={ind.faqs.map((f, i) => ({ key: `${ind.slug}-${i}`, q: f.q, a: f.a, category: "custom" as const }))} />
           </div>
         </section>

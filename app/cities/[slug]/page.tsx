@@ -7,10 +7,8 @@ import { IndiaDotMap } from "@/components/svg/IndiaDotMap";
 import { BreadcrumbLd, LdScript, SITE_URL } from "@/components/SeoLd";
 import { LogoChip } from "@/components/LogoChip";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { RentOwnStepper } from "@/components/blocks";
 import { CityTile } from "@/components/cities/CityTile";
 import { FaqList } from "@/components/FaqList";
-import { WhatsAppChatMock } from "@/components/svg/mocks";
 import { PageHero, PathCard, SectionHead, StickerCard } from "@/components/tiles";
 import { getChannelSet } from "@/lib/channels";
 import { cities, cityGreeting, getCity, getZone, nearbyCities } from "@/lib/cities";
@@ -19,6 +17,8 @@ import { addons, getStage } from "@/lib/offers";
 import { pageMetadata } from "@/lib/page-seo";
 import { paths } from "@/lib/paths";
 import { waCity } from "@/lib/wa";
+import { Climb } from "@/components/site/blocks";
+import { ChatView } from "@/components/site/views";
 
 export const dynamicParams = false;
 
@@ -102,7 +102,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
 
       <section className="section surface-2" id="industries" aria-labelledby="ind-title">
         <div className="container">
-          <SectionHead kicker={`${city.state}`} id="ind-title" title={`Local industries going digital in ${city.name}.`} sub="Common trades here. We build for any business." />
+          <SectionHead id="ind-title" title={`Local industries going digital in ${city.name}.`} sub="Common trades here. We build for any business." />
           <div className="sticker-grid is-three">
             {city.industries.map((name, i) => (
               <StickerCard key={name} icon={industryIcon(name)} title={name} tone={TONES[i % TONES.length]} />
@@ -118,7 +118,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
 
       <section className="section ind-burst" id="rent-own" aria-labelledby="ro-title" style={{ ["--accent" as string]: "var(--indigo)" }}>
         <div className="container">
-          <SectionHead kicker="Rent + Own" id="ro-title" title="Keep the marketplace for new buyers. Own the catalogue for regulars." />
+          <SectionHead id="ro-title" title="Keep the marketplace for new buyers. Own the catalogue for regulars." />
           <div className="ro-logos" aria-label="Apps we work alongside">
             <span>Works alongside</span>
             {["amazon", "flipkart"].map((m) => {
@@ -126,25 +126,16 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
               return logo ? <LogoChip key={m} logo={logo} showNote={false} /> : null;
             })}
           </div>
-          <RentOwnStepper set={store} />
+          <Climb set={store} />
         </div>
       </section>
 
       {hasFood ? (
         <section className="section" id="food" aria-labelledby="food-title">
           <div className="container local-tile">
-            <div className="local-art" aria-hidden="true">
-              <WhatsAppChatMock
-                className="local-search"
-                messages={[
-                  { from: "them", text: "Same order as last Friday?" },
-                  { from: "you", text: "Yes! Paid by UPI" },
-                  { from: "them", text: "Ready in 25 minutes" },
-                ]}
-              />
-            </div>
+            <ChatView messages={[{ from: "them", text: "Same order as last Friday?" }, { from: "you", text: "2 veg thali and 1 paneer masala, ₹640. Pay here and we start cooking." }, { from: "them", text: "Paid" }, { from: "you", text: "Thank you. Ready in 25 minutes." }]} ran={["Found last Friday's order", "Sent a UPI link", "Told the kitchen", "Sent the invoice"]} />
             <div>
-              <SectionHead kicker="Restaurants & cloud kitchens" id="food-title" title={`Direct orders for ${city.name}'s regulars.`} sub="Keep the delivery apps for new customers. Give regulars a menu they can order from directly, with payments and order updates on WhatsApp." />
+              <SectionHead id="food-title" title={`Direct orders for ${city.name}'s regulars.`} sub="Keep the delivery apps for new customers. Give regulars a menu they can order from directly, with payments and order updates on WhatsApp." />
               <Link href="/industries/restaurant" className="text-link">
                 How we build for restaurants <Arw />
               </Link>
@@ -155,7 +146,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
 
       <section className="section surface-2" id="paths" aria-labelledby="paths-title">
         <div className="container">
-          <SectionHead kicker="Where are you today?" id="paths-title" title={`Starting, organising or growing in ${city.name}?`} />
+          <SectionHead id="paths-title" title={`Starting, organising or growing in ${city.name}?`} />
           <div className="path-grid">
             {paths.map((p) => (
               <PathCard key={p.slug} path={p} />
@@ -166,7 +157,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
 
       <section className="section" id="nearby" aria-labelledby="nearby-title">
         <div className="container">
-          <SectionHead kicker="Nearby" id="nearby-title" title={`Cities near ${city.name}.`} />
+          <SectionHead id="nearby-title" title={`Cities near ${city.name}.`} />
           <div className="city-grid is-three">
             {nearbyCities(city).map((c) => (
               <CityTile key={c.slug} city={c} />
@@ -182,7 +173,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
 
       <section className="section surface-2" id="faq" aria-labelledby="faq-title">
         <div className="container narrow">
-          <SectionHead kicker="Questions" id="faq-title" title={`${city.name}: questions, answered.`} />
+          <SectionHead id="faq-title" title={`${city.name}: questions, answered.`} />
           <FaqList items={faqs.map((f, i) => ({ key: `${city.slug}-${i}`, q: f.q, a: f.a, category: "custom" as const }))} />
         </div>
       </section>

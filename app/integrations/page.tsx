@@ -9,7 +9,7 @@ import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { GlossaryChip } from "@/components/clarity";
 import { OrderPath } from "@/components/site/OrderPath";
 import { PageHero, SectionHead } from "@/components/tiles";
-import { AccessLayers, WhiteLabelSwap } from "@/components/svg/positioning";
+import { AccessView, BrandView, ConnectView } from "@/components/site/views";
 import { BUILD_ROUTES, WHITE_LABEL_LINE } from "@/lib/build-routes";
 import { getLogo, type Logo } from "@/lib/logos";
 import { pageMetadata } from "@/lib/page-seo";
@@ -31,10 +31,10 @@ export default function Integrations() {
     <Layout cta={{ title: "Tell us what you use today.", message: waTool("Zoho / Tally / Odoo / Google / Microsoft"), label: "Ask about my tools" }}>
       <BreadcrumbLd seoKey={"integrations"} />
       <PageHero
-        kicker="Integrations"
         title="Keep Tally, Zoho or Google. We join them into one system."
         sub="No starting over: we connect what you already use — Zoho, Odoo, Tally, Google Workspace, Microsoft 365 — or build only for you."
         cta={<WhatsAppCTA message={waTool("Zoho / Tally / Odoo / Google / Microsoft")} context="hero" label="Ask about my tools" />}
+        visual={<ConnectView />}
       />
 
       <section className="section" id="path" aria-labelledby="path-title">
@@ -46,7 +46,7 @@ export default function Integrations() {
 
       <section className="burst burst-peacock" id="five-ways" aria-labelledby="five-title">
         <div className="container">
-          <SectionHead id="five-title" title="Five ways we build — one system at the end." sub="The route changes where we start, and the setup cost. Not who it's for." align="center" />
+          <SectionHead id="five-title" title="Five ways to build it, one system at the end" sub="The route changes where we start, and the setup cost. Not who it's for." align="center" />
           <div className="route-grid">
             {BUILD_ROUTES.map((r) => (
               <Link key={r.slug} href={r.href} className="route-tile link-card">
@@ -64,7 +64,7 @@ export default function Integrations() {
 
       <section className="section" id="by-job" aria-labelledby="job-title">
         <div className="container">
-          <SectionHead kicker="Works with" id="job-title" title="The tools we build on and connect, by job." sub="Shown only to indicate compatibility — we're not an official partner unless stated." />
+          <SectionHead id="job-title" title="The tools we build on and connect, by job." sub="Shown only to indicate compatibility — we're not an official partner unless stated." />
           <div className="job-grid">
             {BY_JOB.map((j) => (
               <div key={j.job} className="job-card">
@@ -83,7 +83,7 @@ export default function Integrations() {
 
       <section className="section surface-2" id="budget-route" aria-labelledby="budget-title">
         <div className="container">
-          <SectionHead kicker="The budget route" id="budget-title" title="Ready apps, configured for you." sub="Standard needs and a tight budget? We set up Zoho or Odoo properly instead of building from scratch." />
+          <SectionHead id="budget-title" title="Ready apps, configured for you." sub="Standard needs and a tight budget? We set up Zoho or Odoo properly instead of building from scratch." />
           <div className="two-cards">
             <div className="sticker-card tone-peacock">
               <span className="sticker-icon"><Icon name="Wrench" size={26} /></span>
@@ -111,9 +111,9 @@ export default function Integrations() {
 
       <section className="section" id="white-label" aria-labelledby="wl-title">
         <div className="container split">
-          <WhiteLabelSwap />
+          <BrandView />
           <div>
-            <SectionHead kicker={WHITE_LABEL_LINE} id="wl-title" title="Your logo on everything we build — or ours. Your choice." sub={<><GlossaryChip term="White-label">White-labelling</GlossaryChip> is free on every plan.</>} />
+            <SectionHead id="wl-title" title="Your logo on everything we build" sub={<><GlossaryChip term="White-label">White-labelling</GlossaryChip> is free on every plan.</>} />
           </div>
         </div>
       </section>
@@ -121,7 +121,7 @@ export default function Integrations() {
       <section className="section surface-2" id="data" aria-labelledby="data-title">
         <div className="container split">
           <div>
-            <SectionHead kicker="Data & access" id="data-title" title="Your data stays yours — and only the right people see it." />
+            <SectionHead id="data-title" title="Your data stays yours, and only the right people see it" />
             <ul className="ticks">
               <li>Role-based access: each person sees only what their role allows</li>
               <li>Automated backups for every business database</li>
@@ -129,7 +129,7 @@ export default function Integrations() {
               <li>Your domain, payment account and WhatsApp number stay in your name</li>
             </ul>
           </div>
-          <AccessLayers />
+          <AccessView />
         </div>
       </section>
     </Layout>

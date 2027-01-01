@@ -29,7 +29,7 @@ computer or print shop without the fonts installed. PNGs are for uploading.
 ## Rebuilding
 
 ```bash
-pip install fonttools brotli
+pip install fonttools brotli uharfbuzz
 python3 scripts/brand/build_kit.py
 node scripts/brand/rasterize_kit.mjs
 ```

@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { featureRows, getStage, limitRows, stages, type FeatureCell, type StageSlug } from "@/lib/offers";
+import { asset } from "@/lib/asset";
+import { getLogo } from "@/lib/logos";
 import { gstNote } from "@/lib/site";
 import { services, tradeGroups } from "@/lib/services";
 import { waTier } from "@/lib/wa";
@@ -39,18 +41,18 @@ export function ServiceList() {
   );
 }
 
-const GAP = [
-  ["Zoho, Odoo, Tally, Google", "Nobody to choose, set up and customise them", "We plan, configure or build it in your brand"],
-  ["UPI and payment gateways", "Not connected to invoices, WhatsApp or books", "We connect them to the rest of your business"],
-  ["Zomato, Swiggy, Amazon", "Every repeat order pays the app again", "We build your own channel for regulars"],
-  ["Freelancers and agencies", "Nobody who stays after launch", "Support is part of every monthly plan"],
+const GAP: [string, string, string, string[]][] = [
+  ["Zoho, Odoo, Tally, Google", "Nobody to choose, set up and customise them", "We plan, configure or build it in your brand", ["tally", "zoho", "google"]],
+  ["UPI and payment gateways", "Not connected to invoices, WhatsApp or books", "We connect them to the rest of your business", ["upi", "razorpay", "stripe"]],
+  ["Zomato, Swiggy, Amazon", "Every repeat order pays the app again", "We build your own channel for regulars", ["zomato", "swiggy", "amazon"]],
+  ["Freelancers and agencies", "Nobody who stays after launch", "Support is part of every monthly plan", []],
 ];
 
 export function GapList() {
   return (
     <ul className="nx-gap">
-      {GAP.map(([have, missing, us]) => (
-        <li key={have}><strong>{have}</strong><span>{missing}</span><b>{us}</b></li>
+      {GAP.map(([have, missing, us, logos]) => (
+        <li key={have}><div><strong>{have}</strong>{logos.length ? <p aria-hidden="true">{logos.map((id) => { const l = getLogo(id); return l?.file ? <i key={id}><img src={asset(l.file)} alt="" height={18} loading="lazy" /></i> : null; })}</p> : null}</div><span>{missing}</span><b>{us}</b></li>
       ))}
     </ul>
   );

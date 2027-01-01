@@ -3,8 +3,8 @@ export const PALETTE = [
   { name: "Navy", hex: "#0F1C3F", role: "Hero, how it works, footer", light: false },
   { name: "Blue", hex: "#1F45C9", role: "Buttons, links, main chart series", light: false },
   { name: "Green", hex: "#1B6B52", role: "Paid, done", light: false },
-  { name: "Ochre", hex: "#B87A12", role: "Waiting, second chart series", light: true },
-  { name: "Brick", hex: "#B5482F", role: "Costs and losses", light: false },
+  { name: "Ochre", hex: "#C08A00", role: "Waiting, second chart series", light: true },
+  { name: "Brick", hex: "#B23A2A", role: "Costs and losses", light: false },
   { name: "Mist", hex: "#F3F5F9", role: "Alternate sections", light: true },
 ];
 
@@ -12,7 +12,7 @@ export const LOGO_FILES = [
   { file: "webify-bharat-horizontal.svg", name: "Main logo", dark: false },
   { file: "webify-bharat-stacked.svg", name: "Stacked", dark: false },
   { file: "webify-bharat-mark.svg", name: "Mark only", dark: false },
-  { file: "webify-bharat-on-gradient.svg", name: "On dark", dark: true },
+  { file: "webify-bharat-on-navy.svg", name: "On dark", dark: true },
   { file: "webify-bharat-mono-white.svg", name: "One colour, white", dark: true },
   { file: "webify-bharat-mono-ink.svg", name: "One colour, black", dark: false },
 ] as const;

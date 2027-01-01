@@ -52,15 +52,15 @@ export function StageCard({ stage }: { stage: Stage }) {
 }
 
 function Cell({ v }: { v: FeatureCell }) {
-  if (v === true) return <span className="cell-yes" role="img" aria-label="Included"><Icon name="CheckCircle" size={20} weight="fill" /></span>;
-  if (v === false) return <span className="cell-no" role="img" aria-label="Not included"><Icon name="Minus" size={18} weight="bold" /></span>;
+  if (v === true) return <span className="cell-yes" role="img" aria-label="Included"><Icon name="CheckCircle" size={20} /></span>;
+  if (v === false) return <span className="cell-no" role="img" aria-label="Not included"><Icon name="Minus" size={18} /></span>;
   return <span className="cell-text">{v}</span>;
 }
 
 function LimitCell({ v }: { v: LimitValue }) {
-  if (v === null) return <span className="cell-no" role="img" aria-label="Not available"><Icon name="Minus" size={18} weight="bold" /></span>;
+  if (v === null) return <span className="cell-no" role="img" aria-label="Not available"><Icon name="Minus" size={18} /></span>;
   if (v === "agreed") return <span className="cell-text">Agreed</span>;
-  if (v === "unlimited") return <span className="cell-unlimited"><Icon name="Infinity" size={16} weight="bold" /> Unlimited</span>;
+  if (v === "unlimited") return <span className="cell-unlimited"><Icon name="Infinity" size={16} /> Unlimited</span>;
   return <span className="mono">{v.toLocaleString("en-IN")}</span>;
 }
 

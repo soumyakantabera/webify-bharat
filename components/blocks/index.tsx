@@ -1,16 +1,12 @@
 import { Arw } from "@/components/Glyph";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { ChatFlow, ConnectHub, FilingStamp, InvoiceFan } from "@/components/svg/flows";
-import { MoneyPath } from "@/components/svg/MoneyPath";
-import { MockScreen, OwnerDashboard, PipelineBoard, SearchResultMock, WorkspaceMock } from "@/components/svg/mocks";
-import { AccessLayers } from "@/components/svg/positioning";
+import { AccessView, ChatView, ConnectView, FilingView, InvoiceView, MailView, PayFlow, PipelineView, PulseView, SearchView, StoreView } from "@/components/site/views";
 import { addons } from "@/lib/offers";
 import type { Block, BlockSlug } from "@/lib/blocks";
 import { glossify } from "@/components/clarity/glossify";
 
 export { BlockFilterGrid } from "./BlockFilterGrid";
-export { RentOwnStepper } from "./RentOwnStepper";
 
 /** BlockTile (content-plan §6.6): icon, name, "Built for you to…", two tailoring chips. */
 export function BlockTile({ block, headingLevel = "h3" }: { block: Block; headingLevel?: "h2" | "h3" }) {
@@ -34,53 +30,32 @@ export function BlockTile({ block, headingLevel = "h3" }: { block: Block; headin
   );
 }
 
-/** The signature SVG for each block page hero (§9.7 table). */
+/** The sample screen for each part's page. */
 export function BlockSignature({ slug }: { slug: BlockSlug }) {
   switch (slug) {
     case "site":
-      return <SearchResultMock query="clinic near me" />;
+      return <SearchView kind="clinic" />;
     case "store":
-      return <MockScreen variant="retail" />;
+      return <StoreView />;
     case "pay":
-      return <MoneyPath />;
+      return <PayFlow />;
     case "chat":
-      return <ChatFlow />;
+      return <ChatView />;
     case "pulse":
-      return <OwnerDashboard />;
+      return <PulseView />;
     case "ledger":
-      return <InvoiceFan />;
+      return <InvoiceView />;
     case "file":
-      return <FilingStamp />;
+      return <FilingView />;
     case "desk":
-      return <PipelineBoard />;
+      return <PipelineView />;
     case "team":
-      return <AccessLayers />;
+      return <AccessView />;
     case "workspace":
-      return <WorkspaceMock />;
+      return <MailView />;
     case "connect":
-      return <ConnectHub />;
+      return <ConnectView />;
   }
-}
-
-/** Photo for a "tailored for" business (§16.4: flip fronts use the matching industry photo). */
-export function businessPhoto(business: string): string | null {
-  const b = business.toLowerCase();
-  const map: [RegExp, string][] = [
-    [/clinic/, "IMG-I-CLI-1"],
-    [/kirana|retail/, "IMG-I-RET-1"],
-    [/boutique/, "/images/snapshots/market-textile.webp"],
-    [/coaching/, "IMG-I-EDU-2"],
-    [/export/, "IMG-I-EXP-1"],
-    [/manufactur|factory/, "IMG-I-MFG-1"],
-    [/restaurant|kitchen/, "IMG-I-RES-2"],
-    [/real estate/, "IMG-I-RE-1"],
-    [/trader|distributor/, "IMG-I-MFG-2"],
-    [/multi-outlet/, "/images/snapshots/market-electronics.webp"],
-    [/founder|new business/, "IMG-P02"],
-    [/home business/, "/images/snapshots/blog.webp"],
-    [/team|office|services|growing/, "IMG-B11"],
-  ];
-  return map.find(([re]) => re.test(b))?.[1] ?? null;
 }
 
 /** Pricing note for a block, with add-on amounts read from lib/offers.ts (§9.7 #6). */
@@ -92,15 +67,3 @@ export function blockPricingNote(block: Block) {
   };
 }
 
-/** Honeycomb of capability hexes (§6.5). */
-export function Honeycomb({ items, accent = "--indigo" }: { items: string[]; accent?: string }) {
-  return (
-    <ul className="honeycomb" style={{ ["--accent" as string]: `var(${accent})` }}>
-      {items.map((i) => (
-        <li key={i}>
-          <span>{glossify(i)}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}

@@ -6,7 +6,7 @@ import Layout from "@/components/Layout";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { FeeDonut } from "@/components/viz/FeeDonut";
+import { FeeBars } from "@/components/site/blocks";
 import { PageHero, SectionHead } from "@/components/tiles";
 import { getStage } from "@/lib/offers";
 import { pageMetadata } from "@/lib/page-seo";
@@ -35,7 +35,6 @@ export default async function RegistrationPage({ params }: { params: Promise<{ s
     <Layout cta={{ title: `Ready to file ${item.short}? Send us a message.`, message, label }}>
       <BreadcrumbLd seoKey={`registration:${item.slug}`} />
       <PageHero
-        kicker="Registration"
         title={`${item.name}, filed for you.`}
         sub={item.forWhom}
         cta={<WhatsAppCTA message={message} context="hero" label={label} />}
@@ -63,7 +62,7 @@ export default async function RegistrationPage({ params }: { params: Promise<{ s
       <section className="section surface-2" id="documents" aria-labelledby="docs-title">
         <div className="container two-col is-top">
           <div>
-            <SectionHead kicker="Bring these" id="docs-title" title="Documents checklist." sub="The portal's own list — we don't invent a shorter one." />
+            <SectionHead id="docs-title" title="Documents checklist." sub="The portal's own list — we don't invent a shorter one." />
             <ul className="doc-checklist">
               {item.documents.map((d, i) => (
                 <li key={d} style={{ ["--i" as string]: i }}>
@@ -92,8 +91,8 @@ export default async function RegistrationPage({ params }: { params: Promise<{ s
 
       <section className="section" id="fees" aria-labelledby="fees-title">
         <div className="container narrow">
-          <SectionHead kicker="Fees" id="fees-title" title="Two numbers, never folded together." sub={item.govNote} />
-          {hasFees ? <FeeDonut slugs={[item.slug]} /> : <p className="caveat-box">Both fees are quoted after a short chat, before you pay anything.</p>}
+          <SectionHead id="fees-title" title="Two numbers, never folded together." sub={item.govNote} />
+          {hasFees ? <FeeBars slugs={[item.slug]} /> : <p className="caveat-box">Both fees are quoted after a short chat, before you pay anything.</p>}
           <p className="center-note">
             <Link href="/registrations" className="text-link">
               All filings

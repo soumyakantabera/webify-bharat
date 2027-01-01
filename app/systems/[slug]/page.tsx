@@ -7,12 +7,13 @@ import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { BlockSignature, BlockTile, blockPricingNote, Honeycomb, RentOwnStepper } from "@/components/blocks";
+import { BlockSignature, BlockTile, blockPricingNote } from "@/components/blocks";
 import { FaqList } from "@/components/FaqList";
-import { FlipCard, PageHero, SectionHead } from "@/components/tiles";
+import { PageHero, SectionHead } from "@/components/tiles";
 import { blocks, getBlock } from "@/lib/blocks";
 import { getChannelSet } from "@/lib/channels";
 import { pageMetadata } from "@/lib/page-seo";
+import { Climb, PairTable, TagGrid } from "@/components/site/blocks";
 
 const BASE = SITE_URL;
 
@@ -71,46 +72,21 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
         }
         cta={<WhatsAppCTA message={block.waMessage} context="hero" label={`Talk about ${block.name}`} />}
         visual={
-          <div className="nx-mock"><BlockSignature slug={block.slug} /></div>
+          <BlockSignature slug={block.slug} />
         }
       />
 
       <section className="section surface-2" id="tailored" aria-labelledby="tailored-title">
         <div className="container">
-          <SectionHead kicker="Tailored for" id="tailored-title" title={`${block.short}, built differently for every business.`} sub="Flip a card to see how we'd shape it." />
-          <div className="flip-grid">
-            {block.tailoredFor.map((t) => {
-              return (
-                <FlipCard
-                  key={t.business}
-                  id={`${block.slug}-${t.business}`}
-                  label={t.business}
-                  flipLabel="How we'd build it"
-                  front={
-                    <>
-                      <span className="flip-title">
-                        <Icon name={block.icon} size={22} /> {t.business}
-                      </span>
-                    </>
-                  }
-                  back={
-                    <>
-                      <span className="flip-title">{t.business}</span>
-                      <span className="flip-sub">{block.name}, tailored</span>
-                      <span className="flip-quote">{t.how}</span>
-                    </>
-                  }
-                />
-              );
-            })}
-          </div>
+          <SectionHead id="tailored-title" title={`${block.short}, built differently for every business.`} />
+          <PairTable head={["If you run a", "We'd shape it like this"]} rows={block.tailoredFor.map((t) => ({ a: t.business, b: t.how }))} />
         </div>
       </section>
 
       <section className="section" id="capabilities" aria-labelledby="cap-title">
         <div className="container">
-          <SectionHead kicker="What it can include" id="cap-title" title="We include what your business needs. Nothing it doesn't." />
-          <Honeycomb items={block.capabilities} accent={block.colour} />
+          <SectionHead id="cap-title" title="We include what your business needs. Nothing it doesn't." />
+          <TagGrid items={block.capabilities} />
           <p className="center-note">For example — {block.example}</p>
         </div>
       </section>
@@ -118,15 +94,15 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
       {channel ? (
         <section className="section surface-2" id="rent-own" aria-labelledby="ro-title">
           <div className="container">
-            <SectionHead kicker="Rent + Own" id="ro-title" title="Keep the apps for what they're good at. Own the rest." />
-            <RentOwnStepper set={channel} />
+            <SectionHead id="ro-title" title="Keep the apps for what they're good at. Own the rest." />
+            <Climb set={channel} />
           </div>
         </section>
       ) : null}
 
       <section className="section" id="related" aria-labelledby="related-title">
         <div className="container">
-          <SectionHead kicker="Works best with" id="related-title" title={`Blocks that pair well with ${block.short}.`} />
+          <SectionHead id="related-title" title={`Parts that work well with ${block.short}.`} />
           <div className="related-grid">
             {block.related.map((r) => (
               <BlockTile key={r} block={getBlock(r)!} />
@@ -146,7 +122,7 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
 
       <section className="section surface-2" id="faq" aria-labelledby="faq-title">
         <div className="container narrow">
-          <SectionHead kicker="Questions" id="faq-title" title={`${block.name}: questions, answered.`} />
+          <SectionHead id="faq-title" title={`${block.name}: questions, answered.`} />
           <FaqList items={block.faqs.map((f, i) => ({ key: `${block.slug}-${i}`, q: f.q, a: f.a, category: "custom" as const }))} />
         </div>
       </section>

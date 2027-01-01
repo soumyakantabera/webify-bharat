@@ -1,10 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Plant } from "@phosphor-icons/react/dist/ssr/Plant";
-import { Buildings } from "@phosphor-icons/react/dist/ssr/Buildings";
-import { Star } from "@phosphor-icons/react/dist/ssr/Star";
-import { Scissors } from "@phosphor-icons/react/dist/ssr/Scissors";
+import { Building2, Ruler, Star, Store } from "lucide-react";
 import { IconWhatsApp } from "@/components/icons";
 import { track } from "@/lib/analytics";
 import { EXTRA_ADDONS, FEATURES, inr, quoteAll, reachTotals, REACH_OPTIONS, type FeatureId, type Needs, type PlanSlug } from "@/lib/estimator";
@@ -12,11 +9,11 @@ import { addons, getStage, THIRD_PARTY_COSTS } from "@/lib/offers";
 import { waLink } from "@/lib/wa-link";
 import { waEstimate } from "@/lib/wa";
 
-const STAGE_ICON = { Plant, Buildings, Star, Scissors } as const;
+const STAGE_ICON = { Plant: Store, Buildings: Building2, Star, Scissors: Ruler } as const;
 
 function StageIcon({ name }: { name: string }) {
   const I = STAGE_ICON[name as keyof typeof STAGE_ICON];
-  return I ? <I size={22} weight="duotone" aria-hidden="true" className="stage-ic" /> : null;
+  return I ? <I size={22} strokeWidth={1.75} aria-hidden="true" className="stage-ic" /> : null;
 }
 
 type PathOpt = { slug: string; name: string; suggestedTier: PlanSlug };

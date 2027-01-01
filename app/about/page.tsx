@@ -48,7 +48,7 @@ export default function AboutPage() {
         </div>
       </Section>
       <Section id="where" title="Based in Kolkata, working across India" side>
-        <div className="nx-mock"><IndiaDotMap className="about-map" /></div>
+        <IndiaDotMap />
         <p className="nx-after">We have pages for {cities.length} cities, and work with businesses anywhere in India. <Link href="/cities">Find your city</Link></p>
       </Section>
       <Section id="details" title="Who you're dealing with" tone="mist" side>

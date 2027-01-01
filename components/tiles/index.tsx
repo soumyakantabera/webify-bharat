@@ -10,18 +10,15 @@ import { gstNote } from "@/lib/site";
 import { waTier } from "@/lib/wa";
 import { glossify } from "@/components/clarity/glossify";
 
-export { FlipCard } from "./FlipCard";
 
 /** Section heading: kicker, H2, optional sub. */
 export function SectionHead({
-  kicker,
   title,
   sub,
   align = "left",
   id,
   children,
 }: {
-  kicker?: string;
   title: ReactNode;
   sub?: ReactNode;
   align?: "left" | "center";
@@ -30,7 +27,6 @@ export function SectionHead({
 }) {
   return (
     <div className={`sec-head${align === "center" ? " is-center" : ""}`}>
-      {kicker ? <p className="kicker">{glossify(kicker)}</p> : null}
       <h2 id={id}>{glossify(title)}</h2>
       {sub ? <p className="sec-sub">{glossify(sub)}</p> : null}
       {children}

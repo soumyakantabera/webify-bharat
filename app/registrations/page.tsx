@@ -6,7 +6,7 @@ import { Icon } from "@/components/Icon";
 import { FilingMark } from "@/components/FilingMark";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { FeeDonut } from "@/components/viz/FeeDonut";
+import { FeeBars } from "@/components/site/blocks";
 import { PageHero, SectionHead } from "@/components/tiles";
 import { getStage } from "@/lib/offers";
 import { pageMetadata } from "@/lib/page-seo";
@@ -53,8 +53,7 @@ export default function RegistrationsPage() {
     <Layout cta={{ title: "Not sure which filing you need? Ask us.", message: ASK, label: "Ask which filing I need" }}>
       <BreadcrumbLd seoKey="registrations" />
       <PageHero
-        kicker="Registrations · Webify File"
-        title="GST, Udyam, IEC — filed for you."
+        title="GST, Udyam and IEC, filed for you."
         sub="Our fee and the government fee shown separately. Government fees are paid in your name."
         cta={<WhatsAppCTA message={ASK} context="hero" label="Ask which filing I need" />}
         tone="indigo"
@@ -62,7 +61,7 @@ export default function RegistrationsPage() {
 
       <section className="section surface-2" id="filings" aria-labelledby="filings-title">
         <div className="container">
-          <SectionHead kicker="India" id="filings-title" title="The filings most businesses need." sub="We prepare and submit using documents and one-time passwords you share. Approval is the department's." />
+          <SectionHead id="filings-title" title="The filings most businesses need." sub="We prepare and submit using documents and one-time passwords you share. Approval is the department's." />
           <div className="filing-grid">
             {registrations.slice(0, 3).map((r) => (
               <FilingTile key={r.slug} item={r} />
@@ -82,7 +81,7 @@ export default function RegistrationsPage() {
 
       <section className="section" id="abroad" aria-labelledby="abroad-title">
         <div className="container">
-          <SectionHead kicker="Selling abroad" id="abroad-title" title="UK VAT and EU IOSS — only if your own site needs them." sub="Marketplace-only sales are often covered by the marketplace. We coordinate with a registered overseas agent or intermediary; their fee is billed by them." />
+          <SectionHead id="abroad-title" title="UK VAT and EU IOSS, only if your own site needs them" sub="Marketplace-only sales are often covered by the marketplace. We coordinate with a registered overseas agent or intermediary; their fee is billed by them." />
           <div className="filing-grid is-two">
             {registrations.slice(3).map((r) => (
               <FilingTile key={r.slug} item={r} />
@@ -93,8 +92,8 @@ export default function RegistrationsPage() {
 
       <section className="section surface-2" id="fees" aria-labelledby="fees-title">
         <div className="container narrow">
-          <SectionHead kicker="Two separate numbers" id="fees-title" title="Our fee, and the government's." />
-          <FeeDonut />
+          <SectionHead id="fees-title" title="Our fee, and the government's." />
+          <FeeBars />
           <p className="center-note">
             <Link href="/registrations/charges" className="text-link">
               Other charges outside our fee <Arw />

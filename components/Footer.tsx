@@ -33,7 +33,7 @@ export default function Footer({ cta }: { cta?: CtaBand }) {
           <div className="nx-footer-grid">
             <address>
               <Link href="/" aria-label="Webify Bharat home">
-                <Mark height={30} />
+                <Mark height={30} onDark />
               </Link>
               {BUSINESS.legalName}
               <br />

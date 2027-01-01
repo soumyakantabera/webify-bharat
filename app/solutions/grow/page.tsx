@@ -8,28 +8,27 @@ import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { PillarChips } from "@/components/clarity";
 import { TabbedShowcase } from "@/components/slides/TabbedShowcase";
-import { FlipCard, PageHero, SectionHead } from "@/components/tiles";
-import { ReachFunnel } from "@/components/svg/flows";
-import { OwnerDashboard, ReportMock } from "@/components/svg/mocks";
-import { RentVsOwnChart } from "@/components/viz/RentVsOwnChart";
-import { PLAN_STAGES } from "@/lib/offers";
+import { PageHero, SectionHead } from "@/components/tiles";
+import { PulseView, ReportView } from "@/components/site/views";
+import { PairTable } from "@/components/site/blocks";
+import { CostChart } from "@/components/site/CostChart";
+import { getStage } from "@/lib/offers";
 import { pageMetadata } from "@/lib/page-seo";
 import { getPath } from "@/lib/paths";
 import { reachServices } from "@/lib/reach";
-import { gstNote } from "@/lib/site";
 import { getTrade, SHOWCASE_TRADES } from "@/lib/trades";
 import { WA_MSG } from "@/lib/wa";
 
 export const metadata: Metadata = pageMetadata("grow");
 
 const MOVES = [
-  { cls: "g-2x2", title: "Direct ordering", text: "Move regulars off aggregator commission — keep the apps for new customers.", icon: "ShoppingBag", href: "/systems/store" },
-  { cls: "g-2x1", title: "Sell abroad", text: "Stripe, multi-currency checkout, UK VAT / EU IOSS through a registered agent.", icon: "GlobeHemisphereWest", href: "/systems/pay" },
-  { cls: "", title: "Dealer / B2B portal", text: "Each dealer sees their own prices.", icon: "Factory", href: "/systems/store" },
-  { cls: "", title: "Automation", text: "Reminders, follow-ups, payment links.", icon: "Lightning", href: "/systems/chat" },
-  { cls: "", title: "Owner dashboard", text: "The 3–5 numbers you actually ask about.", icon: "ChartLineUp", href: "/systems/pulse" },
-  { cls: "", title: "New city or branch", text: "Pages and listings for every location.", icon: "MapPin", href: "/marketing/local" },
-  { cls: "g-2x1", title: "Integrations", text: "Tally, Zoho, Shiprocket and Google Sheets, connected.", icon: "PlugsConnected", href: "/systems/connect" },
+  { title: "Direct ordering", text: "Move regulars off aggregator commission — keep the apps for new customers.", icon: "ShoppingBag", href: "/systems/store" },
+  { title: "Sell abroad", text: "Stripe, multi-currency checkout, UK VAT / EU IOSS through a registered agent.", icon: "GlobeHemisphereWest", href: "/systems/pay" },
+  { title: "Dealer / B2B portal", text: "Each dealer sees their own prices.", icon: "Factory", href: "/systems/store" },
+  { title: "Automation", text: "Reminders, follow-ups, payment links.", icon: "Lightning", href: "/systems/chat" },
+  { title: "Owner dashboard", text: "The 3–5 numbers you actually ask about.", icon: "ChartLineUp", href: "/systems/pulse" },
+  { title: "New city or branch", text: "Pages and listings for every location.", icon: "MapPin", href: "/marketing/local" },
+  { title: "Integrations", text: "Tally, Zoho, Shiprocket and Google Sheets, connected.", icon: "PlugsConnected", href: "/systems/connect" },
 ];
 
 const RENT_OWN = [
@@ -40,14 +39,13 @@ const RENT_OWN = [
 
 export default function Grow() {
   const path = getPath("grow")!;
-  const stageOpts = PLAN_STAGES.map((s) => ({ slug: s.slug, name: s.name, setup: s.setupAmount, monthly: s.monthlyAmount }));
+  const business = getStage("business")!;
   return (
     <Layout cta={{ title: "Tell us what's working. We'll build what's next.", message: path.waMessage, label: path.cta, path: "grow" }}>
       <BreadcrumbLd seoKey={"grow"} />
       <PageHero
-        kicker="Grow"
         tone="mehendi"
-        title="You've got customers. Let's get you more — and keep more of what they pay."
+        title="Get more customers, and keep more of what they pay."
         sub="Direct ordering, dealer portals, international payments, automation and marketing — built on top of what already sells."
         cta={<WhatsAppCTA message={path.waMessage} context="hero" path="grow" label={path.cta} />}
         chips={<PillarChips pillars={["marketing", "systems", "strategy"]} />}
@@ -57,11 +55,11 @@ export default function Grow() {
       <section className="section" id="moves" aria-labelledby="moves-title">
         <div className="container">
           <div className="moves-head">
-            <SectionHead kicker="Growth moves" id="moves-title" title="Pick the next branch to grow." />
+            <SectionHead id="moves-title" title="Where you could grow next" />
           </div>
           <div className="growth-bento">
             {MOVES.map((m) => (
-              <Link key={m.title} href={m.href} className={`gb-cell link-card ${m.cls}`}>
+              <Link key={m.title} href={m.href} className="gb-cell">
                 <div className="gb-body">
                   <Icon name={m.icon} size={26} />
                   <h3>{m.title}</h3>
@@ -76,51 +74,28 @@ export default function Grow() {
       <section className="burst burst-mehendi" id="rent-vs-own" aria-labelledby="rvo-title">
         <div className="container">
           <SectionHead id="rvo-title" title="Keep the apps for new customers. Own the channel for regulars." sub="Put in your own numbers to see what a year of commission on regulars costs." align="center" />
-          <RentVsOwnChart stages={stageOpts} gstNote={gstNote()} />
-          <div className="flip-grid is-three">
-            {RENT_OWN.map((r) => (
-              <FlipCard
-                key={r.id}
-                id={`grow-${r.id}`}
-                label={r.front}
-                flipLabel="Rent + Own"
-                front={
-                  <>
-                    <span className="flip-title">{r.front}</span>
-                  </>
-                }
-                back={
-                  <>
-                    <span className="flip-title">{r.front}</span>
-                    <span className="flip-sub">Rent</span>
-                    <span className="flip-quote">{r.keep}</span>
-                    <span className="flip-sub">Own</span>
-                    <span className="flip-quote">{r.own}</span>
-                  </>
-                }
-              />
-            ))}
-          </div>
+          <div className="nx-glass-card"><CostChart plan={business.name} monthly={business.monthlyAmount} setup={business.setup} /></div>
+          <PairTable head={["Keep using it for", "Own this yourself"]} rows={RENT_OWN.map((r) => ({ a: <><strong>{r.front}</strong><br />{r.keep}</>, b: r.own }))} />
         </div>
       </section>
 
       <section className="section" id="dashboard" aria-labelledby="dash-title">
         <div className="container split">
           <div>
-            <SectionHead kicker="Webify Pulse" id="dash-title" title="See the week on one screen." sub="Enquiries, collections and what's stuck — the numbers you'd ask your manager for." />
+            <SectionHead id="dash-title" title="See the week on one screen." sub="Enquiries, collections and what's stuck — the numbers you'd ask your manager for." />
             <Link href="/systems/pulse" className="text-link">About Webify Pulse <Arw /></Link>
           </div>
-          <OwnerDashboard />
+          <PulseView />
         </div>
       </section>
 
       <section className="section surface-2" id="get-found" aria-labelledby="found-title">
         <div className="container">
-          <SectionHead kicker="Get found everywhere" id="found-title" title="Growth starts with being found — on Google, maps, ads and AI assistants." sub="Search (SEO), ads (SEM), local maps, AI visibility and WhatsApp campaigns." />
+          <SectionHead id="found-title" title="Be found on Google, maps, ads and AI assistants" sub="Search (SEO), ads (SEM), local maps, AI visibility and WhatsApp campaigns." />
           <div className="split">
-            <div className="nx-mock"><ReportMock /></div>
+            <ReportView />
             <div>
-              <ReachFunnel />
+              
               <ul className="reach-chips">
                 {reachServices.map((r) => (
                   <li key={r.slug} style={{ ["--accent" as string]: `var(${r.colour})` }}>
@@ -138,7 +113,7 @@ export default function Grow() {
 
       <section className="section" id="by-type" aria-labelledby="bytype-title">
         <div className="container">
-          <SectionHead kicker="By business type" id="bytype-title" title="What growing could look like in your trade" />
+          <SectionHead id="bytype-title" title="What growing could look like in your trade" />
           <TabbedShowcase
             label="Business type"
             tabs={SHOWCASE_TRADES.map((slug) => {

@@ -71,7 +71,7 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
       <section className="section" id="included" aria-labelledby="inc-title">
         <div className="container split is-top">
           <div>
-            <SectionHead kicker="Everything included" id="inc-title" title={`What ${stage.name} includes.`} />
+            <SectionHead id="inc-title" title={`What ${stage.name} includes.`} />
             <ul className="ticks">
               {included.map((r) => {
                 const v = r.cells[stage.slug];
@@ -85,7 +85,7 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
             </ul>
           </div>
           <div>
-            <SectionHead kicker="Limits" title="Room to grow." />
+            <SectionHead title="Room to grow." />
             <dl className="limit-list">
               {limitRows.map((r) => {
                 const v = r.cells[stage.slug];
@@ -123,11 +123,11 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
           <div>
             {next ? (
               <>
-                <SectionHead kicker="When to move up" id="next-title" title={`When ${next.name} makes more sense.`} sub={`${next.name} (${next.monthly}/month) adds: ${next.keyFeatures.slice(1, 4).join(", ").toLowerCase()}. Once you need two or three over-limit add-ons, moving up is usually cheaper — we'll tell you when.`} />
+                <SectionHead id="next-title" title={`When ${next.name} makes more sense.`} sub={`${next.name} (${next.monthly}/month) adds: ${next.keyFeatures.slice(1, 4).join(", ").toLowerCase()}. Once you need two or three over-limit add-ons, moving up is usually cheaper — we'll tell you when.`} />
                 <Link href={`/pricing/${next.slug}`} className="text-link">See {next.name} <Arw /></Link>
               </>
             ) : (
-              <SectionHead kicker="Who it's for" id="next-title" title="Built from zero, run for you." sub="For unique workflows, multi-unit businesses and platforms. We start with a Compass session, then quote a setup with 40% at start, 40% at preview and 20% before launch." />
+              <SectionHead id="next-title" title="Built from zero, run for you." sub="For unique workflows, multi-unit businesses and platforms. We start with a Compass session, then quote a setup with 40% at start, 40% at preview and 20% before launch." />
             )}
             <p><Link href="/pricing#compare" className="text-link">Compare all stages <Arw /></Link></p>
           </div>
@@ -136,7 +136,7 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
 
       <section className="section surface-2" id="start" aria-labelledby="start-title">
         <div className="container narrow">
-          <SectionHead kicker="Steps to start" id="start-title" title="How to start on this stage." />
+          <SectionHead id="start-title" title="How to start on this stage." />
           <ol className="start-steps">
             {START.map((s) => (
               <li key={s.text}>

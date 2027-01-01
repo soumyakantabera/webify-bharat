@@ -50,7 +50,7 @@ export function WeAreStrip({ rows = 5, aside }: { rows?: number; aside?: [ReactN
       </div>
       <div className="we-are-col is-not">
         <h3>
-          <Icon name="X" size={18} weight="bold" /> We&apos;re not
+          <Icon name="X" size={18} /> We&apos;re not
         </h3>
         <ul>{WE_ARE.slice(0, rows).map((r) => <li key={r.arent}>{r.arent}</li>)}</ul>
       </div>

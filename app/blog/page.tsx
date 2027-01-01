@@ -25,7 +25,6 @@ export default function BlogPage() {
     <Layout cta={{ title: "Got a question a guide didn't answer? Ask us.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"blog"} />
       <PageHero
-        kicker="Blog"
         title="Practical guides for Indian business owners."
         sub="Plain-language guides on getting found, getting paid, WhatsApp, GST and running your business on one system. No jargon, no invented numbers."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" variant="ghost" label="Ask us a question" />}
@@ -34,7 +33,7 @@ export default function BlogPage() {
 
       <section className="section" id="featured" aria-labelledby="featured-title">
         <div className="container">
-          <SectionHead kicker="Start here" id="featured-title" title="Featured guides." />
+          <SectionHead id="featured-title" title="Featured guides." />
           <div className="blog-featured">
             {featured.map((p) => (
               <BlogCard key={p.slug} post={p} large />
@@ -45,7 +44,7 @@ export default function BlogPage() {
 
       <section className="section surface-2" id="latest" aria-labelledby="latest-title">
         <div className="container">
-          <SectionHead kicker="Latest" id="latest-title" title="Recently updated." />
+          <SectionHead id="latest-title" title="Recently updated." />
           <div className="blog-grid is-three">
             {latest.map((p) => (
               <BlogCard key={p.slug} post={p} />
@@ -56,7 +55,7 @@ export default function BlogPage() {
 
       <section className="section" id="topics" aria-labelledby="topics-title">
         <div className="container">
-          <SectionHead kicker="Topics" id="topics-title" title="Browse by topic." />
+          <SectionHead id="topics-title" title="Browse by topic." />
           <div className="topic-bento">
             {topics.map((t, i) => (
               <a key={t.slug} href={`?topic=${t.slug}#all-guides`} className={`topic-tile${i === 0 ? " is-wide" : ""}`} style={{ ["--cat" as string]: t.bg, ["--cat-ink" as string]: t.ink }}>
@@ -74,7 +73,7 @@ export default function BlogPage() {
       {series.length ? (
         <section className="section surface-2" id="series" aria-labelledby="series-title">
           <div className="container">
-            <SectionHead kicker="Series" id="series-title" title="Read them in order." />
+            <SectionHead id="series-title" title="Read them in order." />
             <div className="series-rail">
               {series.map((s) => (
                 <article key={s} className="series-card">
@@ -97,7 +96,7 @@ export default function BlogPage() {
 
       <section className="section" id="all-guides" aria-labelledby="all-title">
         <div className="container">
-          <SectionHead kicker={`${publishedPosts.length} guides`} id="all-title" title="All guides." />
+          <SectionHead id="all-title" title="All guides." />
           <BlogSearch
             categories={topics.map((t) => ({ slug: t.slug, name: t.name }))}
             empty={<EmptyState context="blog-empty" />}

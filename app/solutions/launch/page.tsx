@@ -7,7 +7,7 @@ import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { PillarChips } from "@/components/clarity";
 import { LaunchCountdown } from "@/components/slides/LaunchCountdown";
 import { PageHero, SectionHead, StickerCard } from "@/components/tiles";
-import { FeeDonut } from "@/components/viz/FeeDonut";
+import { FeeBars } from "@/components/site/blocks";
 import { ReadinessMeter } from "@/components/viz/ReadinessMeter";
 import { getBlock } from "@/lib/blocks";
 import { pageMetadata } from "@/lib/page-seo";
@@ -33,7 +33,6 @@ export default function Launch() {
     <Layout cta={{ title: "Tell us your idea.", message: path.waMessage, label: path.cta, path: "launch" }}>
       <BreadcrumbLd seoKey={"launch"} />
       <PageHero
-        kicker="Launch"
         tone="marigold"
         title="From idea to open-for-business. We set up all of it."
         sub="Registrations, brand, website, payments, WhatsApp and books — ready on launch day, with every customer yours from the first sale."
@@ -44,7 +43,7 @@ export default function Launch() {
       <section className="section" id="checklist" aria-labelledby="checklist-title">
         <div className="container split">
           <div>
-            <SectionHead kicker="Launch checklist" id="checklist-title" title="Everything a new business needs to be live and legal." sub="Tick what you already have — the rest is what we set up for you." />
+            <SectionHead id="checklist-title" title="Everything a new business needs to be live and legal." sub="Tick what you already have — the rest is what we set up for you." />
           </div>
           <ReadinessMeter
             items={LAUNCH_CHECKLIST.map((c, i) => ({
@@ -65,7 +64,7 @@ export default function Launch() {
 
       <section className="section" id="one-team" aria-labelledby="one-team-title">
         <div className="container">
-          <SectionHead kicker="One team instead of six" id="one-team-title" title="Six vendors to chase — or one team on WhatsApp." />
+          <SectionHead id="one-team-title" title="One team on WhatsApp instead of six vendors" />
           <div className="six-to-one">
             <div className="sticker-grid is-six">
               {SIX.map((s) => (
@@ -86,7 +85,7 @@ export default function Launch() {
       <section className="section surface-2" id="who" aria-labelledby="who-title">
         <div className="container">
           <div>
-            <SectionHead kicker="Who it's for" id="who-title" title="Starting something? This is for you." />
+            <SectionHead id="who-title" title="Starting something? This is for you." />
             <ul className="who-chips">
               {WHO.map((w) => (
                 <li key={w}>
@@ -100,8 +99,8 @@ export default function Launch() {
 
       <section className="section" id="fees" aria-labelledby="fees-title">
         <div className="container">
-          <SectionHead kicker="Fee transparency" id="fees-title" title="Our fee and the government's fee — always on separate lines." sub="Government fees are paid in your name. Payment gateway fees are billed by the provider." />
-          <FeeDonut />
+          <SectionHead id="fees-title" title="Our fee and the government's, always on separate lines" sub="Government fees are paid in your name. Payment gateway fees are billed by the provider." />
+          <FeeBars />
         </div>
       </section>
     </Layout>

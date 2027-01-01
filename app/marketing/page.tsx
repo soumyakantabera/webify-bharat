@@ -8,8 +8,7 @@ import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { GlossaryChip } from "@/components/clarity";
 import { FaqList } from "@/components/FaqList";
 import { PageHero, SectionHead } from "@/components/tiles";
-import { ReachFunnel } from "@/components/svg/flows";
-import { AiAnswerMock, ReportMock, SearchResultMock } from "@/components/svg/mocks";
+import { AiView, EnquiryFlow, ReportView, SearchView } from "@/components/site/views";
 import { pageMetadata } from "@/lib/page-seo";
 import { REACH_HUB_FAQS, REACH_WHY, reachServices } from "@/lib/reach";
 import { WA_MSG } from "@/lib/wa";
@@ -28,19 +27,18 @@ export default function MarketingHub() {
     <Layout cta={{ title: "Tell us where you want to be found.", message: WA_MSG.marketing, label: "Help me get found" }}>
       <BreadcrumbLd seoKey={"marketing"} />
       <PageHero
-        kicker="Marketing · Webify Reach"
         tone="marigold"
-        title="Get found where your customers look — Google, maps, ads and AI."
-        sub="Get found, then keep them: every enquiry lands on your WhatsApp and in your own customer list — not a directory's."
+        title="Get found on Google, maps, ads and AI."
+        sub="Get found, then keep them: every enquiry lands on your WhatsApp and in your own customer list."
         cta={<WhatsAppCTA message={WA_MSG.marketing} context="hero" label="Help me get found" />}
         visual={
-          <div className="nx-mock"><SearchResultMock /></div>
+          <SearchView kind="kirana" />
         }
       />
 
       <section className="section" id="where" aria-labelledby="where-title">
         <div className="container">
-          <SectionHead kicker="Where customers look" id="where-title" title="Four places customers decide." sub={REACH_WHY} />
+          <SectionHead id="where-title" title="Four places customers decide." sub={REACH_WHY} />
           <div className="look-grid">
             {LOOK.map((l) => (
               <Link key={l.title} href={l.href} className="look-tile link-card">
@@ -56,7 +54,7 @@ export default function MarketingHub() {
 
       <section className="section surface-2" id="services" aria-labelledby="services-title">
         <div className="container">
-          <SectionHead kicker="Five Reach services" id="services-title" title="Pick one, or combine them." sub="Search (SEO), ads (SEM), local maps, AI visibility and WhatsApp campaigns — run for you, reported monthly." />
+          <SectionHead id="services-title" title="Pick one, or combine them." sub="Search (SEO), ads (SEM), local maps, AI visibility and WhatsApp campaigns — run for you, reported monthly." />
           <div className="reach-bento">
             {reachServices.map((r) => (
               <Link key={r.slug} href={`/marketing/${r.slug}`} className={`reach-tile${r.slug === "ai-visibility" ? " is-featured" : ""}`} style={{ ["--accent" as string]: `var(${r.colour})` }}>
@@ -64,7 +62,6 @@ export default function MarketingHub() {
                 <span className="reach-tile-icon"><Icon name={r.icon} size={26} /></span>
                 <span className="reach-tile-kicker">{r.short}</span>
                 <span className="reach-tile-title">{r.promise}</span>
-                {r.slug === "ai-visibility" ? <span className="reach-tile-mock"><AiAnswerMock /></span> : null}
                 <span className="block-tile-more" aria-hidden="true">Explore <Arw /></span>
               </Link>
             ))}
@@ -90,20 +87,20 @@ export default function MarketingHub() {
             <p className="caveat">No one can guarantee AI mentions. We improve the signals these tools use — and check how you appear every month.</p>
             <WhatsAppCTA message={WA_MSG.aiVisibility} context="ai-visibility" label="Check my AI visibility" />
           </div>
-          <div className="ai-mock-card"><AiAnswerMock /></div>
+          <AiView />
         </div>
       </section>
 
       <section className="section" id="connects" aria-labelledby="connects-title">
         <div className="container">
-          <SectionHead kicker="Joined up" id="connects-title" title="Marketing that lands in your own system, not a spreadsheet." sub="Ads, search and AI bring people to your site; they message you on WhatsApp; the enquiry lands in your CRM and shows up on your dashboard." />
-          <div className="funnel-card"><ReachFunnel /></div>
+          <SectionHead id="connects-title" title="Every enquiry, from first search to order" sub="Ads, search and AI bring people to your site; they message you on WhatsApp; the enquiry lands in your CRM and shows up on your dashboard." />
+          <EnquiryFlow />
         </div>
       </section>
 
       <section className="section surface-2" id="pay-for" aria-labelledby="pay-title">
         <div className="container">
-          <SectionHead kicker="What you pay for" id="pay-title" title="Our fee, and what goes straight to the platforms." />
+          <SectionHead id="pay-title" title="Our fee, and what goes straight to the platforms." />
           <div className="two-cards">
             <div className="sticker-card tone-marigold">
               <span className="sticker-icon"><Icon name="custom:rupee-coin" size={26} /></span>
@@ -123,15 +120,15 @@ export default function MarketingHub() {
       <section className="section" id="report" aria-labelledby="report-title">
         <div className="container split">
           <div>
-            <SectionHead kicker="Every month" id="report-title" title="A short report you'll actually read." sub={<>Enquiries by source, top searches and map views — and what we&apos;ll do next. Covers <GlossaryChip term="SEO" />, ads and <GlossaryChip term="AI visibility" />.</>} />
+            <SectionHead id="report-title" title="A short report you'll actually read." sub={<>Enquiries by source, top searches and map views — and what we&apos;ll do next. Covers <GlossaryChip term="SEO" />, ads and <GlossaryChip term="AI visibility" />.</>} />
           </div>
-          <ReportMock />
+          <ReportView />
         </div>
       </section>
 
       <section className="section surface-2" id="faq" aria-labelledby="faq-title">
         <div className="container narrow">
-          <SectionHead kicker="Questions" id="faq-title" title="Marketing questions, answered." />
+          <SectionHead id="faq-title" title="Marketing questions, answered." />
           <FaqList items={REACH_HUB_FAQS.map((f) => ({ ...f, category: "process" as const }))} />
         </div>
       </section>

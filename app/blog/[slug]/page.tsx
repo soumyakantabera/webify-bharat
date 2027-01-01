@@ -134,7 +134,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
       <section className="section surface-2" id="related" aria-labelledby="related-title">
         <div className="container">
-          <SectionHead kicker="Keep reading" id="related-title" title="Related guides." />
+          <SectionHead id="related-title" title="Related guides." />
           <div className="blog-grid is-three">
             {relatedPosts(post).map((p) => (
               <BlogCard key={p.slug} post={p} />

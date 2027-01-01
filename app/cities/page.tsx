@@ -17,8 +17,7 @@ export default function CitiesPage() {
     <Layout cta={{ title: "Wherever you are, we're one WhatsApp away.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"cities"} />
       <PageHero
-        kicker="Cities"
-        title="From Leh to Port Blair — we build for your business, wherever you are."
+        title="From Leh to Port Blair, same team and same prices."
         sub="We work fully remote over WhatsApp — wherever you are. Same team, same process, same prices in every city."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Talk about my business" />}
         tone="indigo"
@@ -26,7 +25,7 @@ export default function CitiesPage() {
 
       <section className="section surface-2" id="find-city" aria-labelledby="find-title">
         <div className="container">
-          <SectionHead kicker={`${cities.length} cities`} id="find-title" title="Find your city." sub="Pick a region, or hover the map." />
+          <SectionHead id="find-title" title="Find your city." sub="Pick a region, or hover the map." />
           <CityExplorer
             zones={CITY_ZONES.map((z) => ({ id: z.id, label: z.label }))}
             map={<IndiaDotMap />}
@@ -37,7 +36,7 @@ export default function CitiesPage() {
 
       <section className="section" id="remote" aria-labelledby="remote-title">
         <div className="container">
-          <SectionHead kicker="How remote works" id="remote-title" title="No office visit needed. Ever." align="center" />
+          <SectionHead id="remote-title" title="No office visit needed. Ever." align="center" />
           <div className="sticker-grid is-three">
             <StickerCard icon="ChatCircleDots" title="WhatsApp first" tone="mehendi">
               Questions, updates and approvals happen in one chat with the team building your system.

@@ -410,8 +410,6 @@ html { scroll-padding-top: 88px; }
 /* Inner pages: real views in place of photos */
 .nx-mock { background: #fff; border: 1px solid var(--line); padding: clamp(14px, 2vw, 24px); display: grid; justify-items: center; }
 .nx-mock > svg { width: 100%; max-width: 460px; height: auto; }
-.phv-visual .nx-view { color: var(--ink); }
-.phv-visual .nx-view figcaption strong { color: var(--ink); }
 .nx-prose p { margin: 0 0 16px; max-width: 62ch; color: var(--ink-2); font-size: 18px; line-height: 1.6; }
 .nx-plain strong { font-weight: 600; color: var(--ink); }
 .nx-zz { display: grid; gap: 0; }
@@ -427,7 +425,6 @@ html { scroll-padding-top: 88px; }
 .nx-view .vz-key { margin-top: auto; }
 .industry-tile .industry-tile-icon { margin-top: 0; }
 .path-card .path-card-icon { position: static; border: 0; width: 44px; height: 44px; border-radius: 4px; }
-.industry-page #day { background: var(--navy); }
 .block-tile::after { display: none; }
 .industry-page .ind-burst, .ind-burst { background: var(--mist); }
 .flip-front > .flip-title { padding: 18px 18px 0; }

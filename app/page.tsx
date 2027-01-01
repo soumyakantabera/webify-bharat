@@ -4,16 +4,19 @@ import Layout from "@/components/Layout";
 import { CostChart } from "@/components/site/CostChart";
 import { Dashboard } from "@/components/site/Dashboard";
 import { OrderPath } from "@/components/site/OrderPath";
-import { Faq, GapList, Owns, Plans, Section, ServiceList, Steps } from "@/components/site/sections";
+import { Faq, GapList, Owns, Plans, Section, Steps } from "@/components/site/sections";
+import { ServiceScenes, ToolGrid } from "@/components/site/Scenes";
 import { Trades } from "@/components/site/Trades";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { pickFaqs } from "@/lib/faq-core";
 import { getStage } from "@/lib/offers";
 import { pageMetadata } from "@/lib/page-seo";
+import { View } from "@/components/site/Flow";
+import { OrderFlow, ScopeView } from "@/components/site/views";
 
 export const metadata: Metadata = pageMetadata("home");
 
-const TOOLS = ["Tally", "Zoho", "Odoo", "Google Workspace", "Microsoft 365", "Razorpay", "Cashfree", "Stripe"];
+const TOOLS = ["tally", "zoho", "odoo", "google-workspace", "microsoft-365", "razorpay", "cashfree", "stripe"];
 
 export default function Home() {
   const business = getStage("business")!;
@@ -35,23 +38,25 @@ export default function Home() {
         </div>
       </section>
       <section className="nx-strip" aria-label="Tools we work with">
-        <div className="nx-wrap"><span>Works with what you already use</span><ul>{TOOLS.map((t) => <li key={t}>{t}</li>)}</ul></div>
+        <div className="nx-wrap"><span>Works with what you already use</span><ToolGrid ids={TOOLS} /></div>
       </section>
       <Section id="gap" title="The tools are great. The gap is everything in between.">
         <GapList />
       </Section>
-      <Section id="path" title="What happens when a regular orders" tone="mist">
+      <Section id="path" title="Every order ends up in your books" tone="mist">
         <OrderPath />
+        <div className="nx-week"><View title="And a whole week of them, in rupees"><OrderFlow /></View></div>
       </Section>
       <Section id="services" title="Four services. Pick one to start.">
-        <ServiceList />
+        <ServiceScenes />
+        <p className="nx-after">Screens show sample data. Hosting, backups and WhatsApp support are in every plan; setup fees are on the <Link href="/pricing">pricing page</Link>.</p>
       </Section>
       <Section id="who" title="What you'd open every morning" tone="mist">
         <Trades />
         <p className="nx-after"><Link href="/prototypes">Try a working sample</Link></p>
       </Section>
-      <Section id="how" title="You see the price in writing before you pay anything." tone="navy" side>
-        <Steps />
+      <Section id="how" title="You see the price in writing before you pay anything." tone="navy">
+        <div className="nx-scope"><Steps /><ScopeView plan={business.name} setup={business.setup} monthly={business.monthly} /></div>
       </Section>
       <Section id="cost" title="What are your regulars costing you?" lead="Keep the apps for new customers. Work out what they take from the ones you already have.">
         <CostChart plan={business.name} monthly={business.monthlyAmount} setup={business.setup} />

@@ -22,7 +22,6 @@ export default async function ContactPage() {
     <Layout cta={{ title: "One message is all it takes.", message: MESSAGE }}>
       <BreadcrumbLd seoKey="contact" />
       <PageHero
-        kicker="Contact"
         title="The fastest way to reach us is WhatsApp."
         sub="Tell us your business, your city and what you need. A real person replies."
         cta={<WhatsAppCTA message={MESSAGE} context="hero" label="WhatsApp us" />}
@@ -76,7 +75,7 @@ export default async function ContactPage() {
 
       <section className="section" id="send" aria-labelledby="send-title">
         <div className="container">
-          <SectionHead kicker="What to send us" id="send-title" title="Three things help us reply properly." align="center" />
+          <SectionHead id="send-title" title="Three things help us reply properly." align="center" />
           <ul className="send-chips">
             <li>
               <Icon name="Storefront" size={22} /> Your business type
@@ -93,7 +92,7 @@ export default async function ContactPage() {
 
       <section className="section surface-2" id="next" aria-labelledby="next-title">
         <div className="container narrow">
-          <SectionHead kicker="What happens next" id="next-title" title="From hello to a written scope." align="center" />
+          <SectionHead id="next-title" title="From hello to a written scope." align="center" />
           <ol className="nx-steps nx-stops-light">
             <li><h3>You message us</h3><p>A real person replies within a few hours.</p></li>
             <li><h3>A short chat</h3><p>We ask how your business works and what you need.</p></li>

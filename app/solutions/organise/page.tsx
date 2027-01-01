@@ -5,15 +5,13 @@ import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { PillarChips } from "@/components/clarity";
-import { BeforeAfter } from "@/components/slides/BeforeAfter";
 import { TabbedShowcase } from "@/components/slides/TabbedShowcase";
 import { PageHero, SectionHead, StickerCard } from "@/components/tiles";
-import { BlockStack } from "@/components/svg/BlockStack";
-import { RentVsOwnChart } from "@/components/viz/RentVsOwnChart";
-import { PLAN_STAGES } from "@/lib/offers";
+import { DayTable, Parts } from "@/components/site/blocks";
+import { CostChart } from "@/components/site/CostChart";
+import { getStage } from "@/lib/offers";
 import { pageMetadata } from "@/lib/page-seo";
 import { getPath } from "@/lib/paths";
-import { gstNote } from "@/lib/site";
 import { getTrade, SHOWCASE_TRADES } from "@/lib/trades";
 
 export const metadata: Metadata = pageMetadata("organise");
@@ -43,12 +41,11 @@ const TAILOR = [
 
 export default function Organise() {
   const path = getPath("organise")!;
-  const stageOpts = PLAN_STAGES.map((s) => ({ slug: s.slug, name: s.name, setup: s.setupAmount, monthly: s.monthlyAmount }));
+  const business = getStage("business")!;
   return (
     <Layout cta={{ title: "Show us how you work. We'll show you what we'd build.", message: path.waMessage, label: path.cta, path: "organise" }}>
       <BreadcrumbLd seoKey={"organise"} />
       <PageHero
-        kicker="Organise"
         title="Your business already works. Let's make your tools work the same way."
         sub="We map how you sell, collect and follow up — then bring it into one simple system your staff can use from day one."
         cta={<WhatsAppCTA message={path.waMessage} context="hero" path="organise" label={path.cta} />}
@@ -58,7 +55,7 @@ export default function Organise() {
 
       <section className="section" id="pains" aria-labelledby="pains-title">
         <div className="container">
-          <SectionHead kicker="Sound familiar?" id="pains-title" title="Six places a small business loses time and money" />
+          <SectionHead id="pains-title" title="Six places a small business loses time and money" />
           <div className="sticker-grid">
             {PAINS.map((p) => (
               <StickerCard key={p.title} icon={p.icon} title={p.title} tone="rani">
@@ -71,25 +68,14 @@ export default function Organise() {
 
       <section className="burst burst-dusk" id="before-after" aria-labelledby="ba-title">
         <div className="container">
-          <SectionHead id="ba-title" title="An owner's day — today, and with a custom system." sub="Drag the handle to compare." align="center" />
-          <BeforeAfter
-            before={
-              <div className="ba-day">
-                <ul>{DAY.map((d) => <li key={d.time}><span className="mono">{d.time}</span> {d.before}</li>)}</ul>
-              </div>
-            }
-            after={
-              <div className="ba-day is-after">
-                <ul>{DAY.map((d) => <li key={d.time}><span className="mono">{d.time}</span> {d.after}</li>)}</ul>
-              </div>
-            }
-          />
+          <SectionHead id="ba-title" title="The same day, before and after" align="center" />
+          <DayTable rows={DAY} />
         </div>
       </section>
 
       <section className="section" id="tailor" aria-labelledby="tailor-title">
         <div className="container">
-          <SectionHead kicker="How we tailor" id="tailor-title" title="Built around how you work — not how software expects you to." />
+          <SectionHead id="tailor-title" title="Built around how you work" />
           <div className="nx-zz">
             {TAILOR.map((t, i) => (
               <article key={t.title} className="zz-row" style={{ ["--accent" as string]: "var(--rani)" }}>
@@ -106,7 +92,7 @@ export default function Organise() {
 
       <section className="section surface-2" id="combinations" aria-labelledby="combo-title">
         <div className="container">
-          <SectionHead kicker="Typical combinations" id="combo-title" title="What we'd build for your trade" />
+          <SectionHead id="combo-title" title="What we'd build for your trade" />
           <TabbedShowcase
             label="Business type"
             tabs={SHOWCASE_TRADES.map((slug) => {
@@ -120,7 +106,7 @@ export default function Organise() {
                 ),
                 panel: (
                   <div className="showcase-panel">
-                    <BlockStack highlight={t.blocks} label={`Blocks for ${t.name}`} />
+                    <Parts on={t.blocks} label={`Parts for ${t.name}`} />
                     <div>
                       <h3>For this business we&apos;d…</h3>
                       <ul className="ticks">{t.organise.map((o) => <li key={o}>{o}</li>)}</ul>
@@ -136,8 +122,8 @@ export default function Organise() {
 
       <section className="section" id="rent-vs-own" aria-labelledby="rvo-title">
         <div className="container">
-          <SectionHead kicker="Rent + Own" id="rvo-title" title="What do the apps cost you on customers who already know you?" sub="Keep marketplaces and directories for new customers. Compare what your regulars cost there with a channel of your own." />
-          <RentVsOwnChart stages={stageOpts} gstNote={gstNote()} />
+          <SectionHead id="rvo-title" title="What do the apps cost you on customers who already know you?" sub="Keep marketplaces and directories for new customers. Compare what your regulars cost there with a channel of your own." />
+          <CostChart plan={business.name} monthly={business.monthlyAmount} setup={business.setup} />
         </div>
       </section>
     </Layout>

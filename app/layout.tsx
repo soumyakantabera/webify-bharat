@@ -25,6 +25,7 @@ import "./places.css";
 import "./rest.css";
 import "./flat.css";
 import "./theme.css";
+import "./glass.css";
 import { fontVariables } from "./fonts";
 
 export const viewport: Viewport = {

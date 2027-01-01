@@ -16,7 +16,6 @@ export default function IndustriesPage() {
     <Layout cta={{ title: "Tell us about your trade. We'll show you how we'd build for it.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"industries"} />
       <PageHero
-        kicker="Industries"
         title="Every trade works differently. So does every build."
         sub="A kirana, a clinic and a dealer network each need different things. Pick yours to see a typical day, the usual headaches and how we'd build around them."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Talk about my business" />}
@@ -24,7 +23,7 @@ export default function IndustriesPage() {
 
       <section className="section surface-2" id="industries" aria-labelledby="ind-title">
         <div className="container">
-          <SectionHead kicker="Pick your trade" id="ind-title" title="Pick the one closest to yours" />
+          <SectionHead id="ind-title" title="Pick the one closest to yours" />
           <div className="industry-grid-v2">
             {industryPages.map((ind) => (
               <IndustryTile key={ind.slug} ind={ind} />
