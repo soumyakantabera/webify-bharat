@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { Icon } from "@/components/Icon";
+import { Badge } from "@/components/site/glass";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { IndustryTile } from "@/components/industries";
 import { PageHero, SectionHead } from "@/components/tiles";
@@ -16,6 +16,10 @@ export default function IndustriesPage() {
     <Layout cta={{ title: "Tell us about your trade. We'll show you how we'd build for it.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"industries"} />
       <PageHero
+        photo="IMG-I-RET-2"
+        card={["HandWaving", "Yours not listed?", "We build for any business"]}
+        icon="Storefront"
+        hue="blue"
         title="Every trade works differently. So does every build."
         sub="A kirana, a clinic and a dealer network each need different things. Pick yours to see a typical day, the usual headaches and how we'd build around them."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Talk about my business" />}
@@ -28,11 +32,9 @@ export default function IndustriesPage() {
             {industryPages.map((ind) => (
               <IndustryTile key={ind.slug} ind={ind} />
             ))}
-            <div className="industry-tile is-other">
+            <div className="industry-tile is-other tile h-navy">
               <span className="industry-tile-body">
-                <span className="industry-tile-icon">
-                  <Icon name="Sparkle" size={22} />
-                </span>
+                <Badge icon="HandWaving" />
                 <h3 className="industry-tile-name">Not listed? We build for any business.</h3>
                 <span className="industry-tile-line">Salons, gyms, travel, logistics, services — tell us how your day runs and we'll tailor from there.</span>
                 <WhatsAppCTA message={WA_MSG.default} context="industries-other" label="Tell us about yours" />

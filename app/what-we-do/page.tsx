@@ -15,6 +15,10 @@ export default function WhatWeDo() {
     <Layout>
       <BreadcrumbLd seoKey="what-we-do" />
       <PageHero
+        photo="IMG-BL05"
+        card={["Lifebuoy", "Hosting, backups, support", "In every plan"]}
+        icon="SquaresFour"
+        hue="blue"
         title="Four services. One monthly plan."
         sub="Start with a website, or go straight to orders, payments and a full business system. Move up when you need to."
         cta={<WhatsAppCTA context="hero" label="Ask which one fits" />}

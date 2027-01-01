@@ -3,10 +3,12 @@ import Link from "next/link";
 import Layout from "@/components/Layout";
 import { CostChart } from "@/components/site/CostChart";
 import { Dashboard } from "@/components/site/Dashboard";
+import { Photo } from "@/components/site/Photo";
 import { OrderPath } from "@/components/site/OrderPath";
 import { Faq, GapList, Owns, Plans, Section, Steps } from "@/components/site/sections";
 import { ServiceScenes, ToolGrid } from "@/components/site/Scenes";
 import { Trades } from "@/components/site/Trades";
+import { Badge } from "@/components/site/glass";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { pickFaqs } from "@/lib/faq-core";
 import { getStage } from "@/lib/offers";
@@ -18,11 +20,14 @@ export const metadata: Metadata = pageMetadata("home");
 
 const TOOLS = ["tally", "zoho", "odoo", "google-workspace", "microsoft-365", "razorpay", "cashfree", "stripe"];
 
+const DOCK = [["Website", "Globe", "blue"], ["Orders and payments", "ShoppingBag", "green"], ["Business system", "LayoutDashboard", "navy"], ["Marketing", "Megaphone", "ochre"]] as const;
+
 export default function Home() {
   const business = getStage("business")!;
   return (
     <Layout>
-      <section className="nx-hero has-screen tone-navy" id="hero" aria-labelledby="hero-title">
+      <section className="nx-hero has-screen tone-navy lit-blue" id="hero" aria-labelledby="hero-title">
+        <div className="hero-photo" aria-hidden="true"><Photo id="IMG-H01" alt="" eager /></div>
         <div className="nx-wrap">
           <div className="nx-hero-row">
             <h1 id="hero-title">Stop renting your own customers.</h1>
@@ -34,6 +39,9 @@ export default function Home() {
               </div>
             </div>
           </div>
+          <ul className="nx-dock">
+            {DOCK.map(([name, icon, hue]) => <li key={name} className={`h-${hue}`}><a href="#services"><Badge icon={icon} size="sm" />{name}</a></li>)}
+          </ul>
           <Dashboard />
         </div>
       </section>
@@ -45,7 +53,7 @@ export default function Home() {
       </Section>
       <Section id="path" title="Every order ends up in your books" tone="mist">
         <OrderPath />
-        <div className="nx-week"><View title="And a whole week of them, in rupees"><OrderFlow /></View></div>
+        <div className="nx-week"><View icon="Workflow" hue="green" title="A whole week of orders, in rupees"><OrderFlow /></View></div>
       </Section>
       <Section id="services" title="Four services. Pick one to start.">
         <ServiceScenes />

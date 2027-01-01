@@ -17,6 +17,10 @@ export default function CitiesPage() {
     <Layout cta={{ title: "Wherever you are, we're one WhatsApp away.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"cities"} />
       <PageHero
+        photo="IMG-A03"
+        card={["UsersThree", "Same team in every city", "Same process, same prices"]}
+        icon="Map"
+        hue="blue"
         title="From Leh to Port Blair, same team and same prices."
         sub="We work fully remote over WhatsApp — wherever you are. Same team, same process, same prices in every city."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Talk about my business" />}
@@ -38,13 +42,13 @@ export default function CitiesPage() {
         <div className="container">
           <SectionHead id="remote-title" title="No office visit needed. Ever." align="center" />
           <div className="sticker-grid is-three">
-            <StickerCard icon="ChatCircleDots" title="WhatsApp first" tone="mehendi">
+            <StickerCard icon="ChatCircleDots" title="WhatsApp first">
               Questions, updates and approvals happen in one chat with the team building your system.
             </StickerCard>
-            <StickerCard icon="DeviceMobile" title="Screen-share walkthroughs" tone="peacock">
+            <StickerCard icon="DeviceMobile" title="Screen-share walkthroughs">
               We show progress on a short call or video — you don't need a laptop to follow along.
             </StickerCard>
-            <StickerCard icon="Key" title="Everything in your name" tone="haldi">
+            <StickerCard icon="Key" title="Everything in your name">
               Domain, accounts and data are yours, wherever you're based.
             </StickerCard>
           </div>

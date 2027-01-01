@@ -1,60 +1,27 @@
 import localFont from "next/font/local";
 
 /**
- * Archivo (headings) and IBM Plex Sans (text), both SIL OFL — licences sit beside the files.
- * The Latin subsets have no ₹, so each family has a tiny companion file with only that glyph.
+ * Sora, for everything (SIL OFL 1.1; the licence sits beside the files).
+ * Sora has no ₹, so a one-glyph companion drawn to match it comes first in the
+ * family list: scripts/brand/build_rupee.py.
  */
-export const archivo = localFont({
-  src: "./fonts/archivo.woff2",
-  variable: "--font-archivo",
+export const sora = localFont({
+  src: "./fonts/sora.woff2",
+  variable: "--font-sora",
   display: "swap",
-  weight: "100 900",
+  weight: "100 800",
   preload: true,
   adjustFontFallback: "Arial",
 });
 
-export const archivoRupee = localFont({
-  src: "./fonts/archivo-rupee.woff2",
-  variable: "--font-archivo-rupee",
+export const soraRupee = localFont({
+  src: "./fonts/sora-rupee.woff2",
+  variable: "--font-sora-rupee",
   display: "swap",
-  weight: "100 900",
-  preload: false,
-  adjustFontFallback: false,
-  declarations: [{ prop: "unicode-range", value: "U+20B9" }],
-});
-
-export const plex = localFont({
-  src: [
-    { path: "./fonts/plex-400.woff2", weight: "400" },
-    { path: "./fonts/plex-500.woff2", weight: "500" },
-    { path: "./fonts/plex-600.woff2", weight: "600" },
-  ],
-  variable: "--font-plex",
-  display: "swap",
+  weight: "300 800",
   preload: true,
-  adjustFontFallback: "Arial",
-});
-
-export const plexRupee = localFont({
-  src: [
-    { path: "./fonts/plex-400-rupee.woff2", weight: "400" },
-    { path: "./fonts/plex-500-rupee.woff2", weight: "500" },
-    { path: "./fonts/plex-600-rupee.woff2", weight: "600" },
-  ],
-  variable: "--font-plex-rupee",
-  display: "swap",
-  preload: false,
   adjustFontFallback: false,
   declarations: [{ prop: "unicode-range", value: "U+20B9" }],
 });
 
-export const jetbrains = localFont({
-  src: "./fonts/jetbrains-mono.woff2",
-  variable: "--font-jetbrains",
-  display: "optional",
-  weight: "400 700",
-  preload: false,
-  adjustFontFallback: false,
-});
-
-export const fontVariables = [archivo, archivoRupee, plex, plexRupee, jetbrains].map((f) => f.variable).join(" ");
+export const fontVariables = [sora, soraRupee].map((f) => f.variable).join(" ");

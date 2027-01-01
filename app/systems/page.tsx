@@ -1,3 +1,4 @@
+import { Badge } from "@/components/site/glass";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -26,6 +27,10 @@ export default function SystemsHub() {
     <Layout cta={{ title: "Not sure which parts you need? We'll tell you.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"systems"} />
       <PageHero
+        photo="IMG-H04"
+        card={["Boxes", "Start with one part", "Add the rest when you need it"]}
+        icon="Boxes"
+        hue="navy"
         tone="rani"
         title="Start with the parts you need. Add the rest later."
         sub={
@@ -48,8 +53,8 @@ export default function SystemsHub() {
                 id: "integrations",
                 filter: "always",
                 node: (
-                  <Link href="/integrations" className="block-tile is-integrations">
-                    <span className="block-tile-icon"><Icon name="PlugsConnected" size={28} /></span>
+                  <Link href="/integrations" className="block-tile tile is-link h-navy">
+                    <Badge icon="PlugsConnected" />
                     <span className="block-tile-name">Integrations</span>
                     <span className="block-tile-line">Use our stack, or keep yours — Zoho, Odoo, Tally, Google, Microsoft.</span>
                     <span className="block-tile-more" aria-hidden="true">Explore <Arw /></span>

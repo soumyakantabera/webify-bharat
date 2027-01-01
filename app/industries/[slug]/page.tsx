@@ -1,3 +1,6 @@
+import { Photo } from "@/components/site/Photo";
+import { Badge } from "@/components/site/glass";
+import { TRADE_PHOTO } from "@/lib/photos";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import { glossify } from "@/components/clarity/glossify";
@@ -21,6 +24,7 @@ import { waIndustry, waPrototype } from "@/lib/wa";
 import { Climb, DayLine, PairTable, Parts } from "@/components/site/blocks";
 import { LocalView } from "@/components/site/views";
 import { EXAMPLE } from "@/lib/examples";
+import { hueFor } from "@/lib/section-icons";
 
 const LOCAL_NAME: Record<string, string> = { retail: EXAMPLE.kirana.name, restaurant: EXAMPLE.restaurant.name, healthcare: EXAMPLE.clinic.name, manufacturing: EXAMPLE.traders.name };
 
@@ -50,6 +54,10 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
       <BreadcrumbLd seoKey={`industry:${slug}`} />
       <div className="industry-page" style={accent}>
         <PageHero
+        photo={TRADE_PHOTO[ind.slug]}
+          card={[ind.icon, "Built around your day", ind.oneLine]}
+        icon={ind.icon}
+        hue={hueFor(ind.slug)}
           kicker={ind.name}
           title={`Built around how ${ind.howNoun} actually works.`}
           sub={ind.sub}
@@ -126,9 +134,12 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         <section className="section surface-2" id="prototype" aria-labelledby="proto-title">
           <div className="container">
             <SectionHead id="proto-title" title="Start from a prototype, not a blank page." sub="Ask on WhatsApp and we'll walk you through it, then rebuild it around you." />
-            <ul className="nx-services nx-asks">
+            <ul className="tiles nx-protos">
               {protos.map((p) => (
-                <li key={p.slug}><h3>{p.name}</h3><p>{p.shows.join(", ")}</p><WhatsAppCTA message={waPrototype(p.name)} context="industry-prototypes" variant="ghost" label="Ask about this" /></li>
+                <li key={p.slug} className={`tile h-${hueFor(ind.slug)}`}>
+                  <span className="proto-photo"><Photo id={TRADE_PHOTO[ind.slug]} sizes="(min-width: 900px) 480px, 100vw" /></span>
+                  <div><Badge icon={ind.icon} /><h3>{p.name}</h3><p>{p.shows.join(", ")}</p><WhatsAppCTA message={waPrototype(p.name)} context="industry-prototypes" label="Ask about this" /></div>
+                </li>
               ))}
             </ul>
             <p className="nx-after"><Link href="/prototypes">Try the working samples</Link></p>

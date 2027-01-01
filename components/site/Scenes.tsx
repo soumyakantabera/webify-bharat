@@ -1,9 +1,13 @@
 import { ArrowUpRight, Check, Lock, Navigation, Search } from "lucide-react";
 import Link from "next/link";
 import { area, curveMonotoneX, line } from "d3-shape";
+import { Badge } from "@/components/site/glass";
+import { Photo } from "@/components/site/Photo";
 import { LogoChip } from "@/components/LogoChip";
 import { EXAMPLE } from "@/lib/examples";
 import { getLogo } from "@/lib/logos";
+import type { PhotoId } from "@/lib/photos";
+import type { Hue } from "@/lib/section-icons";
 import { services } from "@/lib/services";
 
 /** The four services, each with the screens it gives you. Everything inside a scene is sample content. */
@@ -12,7 +16,7 @@ const bar = (url: string, I = Lock) => <p className="sc-bar"><i /><i /><i /><spa
 function Site() {
   return (
     <>
-      <div className="sc-win" style={{ left: 30, right: -40, top: 0 }}>
+      <div className="sc-win" style={{ left: 30, right: "24%", top: 34 }}>
         {bar(EXAMPLE.restaurant.domain)}
         <div className="sc-site">
           <p className="sc-site-nav"><strong>{EXAMPLE.restaurant.name}</strong><span>Menu</span><span>Party orders</span><span>Find us</span></p>
@@ -32,24 +36,20 @@ function Site() {
   );
 }
 
-const ROWS: [string, string, string, string][] = [["Meena D.", "Website", "₹1,550", "Paid"], ["Arjun S.", "WhatsApp", "₹860", "Paid"], ["Farida K.", "WhatsApp", "₹2,115", "Link sent"], ["Joseph M.", "Counter", "₹430", "Paid"], ["Kavita R.", "Website", "₹1,905", "Paid"], ["Imran Q.", "WhatsApp", "₹720", "Paid"]];
+const ROWS: [string, string, string, string][] = [["Meena D.", "Website", "₹1,550", "Paid"], ["Arjun S.", "WhatsApp", "₹860", "Paid"], ["Farida K.", "WhatsApp", "₹2,115", "Link sent"], ["Joseph M.", "Counter", "₹430", "Paid"], ["Kavita R.", "Website", "₹1,905", "Paid"]];
 
 function Orders() {
   return (
     <>
-      <div className="sc-win" style={{ left: "min(210px, 34%)", right: -60, top: 30 }}>
-        {bar("orders.sharmakirana.in")}
-        <table className="sc-table">
-          <thead><tr><th>Customer</th><th>From</th><th>Amount</th><th>Payment</th></tr></thead>
-          <tbody>{ROWS.map(([n, f, a, p], i) => <tr key={n} className={i ? undefined : "is-new"}><th>{n}</th><td>{f}</td><td>{a}</td><td className={p === "Paid" ? "ok" : "due"}>{p}</td></tr>)}</tbody>
-        </table>
-      </div>
-      <div className="sc-phone" style={{ left: 30, top: 0 }}>
+      <div className="sc-phone" style={{ left: 30, top: 34 }}>
         <strong>{EXAMPLE.kirana.name}</strong>
         <small>Same as last month</small>
         <ul>{[["Toor dal, 2 kg", "₹330"], ["Basmati rice, 5 kg", "₹640"], ["Sunflower oil, 2 L", "₹310"], ["Assam tea, 500 g", "₹270"]].map(([n, p]) => <li key={n}>{n}<span>{p}</span></li>)}</ul>
         <b>Pay ₹1,550 by UPI</b>
-        <p><Check size={14} strokeWidth={2.5} aria-hidden="true" />Paid into your account</p>
+      </div>
+      <div className="sc-card is-orders-list" style={{ right: 26, bottom: 28, width: 300 }}>
+        <p className="sc-inv"><strong>Orders today</strong><small>5</small></p>
+        <ul>{ROWS.map(([n, f, a, p]) => <li key={n}><span>{n}<small>{f}</small></span><span>{a}<small className={p === "Paid" ? "ok" : "due"}>{p}</small></span></li>)}</ul>
       </div>
     </>
   );
@@ -62,7 +62,7 @@ function System() {
   const fill = area<[number, number]>().x((p) => p[0]).y0(100).y1((p) => p[1]).curve(curveMonotoneX)(pts) ?? "";
   return (
     <>
-      <div className="sc-win" style={{ left: 30, right: -50, top: 0 }}>
+      <div className="sc-win" style={{ left: 30, right: "26%", top: 34 }}>
         {bar("app.guptatraders.in")}
         <div className="sc-app">
           <ul>{["Today", "Orders", "Customers", "Stock", "Invoices", "Staff"].map((n, i) => <li key={n} className={i ? undefined : "on"}>{n}</li>)}</ul>
@@ -86,7 +86,7 @@ function Marketing() {
   const weeks: [number, number, number][] = [[3, 3, 1], [4, 3, 2], [5, 4, 3], [6, 4, 3]];
   return (
     <>
-      <div className="sc-win is-map" style={{ left: 30, right: -50, top: 0 }}>
+      <div className="sc-win is-map" style={{ left: 30, right: "24%", top: 34 }}>
         {bar("kirana store near me", Search)}
         <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice">
           <rect width="560" height="360" fill="#DFE7F6" />
@@ -98,7 +98,7 @@ function Marketing() {
           </g>
         </svg>
       </div>
-      <div className="sc-card" style={{ left: 54, bottom: 28, width: 232 }}>
+      <div className="sc-card" style={{ right: 26, bottom: 28, width: 244 }}>
         <strong>Enquiries this month</strong>
         <ol>{weeks.map((w, i) => <li key={i}>{w.map((n, k) => <i key={k} style={{ height: n * 8, background: ["#1F45C9", "#1E8560", "#C08A00"][k] }} />).reverse()}</li>)}</ol>
         <p className="sc-key"><span>Search</span><span>Maps</span><span>Ads</span></p>
@@ -107,6 +107,7 @@ function Marketing() {
   );
 }
 
+const LOOK: Record<string, [string, Hue, PhotoId]> = { website: ["Globe", "blue", "IMG-B03"], orders: ["ShoppingBag", "green", "IMG-BL02"], system: ["LayoutDashboard", "navy", "IMG-B05"], marketing: ["Megaphone", "ochre", "IMG-BL04"] };
 const SCENE = { website: Site, orders: Orders, system: System, marketing: Marketing } as Record<string, () => React.JSX.Element>;
 
 export function ServiceScenes() {
@@ -115,13 +116,14 @@ export function ServiceScenes() {
       {services.map((s) => {
         const Scene = SCENE[s.slug];
         return (
-          <li key={s.slug} className={`sc is-${s.slug}`}>
+          <li key={s.slug} className={`sc slab h-${LOOK[s.slug][1]} is-${s.slug}`}>
             <div className="sc-copy">
+              <Badge icon={LOOK[s.slug][0]} size="xl" />
               <h3><Link href={s.href}>{s.name}<ArrowUpRight size={22} strokeWidth={2} aria-hidden="true" /></Link></h3>
               <p>{s.line}</p>
               <p className="sc-price"><strong>{s.price}</strong> a month</p>
             </div>
-            <div className="sc-stage" aria-hidden="true"><Scene /></div>
+            <div className="sc-stage" aria-hidden="true"><div className="sc-photo"><Photo id={LOOK[s.slug][2]} alt="" sizes="(min-width: 940px) 720px, 100vw" /></div><Scene /></div>
           </li>
         );
       })}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Rolling } from "@/components/site/Rolling";
 
 const inr = (n: number) => `₹${Math.round(n).toLocaleString("en-IN")}`;
 const MAX_ORDERS = 1000;
@@ -34,28 +35,29 @@ export function CostChart({ plan, monthly, setup }: { plan: string; monthly: num
   ];
 
   return (
-    <div className="nx-cost">
-      <div className="nx-cost-in">
+    <div className="nx-cost slab is-split h-brick">
+      <div className="slab-side nx-cost-in">
         {inputs.map((i) => (
           <label key={i.label}>
             <span>{i.label}<output>{i.show}</output></span>
             <input type="range" min={i.min} max={i.max} step={i.step} value={i.v} onChange={(e) => i.set(Number(e.target.value))} aria-valuetext={i.show} />
           </label>
         ))}
-        <p aria-live="polite">
-          {fee > monthly ? <>The app takes <strong>{inr(fee)}</strong> a month. The {plan} plan is {inr(monthly)}, whatever you sell.</> : <>The app takes <strong>{inr(fee)}</strong> a month, less than the {plan} plan at {inr(monthly)}. Stay on the app for now.</>}
-        </p>
+        <div className="nx-cost-out" aria-live="polite">
+          <p>The app takes<span className="big"><Rolling value={Math.round(fee)} money /></span>a month</p>
+          <p>{fee > monthly ? <>The {plan} plan is {inr(monthly)}, whatever you sell.</> : <>That is less than the {plan} plan at {inr(monthly)}. Stay on the app for now.</>}</p>
+        </div>
       </div>
-      <figure className="nx-plot">
+      <figure className="nx-plot slab-well">
         <figcaption>Cost a month, by number of orders</figcaption>
         <div className="nx-plot-area">
           {[0, 1, 2, 3, 4].map((t) => <span key={t} className="tick" style={{ top: `${100 - t * 25}%` }}>{short((top / 4) * t)}</span>)}
           <div className="nx-plot-in">
             {[0, 1, 2, 3, 4].map((t) => <i key={t} className="grid" style={{ top: `${100 - t * 25}%` }} />)}
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-              {even < MAX_ORDERS ? <path d={`M${x(even)} ${planY}L100 ${endY}V${planY}Z`} fill="#B5482F" opacity="0.1" /> : null}
-              <path d={`M0 ${planY}H100`} stroke="#1F45C9" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-              <path d={`M0 100L100 ${endY}`} stroke="#B5482F" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+              {even < MAX_ORDERS ? <path d={`M${x(even)} ${planY}L100 ${endY}V${planY}Z`} fill="#FF9C88" opacity="0.16" /> : null}
+              <path d={`M0 ${planY}H100`} stroke="#fff" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+              <path d={`M0 100L100 ${endY}`} stroke="#FF9C88" strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
             </svg>
             <i className="stem" style={{ left: `${x(orders)}%`, top: `${y(fee)}%` }} />
             <i className="pt" style={{ left: `${x(orders)}%`, top: `${y(fee)}%` }} title={`${orders} orders: ${inr(fee)}`} />

@@ -1,9 +1,10 @@
 import { Arw } from "@/components/Glyph";
 import Link from "next/link";
-import { Icon } from "@/components/Icon";
+import { Badge } from "@/components/site/glass";
 import { AccessView, ChatView, ConnectView, FilingView, InvoiceView, MailView, PayFlow, PipelineView, PulseView, SearchView, StoreView } from "@/components/site/views";
 import { addons } from "@/lib/offers";
 import type { Block, BlockSlug } from "@/lib/blocks";
+import { hueFor } from "@/lib/section-icons";
 import { glossify } from "@/components/clarity/glossify";
 
 export { BlockFilterGrid } from "./BlockFilterGrid";
@@ -12,10 +13,8 @@ export { BlockFilterGrid } from "./BlockFilterGrid";
 export function BlockTile({ block, headingLevel = "h3" }: { block: Block; headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
   return (
-    <Link href={`/systems/${block.slug}`} className="block-tile" style={{ ["--accent" as string]: `var(${block.colour})` }}>
-      <span className="block-tile-icon">
-        <Icon name={block.icon} size={28} />
-      </span>
+    <Link href={`/systems/${block.slug}`} className={`block-tile tile is-link h-${hueFor(block.slug)}`}>
+      <Badge icon={block.icon} />
       <H className="block-tile-name">{block.name}</H>
       <span className="block-tile-line">{glossify(block.oneLiner)}</span>
       <span className="block-tile-chips">

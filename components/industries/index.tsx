@@ -1,6 +1,10 @@
 import { Arw } from "@/components/Glyph";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { Badge } from "@/components/site/glass";
+import { hueFor } from "@/lib/section-icons";
+import { Photo } from "@/components/site/Photo";
+import { TRADE_PHOTO } from "@/lib/photos";
 import { getBlock } from "@/lib/blocks";
 import type { DayMoment, IndustryPage } from "@/lib/industries";
 
@@ -8,15 +12,12 @@ import type { DayMoment, IndustryPage } from "@/lib/industries";
 export function IndustryTile({ ind, headingLevel = "h3" }: { ind: IndustryPage; headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
   return (
-    <Link href={`/industries/${ind.slug}`} className="industry-tile" style={{ ["--accent" as string]: `var(${ind.colour})` }}>
-      <span className="industry-tile-band" aria-hidden="true" />
+    <Link href={`/industries/${ind.slug}`} className={`industry-tile tile is-link h-${hueFor(ind.slug)}`}>
+      <span className="tile-photo"><Photo id={TRADE_PHOTO[ind.slug]} alt="" sizes="(min-width: 900px) 400px, 100vw" /><Badge icon={ind.icon} /></span>
       <span className="industry-tile-body">
-        <span className="industry-tile-icon">
-          <Icon name={ind.icon} size={22} />
-        </span>
         <H className="industry-tile-name">{ind.name}</H>
         <span className="industry-tile-line">{ind.oneLine}</span>
-        <span className="industry-tile-stack">{ind.stack.map((b) => getBlock(b)?.short).join(" · ")}</span>
+        <span className="industry-tile-stack">{ind.stack.map((b) => getBlock(b)?.short).join(", ")}</span>
         <span className="industry-tile-more">See how we'd build it <Arw /></span>
       </span>
     </Link>

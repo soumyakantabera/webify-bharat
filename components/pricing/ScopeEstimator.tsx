@@ -1,5 +1,6 @@
 "use client";
 
+import { lower } from "@/lib/lower";
 import { useMemo, useState } from "react";
 import { Building2, Ruler, Star, Store } from "lucide-react";
 import { IconWhatsApp } from "@/components/icons";
@@ -121,8 +122,8 @@ export function ScopeEstimator({ paths, gstNote = "" }: { paths: PathOpt[]; gstN
         </fieldset>
       </form>
 
-      <aside className="est-result" aria-live="polite" aria-label="Your estimate">
-        <p className="est-kicker">Recommended</p>
+      <aside className="est-result h-navy" aria-live="polite" aria-label="Your estimate">
+        <p className="est-kicker">Suggested plan</p>
         <h3 className="est-stage">{stage ? <><StageIcon name={stage.icon} /> {stage.name}</> : "Let's talk — Custom"}</h3>
         <ul className="est-compare">
           {quotes.map((q) => (
@@ -130,7 +131,7 @@ export function ScopeEstimator({ paths, gstNote = "" }: { paths: PathOpt[]; gstN
               <span>{getStage(q.stage)!.name}</span>
               <span className="mono">{q.feasible ? `${inr(q.monthly)}/mo` : "—"}</span>
               {!q.feasible && q.reason ? <small>{q.reason}</small> : null}
-              {q.feasible && q.lines.length ? <small>{inr(q.base)} + {q.lines.map((l) => l.label.toLowerCase()).join(", ")}</small> : null}
+              {q.feasible && q.lines.length ? <small>{inr(q.base)} + {q.lines.map((l) => lower(l.label)).join(", ")}</small> : null}
             </li>
           ))}
           <li className="is-custom">
@@ -154,7 +155,7 @@ export function ScopeEstimator({ paths, gstNote = "" }: { paths: PathOpt[]; gstN
           </div>
         </dl>
         <p className="est-note">
-          Estimate only{gstNote ? `, ${gstNote}` : ""}. Annual prepay gives 2 months free on your plan. Not included: {THIRD_PARTY_COSTS.join(" · ")}.
+          Estimate only{gstNote ? `, ${gstNote}` : ""}. Annual prepay gives 2 months free on your plan. Not included: {THIRD_PARTY_COSTS.map(lower).join(", ")}.
         </p>
         <a
           className="wa-cta wa-cta--primary est-send"

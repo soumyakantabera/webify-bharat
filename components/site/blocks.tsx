@@ -2,6 +2,8 @@ import { ArrowRight, Check } from "lucide-react";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/Icon";
+import { Badge, Slab, Tile } from "@/components/site/glass";
+import { hueFor } from "@/lib/section-icons";
 import { blocks, getBlock, type BlockSlug } from "@/lib/blocks";
 import { BUILD_ROUTES } from "@/lib/build-routes";
 import type { ChannelSet } from "@/lib/channels";
@@ -27,7 +29,7 @@ export function DayLine({ day }: { day: DayMoment[] }) {
     <ol className="bt-day">
       {day.map((m) => {
         const b = getBlock(m.block);
-        return <li key={m.time}><time>{m.time}</time><p>{m.scene}</p>{b ? <Link href={`/systems/${b.slug}`}><Icon name={b.icon} size={17} />{b.name}</Link> : null}</li>;
+        return <li key={m.time}>{b ? <Badge icon={b.icon} hue={hueFor(b.slug)} /> : null}<time>{m.time}</time><p>{m.scene}</p>{b ? <Link href={`/systems/${b.slug}`}><Icon name={b.icon} size={17} />{b.name}</Link> : null}</li>;
       })}
     </ol>
   );
@@ -37,9 +39,7 @@ export function DayLine({ day }: { day: DayMoment[] }) {
 export function Climb({ set }: { set: ChannelSet }) {
   return (
     <div className="bt-climb">
-      <div>
-        <h3>{set.rentLabel}</h3>
-        <p>{set.keep}</p>
+      <Slab icon="TrendUp" hue="brick" title={set.rentLabel} text={set.keep}>
         <ol>
           {set.stages.map((s, i) => (
             <li key={s.name}>
@@ -49,11 +49,10 @@ export function Climb({ set }: { set: ChannelSet }) {
             </li>
           ))}
         </ol>
-      </div>
-      <div className="is-own">
-        <h3>{set.ownLabel}</h3>
+      </Slab>
+      <Tile icon="Key" hue="green" title={set.ownLabel} solid>
         <ul>{set.own.map((o) => <li key={o}><Check size={18} strokeWidth={2.25} aria-hidden="true" />{o}</li>)}</ul>
-      </div>
+      </Tile>
     </div>
   );
 }
@@ -92,7 +91,7 @@ export function FeeBars({ slugs = ["gst", "udyam", "iec"] }: { slugs?: string[] 
   const items = registrations.filter((r) => slugs.includes(r.slug));
   const max = Math.max(...items.map((r) => num(r.ourFee) + num(r.govFee)));
   return (
-    <div className="bt-fees">
+    <Slab icon="Receipt" hue="ochre" title={items.length > 1 ? "What each filing costs" : "What this filing costs"} note={null} className="bt-fees">
       <ul className="vz-key"><li><i className="c-blue" />Our fee</li><li><i className="c-ochre" />Government fee, paid in your name</li></ul>
       <table>
         <thead><tr><th scope="col">Filing</th><th scope="col"><span className="sr-only">To scale</span></th><th scope="col">Our fee</th><th scope="col">On a plan</th><th scope="col">Government</th></tr></thead>
@@ -108,7 +107,7 @@ export function FeeBars({ slugs = ["gst", "udyam", "iec"] }: { slugs?: string[] 
         {items.length > 1 ? <tfoot><tr><th scope="row">All {items.length}</th><td /><td>{inr(items.reduce((t, r) => t + num(r.ourFee), 0))}</td><td>{inr(items.reduce((t, r) => t + num(r.planFee ?? r.ourFee), 0))}</td><td>{inr(items.reduce((t, r) => t + num(r.govFee), 0))}</td></tr></tfoot> : null}
       </table>
       <p className="v-note">Payment gateway fees are separate and billed by the provider.</p>
-    </div>
+    </Slab>
   );
 }
 

@@ -1,4 +1,4 @@
-import { ArrowLeftRight, ArrowRight, BadgeCheck, BellRing, BookOpen, BookOpenText, BookUser, Briefcase, Building2, Cable, Calculator, CalendarCheck, CalendarDays, ChartLine, Check, ChevronDown, CircleCheck, CircleOff, CircleQuestionMark, Clock, CloudUpload, Compass, CreditCard, Dumbbell, Earth, Factory, Flag, FileCheck, FileText, FlaskConical, Globe, GraduationCap, Handshake, Headset, House, IndianRupee, Infinity as InfinityIcon, KeyRound, Landmark, Layers, LayoutGrid, LifeBuoy, Link2, List, Lock, Mail, MapPin, Megaphone, MessageCircle, MessagesSquare, Minus, Palette, PencilLine, Phone, Plus, Puzzle, QrCode, Receipt, Ruler, Scale, Scissors, Search, Send, ShieldCheck, Ship, ShoppingBag, Smartphone, Sparkles, Sprout, SquareKanban, Stamp, Star, Stethoscope, Store, Tag, Target, TrendingUp, UserCog, Users, Utensils, Wallet, Wrench, X, Zap } from "lucide-react";
+import { AppWindow, ArrowLeftRight, ArrowRight, BadgeCheck, Banknote, BellRing, BookOpen, BookOpenCheck, BookOpenText, BookUser, BotMessageSquare, Boxes, Briefcase, Building2, Cable, Calculator, CalendarCheck, CalendarDays, ChartLine, Check, ChevronDown, CircleCheck, CircleCheckBig, CircleOff, CircleQuestionMark, ClipboardList, Clock, CloudUpload, Columns3, Compass, CreditCard, Database, Dumbbell, Earth, Factory, FileCheck, Files, FileText, Flag, FlaskConical, Gauge, GitBranch, Globe, GraduationCap, Handshake, Hash, Headset, History, House, IndianRupee, Infinity as InfinityIcon, KeyRound, Landmark, Layers, LayoutDashboard, LayoutGrid, Library, LifeBuoy, Lightbulb, Link2, List, ListChecks, Lock, Mail, Map as MapIcon, MapPin, MapPinned, Megaphone, MessageCircle, MessageSquareText, MessagesSquare, Minus, MonitorSmartphone, Package, PackagePlus, Palette, PencilLine, Percent, Phone, Plus, Printer, Puzzle, QrCode, Receipt, Route, Ruler, Scale, ScanSearch, Scissors, Search, Send, ShieldCheck, Ship, ShoppingBag, Signpost, SlidersHorizontal, Smartphone, Sparkles, Sprout, SquareKanban, Stamp, Star, Stethoscope, Store, Tag, Tags, Target, TrendingUp, TriangleAlert, Truck, Type, UserCog, Users, Utensils, Video, Wallet, Workflow, Wrench, X, Zap } from "lucide-react";
 
 /**
  * One icon family for the whole site: Lucide, one colour, one stroke weight.
@@ -86,6 +86,42 @@ const ICONS = {
   Bank: Landmark,
   AddressBook: BookUser,
   Infinity: InfinityIcon,
+  AppWindow: AppWindow,
+  BookOpenCheck: BookOpenCheck,
+  BotMessageSquare: BotMessageSquare,
+  Boxes: Boxes,
+  ClipboardList: ClipboardList,
+  Columns3: Columns3,
+  Database: Database,
+  Files: Files,
+  Gauge: Gauge,
+  GitBranch: GitBranch,
+  History: History,
+  Hash: Hash,
+  LayoutDashboard: LayoutDashboard,
+  Library: Library,
+  Lightbulb: Lightbulb,
+  ListChecks: ListChecks,
+  Map: MapIcon,
+  MapPinned: MapPinned,
+  MonitorSmartphone: MonitorSmartphone,
+  Package: Package,
+  PackagePlus: PackagePlus,
+  Percent: Percent,
+  Route: Route,
+  ScanSearch: ScanSearch,
+  Signpost: Signpost,
+  Tags: Tags,
+  TriangleAlert: TriangleAlert,
+  Truck: Truck,
+  Type: Type,
+  Video: Video,
+  Workflow: Workflow,
+  Banknote: Banknote,
+  MessageSquareText: MessageSquareText,
+  CircleCheckBig: CircleCheckBig,
+  Printer: Printer,
+  SlidersHorizontal: SlidersHorizontal,
   "custom:stamp": Stamp,
   "custom:rupee-slash": CircleOff,
   "custom:rupee-coin": IndianRupee,
@@ -103,9 +139,10 @@ type Props = {
   className?: string;
   /** Accessible label. Omit for decorative icons (rendered aria-hidden). */
   label?: string;
+  stroke?: number;
 };
 
-export function Icon({ name, size = 24, className, label }: Props) {
+export function Icon({ name, size = 24, className, label, stroke = 1.75 }: Props) {
   const C = ICONS[name as IconName];
-  return C ? <C size={size} strokeWidth={1.75} className={`wb-ic${className ? ` ${className}` : ""}`} {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })} /> : null;
+  return C ? <C size={size} strokeWidth={stroke} className={`wb-ic${className ? ` ${className}` : ""}`} {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })} /> : null;
 }

@@ -10,7 +10,7 @@ export function BlogCard({ post, large = false, headingLevel = "h3" }: { post: P
   return (
     <Link href={`/blog/${post.slug}`} className={`blog-card-v2${large ? " is-large" : ""}`} style={{ ["--cat" as string]: cat.bg, ["--cat-ink" as string]: cat.ink }}>
       <span className="blog-card-cover" aria-hidden="true">
-        <BlogCover category={post.category} showLabel={false} />
+        <BlogCover post={post} />
       </span>
       <span className="blog-card-body">
         <span className="blog-chip">{cat.name}</span>

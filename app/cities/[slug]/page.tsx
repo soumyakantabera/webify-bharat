@@ -1,3 +1,4 @@
+import { CITY_PHOTO } from "@/lib/photos";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -88,6 +89,9 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       />
       <div className="city-page">
       <PageHero
+        photo={CITY_PHOTO(city.slug)}
+        icon="MapPin"
+        hue="blue"
         kicker={greet ?? `${city.name} · ${city.state}`}
         title={`Custom digital systems for ${city.name} businesses.`}
         sub={`Websites, stores, payments, WhatsApp systems and CRM/ERP — built for how ${city.name} businesses actually work. We work fully remote over WhatsApp.`}
@@ -105,7 +109,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
           <SectionHead id="ind-title" title={`Local industries going digital in ${city.name}.`} sub="Common trades here. We build for any business." />
           <div className="sticker-grid is-three">
             {city.industries.map((name, i) => (
-              <StickerCard key={name} icon={industryIcon(name)} title={name} tone={TONES[i % TONES.length]} />
+              <StickerCard key={name} icon={industryIcon(name)} title={name} />
             ))}
           </div>
           <p className="center-note">

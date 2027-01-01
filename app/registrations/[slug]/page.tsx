@@ -11,6 +11,7 @@ import { PageHero, SectionHead } from "@/components/tiles";
 import { getStage } from "@/lib/offers";
 import { pageMetadata } from "@/lib/page-seo";
 import { getRegistration, registrationMessage, registrations } from "@/lib/registrations";
+import { hueFor } from "@/lib/section-icons";
 
 export const dynamicParams = false;
 
@@ -35,6 +36,10 @@ export default async function RegistrationPage({ params }: { params: Promise<{ s
     <Layout cta={{ title: `Ready to file ${item.short}? Send us a message.`, message, label }}>
       <BreadcrumbLd seoKey={`registration:${item.slug}`} />
       <PageHero
+        photo="IMG-BL06"
+        card={["custom:gst-stamp", "Filed in your name", "You share the papers, we do the forms"]}
+        icon={"custom:gst-stamp"}
+        hue={hueFor(item.slug)}
         title={`${item.name}, filed for you.`}
         sub={item.forWhom}
         cta={<WhatsAppCTA message={message} context="hero" label={label} />}

@@ -1,3 +1,5 @@
+import { iconHue } from "@/lib/section-icons";
+import { Tile } from "@/components/site/glass";
 import type { Metadata } from "next";
 import Layout from "@/components/Layout";
 import { TradeView } from "@/components/site/Trades";
@@ -39,6 +41,8 @@ const TAILOR = [
   { title: "We connect what you already use", text: "Tally, Zoho, Google Sheets, your WhatsApp number — kept, and made to talk to each other." },
 ];
 
+const TAILOR_ICON = ["UsersThree", "Storefront", "PlugsConnected"];
+
 export default function Organise() {
   const path = getPath("organise")!;
   const business = getStage("business")!;
@@ -46,6 +50,9 @@ export default function Organise() {
     <Layout cta={{ title: "Show us how you work. We'll show you what we'd build.", message: path.waMessage, label: path.cta, path: "organise" }}>
       <BreadcrumbLd seoKey={"organise"} />
       <PageHero
+        photo="market-counter"
+        icon="SquaresFour"
+        hue="navy"
         title="Your business already works. Let's make your tools work the same way."
         sub="We map how you sell, collect and follow up — then bring it into one simple system your staff can use from day one."
         cta={<WhatsAppCTA message={path.waMessage} context="hero" path="organise" label={path.cta} />}
@@ -58,7 +65,7 @@ export default function Organise() {
           <SectionHead id="pains-title" title="Six places a small business loses time and money" />
           <div className="sticker-grid">
             {PAINS.map((p) => (
-              <StickerCard key={p.title} icon={p.icon} title={p.title} tone="rani">
+              <StickerCard key={p.title} icon={p.icon} title={p.title}>
                 {p.text}
               </StickerCard>
             ))}
@@ -76,17 +83,11 @@ export default function Organise() {
       <section className="section" id="tailor" aria-labelledby="tailor-title">
         <div className="container">
           <SectionHead id="tailor-title" title="Built around how you work" />
-          <div className="nx-zz">
+          <ol className="tiles is-3">
             {TAILOR.map((t, i) => (
-              <article key={t.title} className="zz-row" style={{ ["--accent" as string]: "var(--rani)" }}>
-                <span className="zz-num">{i + 1}</span>
-                <div className="zz-copy">
-                  <h3>{t.title}</h3>
-                  <p>{t.text}</p>
-                </div>
-              </article>
+              <Tile key={t.title} as="li" icon={TAILOR_ICON[i]} hue={iconHue(TAILOR_ICON[i])} step={i + 1} title={t.title}><p>{t.text}</p></Tile>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 

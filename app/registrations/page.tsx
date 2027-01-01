@@ -1,3 +1,5 @@
+import { hueFor } from "@/lib/section-icons";
+import { Badge } from "@/components/site/glass";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -18,8 +20,8 @@ const ASK = "Hi! I want help with a registration. Which one do I need?";
 
 function FilingTile({ item }: { item: Registration }) {
   return (
-    <Link href={`/registrations/${item.slug}`} className="filing-tile">
-      <FilingMark slug={item.slug} mark={item.mark} size={52} />
+    <Link href={`/registrations/${item.slug}`} className={`filing-tile tile is-link h-${hueFor(item.slug)}`}>
+      <span className="tile-top"><Badge icon="custom:gst-stamp" /><FilingMark slug={item.slug} mark={item.mark} size={52} /></span>
       <span className="filing-tile-name">{item.name}</span>
       <span className="filing-tile-for">{item.forWhom}</span>
       <span className="filing-fees">
@@ -53,6 +55,10 @@ export default function RegistrationsPage() {
     <Layout cta={{ title: "Not sure which filing you need? Ask us.", message: ASK, label: "Ask which filing I need" }}>
       <BreadcrumbLd seoKey="registrations" />
       <PageHero
+        photo="IMG-B07"
+        card={["custom:gst-stamp", "Filed in your name", "You share the papers, we do the forms"]}
+        icon="custom:gst-stamp"
+        hue="ochre"
         title="GST, Udyam and IEC, filed for you."
         sub="Our fee and the government fee shown separately. Government fees are paid in your name."
         cta={<WhatsAppCTA message={ASK} context="hero" label="Ask which filing I need" />}

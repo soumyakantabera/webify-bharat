@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Badge } from "@/components/site/glass";
+import { Photo } from "@/components/site/Photo";
 import { Mark } from "@/components/site/Mark";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { TRADEMARK_DISCLAIMER } from "@/lib/logos";
@@ -19,14 +21,16 @@ export default function Footer({ cta }: { cta?: CtaBand }) {
 
   return (
     <>
-      <section className="nx-close tone-blue" data-wa-zone="pre-footer" aria-labelledby="cta-band-title">
-        <div className="nx-wrap nx-close-row">
+      <section className="nx-close tone-navy" data-wa-zone="pre-footer" aria-labelledby="cta-band-title">
+        <div className="nx-wrap"><div className="nx-close-row slab h-blue no-well">
+          <div className="close-photo" aria-hidden="true"><Photo id="IMG-BL05" alt="" sizes="(min-width: 900px) 620px, 100vw" /></div>
+          <Badge icon="ChatCircleDots" size="xl" />
           <h2 id="cta-band-title">{cta?.title ?? "Tell us how your business runs today."}</h2>
           <div className="nx-close-act">
             <WhatsAppCTA context="pre-footer" message={cta?.message ?? WA_MSG.default} label={cta?.label ?? "Chat on WhatsApp"} path={cta?.path} />
             <span>Free first chat. Replies in a few hours.</span>
           </div>
-        </div>
+        </div></div>
       </section>
       <footer className="nx-footer">
         <div className="nx-wrap">
@@ -48,7 +52,7 @@ export default function Footer({ cta }: { cta?: CtaBand }) {
             </address>
             {FOOTER_COLUMNS.map((col) => (
               <div key={col.title}>
-                <h2>{col.title}</h2>
+                <h2><Badge icon={col.icon} hue={col.hue} size="xs" />{col.title}</h2>
                 <ul>
                   {col.links.map((l) => (
                     <li key={l.href}>

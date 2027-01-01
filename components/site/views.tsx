@@ -1,5 +1,5 @@
 import { area, curveMonotoneX, line } from "d3-shape";
-import { Bike, Check, FileText, Folder, Globe, Inbox, MapPin, MessageCircle, Navigation, PackageCheck, Phone, Receipt, Search, Sheet, Sparkles, Users, Warehouse } from "lucide-react";
+import { Bike, BotMessageSquare, Check, FileText, Folder, Globe, Inbox, MapPin, MessageCircle, Navigation, PackageCheck, Phone, Receipt, Search, Sheet, Users, Warehouse } from "lucide-react";
 import { asset } from "@/lib/asset";
 import { EXAMPLE } from "@/lib/examples";
 import { getLogo } from "@/lib/logos";
@@ -8,7 +8,7 @@ import { Flow, View, type Series } from "./Flow";
 /**
  * Sample screens and charts, one per service. All content is invented sample
  * data, labelled as such, and uses the names in lib/examples.ts.
- * They sit on white panels, or on dark glass inside navy sections (theme.css).
+ * Each sits in the well of a glass slab, or on dark glass inside navy sections (DESIGN.md, section 6).
  */
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 const I = { size: 17, strokeWidth: 1.75, "aria-hidden": true } as const;
@@ -23,7 +23,7 @@ const SEARCH = {
 export function SearchView({ kind = "kirana" }: { kind?: keyof typeof SEARCH }) {
   const s = SEARCH[kind];
   return (
-    <View title="What people see when they search">
+    <View icon="MagnifyingGlass" hue="blue" title="What people see when they search">
       <p className="vs-q"><Search {...I} />{s.q}</p>
       <div className="vs-hit">
         <p className="vs-url"><i>{s.name.charAt(0)}</i>{s.name}<span>{s.url}</span></p>
@@ -55,7 +55,7 @@ export function LocalView({ q = "restaurant near me", name = EXAMPLE.restaurant.
   const pins: [number, number][] = [[330, 210], [440, 104], [206, 322]];
   const others = ["Corner Canteen", "Lake View Dhaba"];
   return (
-    <View title={<span className="vs-q is-title"><Search {...I} />{q}</span>} className="is-flush">
+    <View icon="MapPin" hue="green" title={q} className="is-flush">
       <svg className="vl-map" viewBox="0 0 480 236" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <rect width="480" height="236" className="m-road" />
         <g transform="translate(-58 -64) rotate(-9 240 120)">
@@ -85,7 +85,7 @@ const ADS: [string, number, number][] = [["Weekend thali", 1800, 11], ["Party or
 
 export function AdsView() {
   return (
-    <View title="Which ad brings orders">
+    <View icon="Megaphone" hue="ochre" title="Which ad brings orders">
       <dl className="vk">
         <div><dt>Spent this month</dt><dd>₹4,000</dd></div>
         <div><dt>Orders from ads</dt><dd>19</dd></div>
@@ -110,10 +110,10 @@ export function AdsView() {
 
 export function AiView() {
   return (
-    <View title="Asking an AI assistant" note="Example answer">
+    <View icon="BotMessageSquare" hue="navy" title="Asking an AI assistant" note="Example answer">
       <p className="va-q">Which dentist in Pune takes WhatsApp bookings?</p>
       <div className="va-a">
-        <Sparkles size={18} strokeWidth={1.75} aria-hidden="true" />
+        <BotMessageSquare size={18} strokeWidth={1.75} aria-hidden="true" />
         <div>
           <p><mark>Sunrise Dental</mark> takes bookings on WhatsApp and shows the consultation fee before you book.<sup>1</sup> It is open until 8 pm on weekdays.<sup>2</sup></p>
           <ol>
@@ -131,7 +131,7 @@ const SENT: [string, number, Series][] = [["Sent", 240, "s5"], ["Delivered", 228
 
 export function CampaignView() {
   return (
-    <View title="One message to your regulars">
+    <View icon="MegaphoneSimple" hue="green" title="One message to your regulars">
       <div className="vc-msg">
         <p>Diwali boxes are ready. Order by Friday for home delivery in Kolkata. Reply STOP to opt out.</p>
         <span>Annapurna Rasoi, to 240 people who agreed to messages</span>
@@ -148,7 +148,7 @@ const SRC: [string, Series, number[]][] = [["Google search", "s1", [3, 4, 5, 6]]
 
 export function ReportView() {
   return (
-    <View title="Enquiries this month, by source">
+    <View icon="ChartLineUp" hue="green" title="Enquiries this month, by source">
       <div className="vr">
         <ol className="vr-cols" aria-hidden="true">
           {WEEKS.map((w, i) => (
@@ -170,7 +170,7 @@ export function ReportView() {
 
 export function EnquiryFlow() {
   return (
-    <View title="A month of enquiries, from first search to order">
+    <View icon="Workflow" hue="blue" title="A month of enquiries, from first search to order">
       <Flow
         id="enq" height={320} format={(v) => `${v}`}
         label="44 enquiries: 18 from Google search, 14 from Maps, 9 from ads, 3 from AI assistants. 31 came through the website and 13 straight to WhatsApp. 21 ordered, 12 were quoted, 11 needed no quote."
@@ -202,7 +202,7 @@ export function StoreView() {
         <ul>{CART.map(([n, s, p, q]) => <li key={n}><span>{n}<small>{s}, {inr(p)}</small></span><em>{q}</em><b>{inr(p * q)}</b></li>)}</ul>
         <p className="vp-go">Pay {inr(total)} by UPI</p>
       </div>
-      <View title="Meena's orders" className="vp-side">
+      <View icon="ShoppingBag" hue="blue" title="Meena's orders" className="vp-side">
         <ul className="v-rows">
           {[["5 Jan", "₹1,550", "To pay"], ["6 Dec", "₹1,390", "Paid"], ["4 Nov", "₹1,275", "Paid"], ["3 Oct", "₹1,620", "Paid"]].map(([d, a, s]) => <li key={d}>{d}<b>{a}</b><span className={s === "Paid" ? "ok" : "due"}>{s}</span></li>)}
         </ul>
@@ -214,7 +214,7 @@ export function StoreView() {
 
 export function PayFlow() {
   return (
-    <View title="One week of payments, all the way to your bank">
+    <View icon="custom:rupee-coin" hue="green" title="One week of payments, all the way to your bank">
       <Flow
         id="pay" height={290} format={inr}
         label="UPI ₹38,400, cards ₹14,200, netbanking ₹4,100 go through Razorpay. Overseas cards ₹12,500 go through Stripe. ₹69,200 reaches your bank before gateway fees."
@@ -259,7 +259,7 @@ const TABLE: Msg[] = [
 
 export function ChatView({ messages = TABLE, ran = ["Checked tonight's tables", "Held table 6", "Sent a payment link", "Reminder set for 7:30 pm"] }: { messages?: Msg[]; ran?: string[] }) {
   return (
-    <View title={`${EXAMPLE.restaurant.name} on WhatsApp`} className="v-chat">
+    <View icon="ChatCircleDots" hue="green" title={`${EXAMPLE.restaurant.name} on WhatsApp`} className="v-chat">
       <div>
         <ol className="vm">{messages.map((m, i) => <li key={i} className={m.from}>{m.text}</li>)}</ol>
         <div className="vm-ran"><strong>Done without you</strong><ul>{ran.map((r) => <li key={r}><Check size={15} strokeWidth={2.25} aria-hidden="true" />{r}</li>)}</ul></div>
@@ -278,7 +278,7 @@ export function PulseView() {
   const a = area<[number, number]>().x((p) => p[0]).y0(H).y1((p) => p[1]).curve(curveMonotoneX)(pts) ?? "";
   const l = line<[number, number]>().x((p) => p[0]).y((p) => p[1]).curve(curveMonotoneX)(pts) ?? "";
   return (
-    <View title="This week">
+    <View icon="Gauge" hue="navy" title="This week">
       <dl className="vk">
         <div><dt>Collected</dt><dd>₹1.56L</dd></div>
         <div><dt>New enquiries</dt><dd>42</dd></div>
@@ -314,7 +314,7 @@ export function InvoiceView() {
   const half = net * 0.09;
   const two = (n: number) => `₹${n.toLocaleString("en-IN", { minimumFractionDigits: 2 })}`;
   return (
-    <View title={<>Tax invoice INV-0231<em className="v-ok"><Check size={14} strokeWidth={2.5} aria-hidden="true" />Paid by UPI</em></>}>
+    <View icon="Receipt" hue="ochre" title={<>Tax invoice INV-0231<em className="v-ok"><Check size={14} strokeWidth={2.5} aria-hidden="true" />Paid by UPI</em></>}>
       <dl className="vi-to"><div><dt>From</dt><dd>{EXAMPLE.traders.name}, Ludhiana</dd></div><div><dt>To</dt><dd>Khan Sanitary, Amritsar</dd></div></dl>
       <table className="vt">
         <thead><tr><th scope="col">Item</th><th scope="col" className="n">Qty</th><th scope="col" className="n">Rate</th><th scope="col" className="n">Amount</th></tr></thead>
@@ -332,7 +332,7 @@ const FILINGS: [string, string, string, number, string][] = [["GST registration"
 
 export function FilingView() {
   return (
-    <View title="Where your filings are">
+    <View icon="custom:gst-stamp" hue="ochre" title="Where your filings are">
       <ul className="vf">
         {FILINGS.map(([n, site, fee, at, now]) => (
           <li key={n}>
@@ -350,7 +350,7 @@ const LEADS: [string, string, number, number, string][] = [["Verma Hardware", "�
 
 export function PipelineView() {
   return (
-    <View title="Every lead and what happens next">
+    <View icon="UsersThree" hue="blue" title="Every lead and what happens next">
       <table className="vt is-leads">
         <thead><tr><th scope="col">Lead</th><th scope="col">Stage</th><th scope="col">Next step</th></tr></thead>
         <tbody>
@@ -372,7 +372,7 @@ const ACCESS: [string, string, string, string][] = [["Orders", "Edit", "Edit", "
 
 export function AccessView() {
   return (
-    <View title="Who can see and change what">
+    <View icon="LockKey" hue="navy" title="Who can see and change what">
       <table className="vt is-access">
         <thead><tr><th scope="col">Part</th><th scope="col">Owner</th><th scope="col">Manager</th><th scope="col">Counter</th></tr></thead>
         <tbody>{ACCESS.map(([p, ...r]) => <tr key={p}><th scope="row">{p}</th>{r.map((v, i) => <td key={i}><span className={v === "None" ? "no" : v === "Edit" ? "full" : "some"}>{v}</span></td>)}</tr>)}</tbody>
@@ -385,7 +385,7 @@ const MAIL: [string, string, string, string][] = [["Khan Sanitary", "Purchase or
 
 export function MailView() {
   return (
-    <View title={`Mail at ${EXAMPLE.traders.domain}`} className="is-mail">
+    <View icon="EnvelopeSimple" hue="blue" title={`Mail at ${EXAMPLE.traders.domain}`} className="is-mail">
       <div>
         <ul className="vw-nav" aria-hidden="true"><li className="on"><Inbox {...I} />Inbox</li><li><Folder {...I} />Purchase orders</li><li><Receipt {...I} />Invoices</li><li><Users {...I} />Shared drive</li></ul>
         <ul className="vw-mail">{MAIL.map(([who, what, box, at]) => <li key={what}><strong>{who}</strong><em>{at}</em><p>{what}</p><span>{box}</span></li>)}</ul>
@@ -413,7 +413,7 @@ export function ConnectView() {
   const at = (i: number, n: number) => ((i + 0.5) / n) * H;
   const bend = (x1: number, y1: number, x2: number, y2: number) => `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}`;
   return (
-    <View title={`${EXAMPLE.traders.name}: one record, every tool`} note="Sample setup">
+    <View icon="PlugsConnected" hue="navy" title={`${EXAMPLE.traders.name}: one record, every tool`} note="Sample setup">
       <div className="vn" style={{ height: H }} role="img" aria-label="WhatsApp and the website write orders and customers. Shiprocket updates deliveries. Invoices go to Tally, customers to Zoho, orders and stock to Google Sheets.">
         <svg viewBox={`0 0 100 ${H}`} preserveAspectRatio="none" aria-hidden="true">
           <defs>
@@ -451,7 +451,7 @@ export function BrandView() {
 /** What the client signs off before paying. Plan prices come from lib/offers.ts. */
 export function ScopeView({ plan, setup, monthly }: { plan: string; setup: string; monthly: string }) {
   return (
-    <View title={`Scope for ${EXAMPLE.restaurant.name}`} note="Sample">
+    <View icon="ClipboardList" hue="blue" title={`Scope for ${EXAMPLE.restaurant.name}`} note="Sample">
       <ol className="v-scope">
         {[["What we build", "Direct-order menu, UPI and card payments, WhatsApp order updates"], ["What you give us", "Menu, photos, payment gateway documents"], ["Kept running by us", "Hosting, backups, fixes and support"]].map(([a, b]) => <li key={a}><strong>{a}</strong>{b}</li>)}
       </ol>

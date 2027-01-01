@@ -26,7 +26,6 @@
 
 /* Prefer content-visibility for long below-fold sections */
 .section-soft,
-.blog-grid,
 .industry-grid,
 .faq {
   content-visibility: auto;

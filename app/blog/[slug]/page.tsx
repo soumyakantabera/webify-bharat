@@ -1,3 +1,5 @@
+import { iconHue } from "@/lib/section-icons";
+import { Badge } from "@/components/site/glass";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -65,6 +67,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       <header className="post-hero" style={{ ["--cat" as string]: cat.bg }}>
         <div className="container post-hero-grid">
           <div>
+            <Badge icon={cat.icons[0]} hue={iconHue(cat.icons[0])} size="xl" />
             <p className="kicker">
               <Link href={`/blog?topic=${cat.slug}#all-guides`}>{cat.name}</Link> · <span className="mono">{readMinutes(post)} min read</span>
             </p>
@@ -75,7 +78,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </div>
           </div>
           <div className="post-cover" aria-hidden="true">
-            <BlogCover category={post.category} />
+            <BlogCover post={post} />
           </div>
         </div>
       </header>

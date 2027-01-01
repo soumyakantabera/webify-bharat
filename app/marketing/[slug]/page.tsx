@@ -1,3 +1,6 @@
+import { lower } from "@/lib/lower";
+import { Badge, Tile } from "@/components/site/glass";
+import { REACH_PHOTO } from "@/lib/photos";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import { glossify } from "@/components/clarity/glossify";
@@ -16,6 +19,7 @@ import { getBlock } from "@/lib/blocks";
 import { pageMetadata } from "@/lib/page-seo";
 import { getReachService, reachServices, type ReachSlug } from "@/lib/reach";
 import { TagGrid } from "@/components/site/blocks";
+import { hueFor, type Hue } from "@/lib/section-icons";
 
 export const dynamicParams = false;
 
@@ -46,6 +50,8 @@ const STEPS = [
   { icon: "ChartLineUp", name: "Report monthly", text: "What changed, what it brought in, what's next." },
 ];
 
+const STEP_HUE: Hue[] = ["blue", "navy", "ochre", "green"];
+
 export default async function ReachPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const r = getReachService(slug);
@@ -56,6 +62,9 @@ export default async function ReachPage({ params }: { params: Promise<{ slug: st
     <Layout cta={{ title: r.promise, message: r.waMessage }}>
       <BreadcrumbLd seoKey={`reach:${slug}`} />
       <PageHero
+        photo={REACH_PHOTO[r.slug]}
+        icon={r.icon}
+        hue={hueFor(r.slug)}
         kicker={r.name}
         tone={TONE[r.slug]}
         title={r.headline}
@@ -72,10 +81,10 @@ export default async function ReachPage({ params }: { params: Promise<{ slug: st
 
       <section className="section" id="why" aria-labelledby="why-title">
         <div className="container">
-          <SectionHead id="why-title" title={`Why ${r.short.toLowerCase()} is worth doing.`} />
+          <SectionHead id="why-title" title={`Why ${lower(r.short)} is worth doing.`} />
           <div className="sticker-grid">
             {r.why.map((w) => (
-              <StickerCard key={w.title} icon={r.icon} title={w.title} tone={TONE[r.slug]}>{w.text}</StickerCard>
+              <StickerCard key={w.title} icon={r.icon} title={w.title}>{w.text}</StickerCard>
             ))}
           </div>
         </div>
@@ -90,19 +99,14 @@ export default async function ReachPage({ params }: { params: Promise<{ slug: st
 
       <section className="section" id="how" aria-labelledby="how-title">
         <div className="container">
-          <SectionHead id="how-title" title="Audit → plan → do → report monthly." />
-          <ol className="mini-road">
+          <SectionHead id="how-title" title="Audit, plan, do, then report every month." />
+          <ol className="tiles is-4">
             {STEPS.map((s, i) => (
-              <li key={s.name}>
-                <span className="mini-road-dot"><Icon name={s.icon} size={20} /></span>
-                <span className="mono">Step {i + 1}</span>
-                <strong>{s.name}</strong>
-                <span>{s.text}</span>
-              </li>
+              <Tile key={s.name} as="li" icon={s.icon} hue={STEP_HUE[i]} title={s.name} step={i + 1}><p>{s.text}</p></Tile>
             ))}
           </ol>
           <div className="caveat-box" role="note">
-            <Icon name="ShieldCheck" size={22} />
+            <Badge icon="ShieldCheck" size="sm" />
             <p><strong>The honest part:</strong> {r.caveat}</p>
           </div>
         </div>
@@ -122,7 +126,7 @@ export default async function ReachPage({ params }: { params: Promise<{ slug: st
             ))}
           </ul>
           <div className="price-note-box">
-            <Icon name="Tag" size={22} />
+            <Badge icon="Tag" size="sm" />
             <div>
               <strong>{r.pricingNote}</strong> <Link href="/pricing#reach" className="text-link">All Reach plans <Arw /></Link>
             </div>

@@ -1,3 +1,5 @@
+import { iconHue } from "@/lib/section-icons";
+import { Badge } from "@/components/site/glass";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -44,6 +46,9 @@ export default function Grow() {
     <Layout cta={{ title: "Tell us what's working. We'll build what's next.", message: path.waMessage, label: path.cta, path: "grow" }}>
       <BreadcrumbLd seoKey={"grow"} />
       <PageHero
+        photo="IMG-P03"
+        icon="TrendUp"
+        hue="green"
         tone="mehendi"
         title="Get more customers, and keep more of what they pay."
         sub="Direct ordering, dealer portals, international payments, automation and marketing — built on top of what already sells."
@@ -59,9 +64,9 @@ export default function Grow() {
           </div>
           <div className="growth-bento">
             {MOVES.map((m) => (
-              <Link key={m.title} href={m.href} className="gb-cell">
+              <Link key={m.title} href={m.href} className={`gb-cell tile is-link h-${iconHue(m.icon)}`}>
                 <div className="gb-body">
-                  <Icon name={m.icon} size={26} />
+                  <Badge icon={m.icon} />
                   <h3>{m.title}</h3>
                   <p>{m.text}</p>
                 </div>

@@ -1,3 +1,5 @@
+import { hueFor, iconHue } from "@/lib/section-icons";
+import { Badge } from "@/components/site/glass";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { glossify } from "@/components/clarity/glossify";
@@ -31,6 +33,9 @@ export default function Integrations() {
     <Layout cta={{ title: "Tell us what you use today.", message: waTool("Zoho / Tally / Odoo / Google / Microsoft"), label: "Ask about my tools" }}>
       <BreadcrumbLd seoKey={"integrations"} />
       <PageHero
+        photo="IMG-N01"
+        icon="PlugsConnected"
+        hue="navy"
         title="Keep Tally, Zoho or Google. We join them into one system."
         sub="No starting over: we connect what you already use — Zoho, Odoo, Tally, Google Workspace, Microsoft 365 — or build only for you."
         cta={<WhatsAppCTA message={waTool("Zoho / Tally / Odoo / Google / Microsoft")} context="hero" label="Ask about my tools" />}
@@ -49,9 +54,9 @@ export default function Integrations() {
           <SectionHead id="five-title" title="Five ways to build it, one system at the end" sub="The route changes where we start, and the setup cost. Not who it's for." align="center" />
           <div className="route-grid">
             {BUILD_ROUTES.map((r) => (
-              <Link key={r.slug} href={r.href} className="route-tile link-card">
+              <Link key={r.slug} href={r.href} className={`route-tile tile is-link h-${hueFor(r.slug)}`}>
                 <div className="route-body">
-                  <span className="route-icon"><Icon name={r.icon} size={22} /></span>
+                  <Badge icon={r.icon} />
                   <h3>{r.name}</h3>
                   <p>{glossify(r.when)}</p>
                   <span className="cost-chip">{r.cost}</span>
@@ -67,8 +72,9 @@ export default function Integrations() {
           <SectionHead id="job-title" title="The tools we build on and connect, by job." sub="Shown only to indicate compatibility — we're not an official partner unless stated." />
           <div className="job-grid">
             {BY_JOB.map((j) => (
-              <div key={j.job} className="job-card">
-                <h3><Icon name={j.icon} size={20} /> {j.job}</h3>
+              <div key={j.job} className={`job-card tile h-${iconHue(j.icon)}`}>
+                <Badge icon={j.icon} />
+                <h3>{j.job}</h3>
                 <ul className="logo-row">
                   {j.ids.map((id) => getLogo(id)).filter((l): l is Logo => Boolean(l)).map((l) => (
                     <li key={l.id}><LogoChip logo={l} showNote={false} /></li>
@@ -85,8 +91,8 @@ export default function Integrations() {
         <div className="container">
           <SectionHead id="budget-title" title="Ready apps, configured for you." sub="Standard needs and a tight budget? We set up Zoho or Odoo properly instead of building from scratch." />
           <div className="two-cards">
-            <div className="sticker-card tone-peacock">
-              <span className="sticker-icon"><Icon name="Wrench" size={26} /></span>
+            <div className={`tile h-${iconHue("Wrench")}`}>
+              <Badge icon="Wrench" />
               <h3>What we do</h3>
               <ul className="ticks">
                 <li>Choose and set up the right apps</li>
@@ -95,8 +101,8 @@ export default function Integrations() {
                 <li>Train your staff and stay on for support</li>
               </ul>
             </div>
-            <div className="sticker-card tone-haldi">
-              <span className="sticker-icon"><Icon name="custom:rupee-coin" size={26} /></span>
+            <div className={`tile h-${iconHue("custom:rupee-coin")}`}>
+              <Badge icon="custom:rupee-coin" />
               <h3>What the vendor bills</h3>
               <ul className="ticks">
                 <li>Licences, at the vendor&apos;s own price</li>

@@ -1,3 +1,6 @@
+import { lower } from "@/lib/lower";
+import { Tile } from "@/components/site/glass";
+import { PLAN_PHOTO } from "@/lib/photos";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import { glossify } from "@/components/clarity/glossify";
@@ -5,7 +8,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { RedirectStub, redirectMetadata } from "@/components/RedirectStub";
 import { PageHero, SectionHead } from "@/components/tiles";
@@ -14,6 +16,7 @@ import { pageMetadata } from "@/lib/page-seo";
 import { oldSlugs, redirectFor } from "@/lib/redirects";
 import { gstNote } from "@/lib/site";
 import { waTier } from "@/lib/wa";
+import { hueFor, iconHue } from "@/lib/section-icons";
 
 export const dynamicParams = false;
 
@@ -54,10 +57,14 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
     <Layout cta={{ title: `Interested in ${stage.name}? We'll scope it for you.`, message: waTier(stage.name), label: "Get my quote" }}>
       <BreadcrumbLd seoKey={`stage:${slug}`} />
       <PageHero
+        photo={PLAN_PHOTO[stage.slug]}
+        card={[stage.icon, `${stage.name} plan`, stage.bestFor]}
+        icon={stage.icon}
+        hue={hueFor(stage.slug)}
         kicker={`Pricing · ${stage.name}`}
         title={
           <>
-            <Icon name={stage.icon} size={22} className="stage-ic" /> {stage.name}: {stage.tagline}
+            {stage.name}: {stage.tagline}
           </>
         }
         sub={
@@ -85,7 +92,7 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
             </ul>
           </div>
           <div>
-            <SectionHead title="Room to grow." />
+            <SectionHead id="room-title" icon="Gauge" hue="ochre" title="Room to grow." />
             <dl className="limit-list">
               {limitRows.map((r) => {
                 const v = r.cells[stage.slug];
@@ -123,7 +130,7 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
           <div>
             {next ? (
               <>
-                <SectionHead id="next-title" title={`When ${next.name} makes more sense.`} sub={`${next.name} (${next.monthly}/month) adds: ${next.keyFeatures.slice(1, 4).join(", ").toLowerCase()}. Once you need two or three over-limit add-ons, moving up is usually cheaper — we'll tell you when.`} />
+                <SectionHead id="next-title" title={`When ${next.name} makes more sense.`} sub={`${next.name} (${next.monthly}/month) adds: ${lower(next.keyFeatures.slice(1, 4).join(", "))}. Once you need two or three over-limit add-ons, moving up is usually cheaper — we'll tell you when.`} />
                 <Link href={`/pricing/${next.slug}`} className="text-link">See {next.name} <Arw /></Link>
               </>
             ) : (
@@ -137,11 +144,9 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
       <section className="section surface-2" id="start" aria-labelledby="start-title">
         <div className="container narrow">
           <SectionHead id="start-title" title="How to start on this stage." />
-          <ol className="start-steps">
-            {START.map((s) => (
-              <li key={s.text}>
-                <Icon name={s.icon} size={22} /> {s.text}
-              </li>
+          <ol className="nx-steps tiles">
+            {START.map((s, i) => (
+              <Tile key={s.text} as="li" row icon={s.icon} hue={iconHue(s.icon)} title={s.text} heading="strong" step={i + 1} />
             ))}
           </ol>
           <p className="caveat">{stage.terms}</p>

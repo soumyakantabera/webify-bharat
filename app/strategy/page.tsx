@@ -1,3 +1,5 @@
+import { iconHue, type Hue } from "@/lib/section-icons";
+import { Badge } from "@/components/site/glass";
 import type { Metadata } from "next";
 import { glossify } from "@/components/clarity/glossify";
 import Layout from "@/components/Layout";
@@ -28,14 +30,16 @@ const SAMPLE_PHASES = [
   { name: "Growth", items: ["Search and local marketing", "Integrations", "New locations or markets"] },
 ];
 
+const PHASE: [string, Hue][] = [["Stack", "navy"], ["SquaresFour", "blue"], ["TrendUp", "green"]];
+const OFFER: Record<string, [string, Hue]> = { session: ["ChatCircleDots", "green"], audit: ["ScanSearch", "blue"], roadmap: ["Map", "navy"] };
+
 function AdvisoryCard({ plan, gst }: { plan: AdvisoryPlan; gst: string }) {
   return (
-    <article className={`stage-card${plan.popular ? " is-popular" : ""}`} id={`advisory-${plan.slug}`}>
+    <article className={`stage-card tile h-${iconHue(plan.icon)}${plan.popular ? " is-popular" : ""}`} id={`advisory-${plan.slug}`}>
       {plan.popular ? <span className="ribbon-badge">Suggested start</span> : null}
+      <Badge icon={plan.icon} />
       <div className="tier-body">
-        <h3>
-          <Icon name={plan.icon} size={20} className="stage-ic" /> {plan.name}
-        </h3>
+        <h3>{plan.name}</h3>
         <p className="tier-tagline">{plan.tagline}</p>
         <p className="tier-price price-monthly">
           <span className="mono">{plan.monthly}</span>
@@ -71,6 +75,10 @@ export default function Strategy() {
     <Layout cta={{ title: "One session. A clear plan.", message: WA_MSG.strategy, label: "Book a strategy session" }}>
       <BreadcrumbLd seoKey={"strategy"} />
       <PageHero
+        photo="IMG-N01"
+        card={["Scales", "Zoho, Odoo or custom?", "The plan says which one fits you"]}
+        icon="Compass"
+        hue="navy"
         title="Know what to build before you spend a rupee on it."
         sub="A practical plan for your website, payments, software and marketing — including whether Zoho, Odoo, Google, Microsoft or a custom build fits you best. Then, if you want it, ongoing help with your numbers, profit and marketing."
         cta={<WhatsAppCTA message={WA_MSG.strategy} context="hero" label="Book a strategy session" />}
@@ -81,7 +89,7 @@ export default function Strategy() {
           <SectionHead id="who-title" title="Webify Compass is for you if…" />
           <div className="sticker-grid is-four">
             {WHO.map((w) => (
-              <StickerCard key={w.title} icon={w.icon} title={w.title} tone="indigo" />
+              <StickerCard key={w.title} icon={w.icon} title={w.title} />
             ))}
           </div>
         </div>
@@ -92,7 +100,8 @@ export default function Strategy() {
           <SectionHead id="offers-title" title="Session, audit or roadmap." sub={COMPASS_FREE_RULE} />
           <div className="ticket-row is-three">
             {compassOffers.map((o, i) => (
-              <article key={o.slug} className="tier-ticket">
+              <article key={o.slug} className={`tier-ticket tile h-${OFFER[o.slug]?.[1] ?? "ochre"}`}>
+                <Badge icon={OFFER[o.slug]?.[0] ?? "FileText"} />
                 <div className="tier-body">
                   <h3>{o.name}</h3>
                   <p className="tier-tagline">{glossify(o.what)}</p>
@@ -159,7 +168,8 @@ export default function Strategy() {
           <SectionHead id="payg-title" title="Need it once? Pay once." sub="No plan needed. Order a single piece of work, any time of year." />
           <div className="ticket-row is-three">
             {advisoryOneOffs.map((o) => (
-              <article key={o.slug} className="tier-ticket">
+              <article key={o.slug} className={`tier-ticket tile h-${OFFER[o.slug]?.[1] ?? "ochre"}`}>
+                <Badge icon={OFFER[o.slug]?.[0] ?? "FileText"} />
                 <div className="tier-body">
                   <h3>{o.name}</h3>
                   <p className="tier-tagline">{glossify(o.what)}</p>
@@ -177,8 +187,8 @@ export default function Strategy() {
           </div>
           <div className="two-cards advisory-start">
             {ADVISORY_START.map((s) => (
-              <div key={s.title} className="sticker-card tone-indigo">
-                <span className="sticker-icon"><Icon name={s.icon} size={26} /></span>
+              <div key={s.title} className={`tile h-${iconHue(s.icon)}`}>
+              <Badge icon={s.icon} />
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </div>
@@ -228,10 +238,10 @@ export default function Strategy() {
           <SectionHead id="roadmap-title" title="What a Compass Roadmap looks like." sub="Illustrative only — your roadmap is written for your business, with budget ranges for each phase." />
           <ol className="sample-roadmap">
             {SAMPLE_PHASES.map((p, i) => (
-              <li key={p.name}>
-                <span className="sample-chip-inline">Sample</span>
-                <span className="sr-phase mono">Phase {i + 1}</span>
+              <li key={p.name} className={`tile h-${PHASE[i][1]}`}>
+                <span className="tile-top"><Badge icon={PHASE[i][0]} /><span className="tile-step">{i + 1}</span></span>
                 <h3>{p.name}</h3>
+                <p>Sample phase</p>
                 <ul className="ticks">{p.items.map((it) => <li key={it}>{it}</li>)}</ul>
               </li>
             ))}
@@ -243,13 +253,13 @@ export default function Strategy() {
         <div className="container">
           <SectionHead id="fvp-title" title="What's free, and what Compass adds." />
           <div className="two-cards">
-            <div className="sticker-card tone-mehendi">
-              <span className="sticker-icon"><Icon name="ChatCircleDots" size={26} /></span>
+            <div className={`tile h-${iconHue("ChatCircleDots")}`}>
+              <Badge icon="ChatCircleDots" />
               <h3>Free: the WhatsApp discovery chat</h3>
               <p>Tell us your business and what&apos;s not working. We&apos;ll tell you honestly where to start — no charge, no obligation.</p>
             </div>
-            <div className="sticker-card tone-indigo">
-              <span className="sticker-icon"><Icon name="Compass" size={26} /></span>
+            <div className={`tile h-${iconHue("Compass")}`}>
+              <Badge icon="Compass" />
               <h3>Paid: Webify Compass</h3>
               <p>
                 Deeper work — an audit of your setup, a written roadmap with tool choices and budget ranges, or ongoing advisory on your numbers, profit and marketing.

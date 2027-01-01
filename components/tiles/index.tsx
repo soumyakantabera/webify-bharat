@@ -1,7 +1,10 @@
 import { Arw } from "@/components/Glyph";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Icon } from "@/components/Icon";
+import { Badge } from "@/components/site/glass";
+import { Photo, PhotoGlass } from "@/components/site/Photo";
+import type { PhotoId } from "@/lib/photos";
+import { hueFor, iconHue, sectionIcon, type Hue } from "@/lib/section-icons";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { getPillar } from "@/lib/pillars";
 import type { Path } from "@/lib/paths";
@@ -11,22 +14,28 @@ import { waTier } from "@/lib/wa";
 import { glossify } from "@/components/clarity/glossify";
 
 
-/** Section heading: kicker, H2, optional sub. */
+/** Section heading: icon badge, H2, optional sub. The icon and hue come from lib/section-icons.ts unless given here. */
 export function SectionHead({
   title,
   sub,
   align = "left",
   id,
+  icon,
+  hue,
   children,
 }: {
   title: ReactNode;
   sub?: ReactNode;
+  icon?: string;
+  hue?: Hue;
   align?: "left" | "center";
   id?: string;
   children?: ReactNode;
 }) {
+  const [i, h] = sectionIcon(id);
   return (
     <div className={`sec-head${align === "center" ? " is-center" : ""}`}>
+      <Badge icon={icon ?? i} hue={hue ?? h} size="xl" />
       <h2 id={id}>{glossify(title)}</h2>
       {sub ? <p className="sec-sub">{glossify(sub)}</p> : null}
       {children}
@@ -38,11 +47,9 @@ export function SectionHead({
 export function PathCard({ path, headingLevel = "h3" }: { path: Path; headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
   return (
-    <article className="path-card" style={{ ["--accent" as string]: `var(${path.colour})` }}>
+    <article className={`path-card tile h-${hueFor(path.slug)}`}>
       <div className="path-card-body">
-        <span className="path-card-icon">
-          <Icon name={path.icon} size={26} />
-        </span>
+        <Badge icon={path.icon} />
         <H>
           <Link href={path.href}>{path.name}</Link>
         </H>
@@ -70,14 +77,12 @@ export function PathCard({ path, headingLevel = "h3" }: { path: Path; headingLev
   );
 }
 
-/** StickerCard (§6.5 sticker grid): tint background, icon, title, text. */
-export function StickerCard({ icon, title, children, tone = "rani" }: { icon?: string; title: ReactNode; children?: ReactNode; tone?: string }) {
+/** A feature tile: badge, title, text. */
+export function StickerCard({ icon, title, children, hue }: { icon?: string; title: ReactNode; children?: ReactNode; hue?: Hue }) {
   return (
-    <div className={`sticker-card tone-${tone}`}>
+    <div className={`sticker-card tile h-${hue ?? iconHue(icon ?? "")}`}>
       {icon ? (
-        <span className="sticker-icon">
-          <Icon name={icon} size={26} />
-        </span>
+        <Badge icon={icon} />
       ) : null}
       <h3>{glossify(title)}</h3>
       {children ? <p>{glossify(children)}</p> : null}
@@ -89,12 +94,11 @@ export function StickerCard({ icon, title, children, tone = "rani" }: { icon?: s
 export function TierTicket({ stage }: { stage: Stage }) {
   const gst = gstNote();
   return (
-    <article className={`tier-ticket${stage.popular ? " is-popular" : ""}`}>
+    <article className={`tier-ticket tile h-${hueFor(stage.slug)}${stage.popular ? " is-popular" : ""}`}>
       {stage.popular ? <span className="ribbon-badge">Suggested start</span> : null}
       <div className="tier-body">
-        <h3>
-          <Icon name={stage.icon} size={20} className="stage-ic" /> {stage.name}
-        </h3>
+        <Badge icon={stage.icon} />
+        <h3>{stage.name}</h3>
         <p className="tier-tagline">{stage.tagline}</p>
         <p className="tier-price">
           {stage.from ? <small className="tier-from">from</small> : null}
@@ -115,13 +119,11 @@ export function TierTicket({ stage }: { stage: Stage }) {
   );
 }
 
-/** PromiseOrb (§6.6): gradient ring, icon, short promise. */
+/** One short promise beside its badge. */
 export function PromiseOrb({ icon, children }: { icon: string; children: ReactNode }) {
   return (
     <div className="promise-orb">
-      <span className="orb-ring">
-        <Icon name={icon} size={30} />
-      </span>
+      <Badge icon={icon} hue={iconHue(icon)} />
       <p>{children}</p>
     </div>
   );
@@ -146,8 +148,19 @@ export function PageHero({
   cta,
   visual,
   chips,
+  icon,
+  hue = "blue",
+  photo,
+  card,
   tone = "rani",
 }: {
+  /** The page's own icon, shown beside the headline. */
+  icon: string;
+  hue?: Hue;
+  /** Behind the glass. With a visual it is a backdrop; without one it is the visual. */
+  photo?: PhotoId;
+  /** The fact on the photo's glass card: icon, title, text. Only used without a visual. */
+  card?: [icon: string, title: ReactNode, text?: ReactNode];
   kicker?: string;
   title: ReactNode;
   sub: ReactNode;
@@ -156,17 +169,20 @@ export function PageHero({
   chips?: ReactNode;
   tone?: string;
 }) {
+  const shown = visual ?? (photo && card ? <PhotoGlass id={photo} icon={card[0]} hue={iconHue(card[0])} title={card[1]} eager>{card[2]}</PhotoGlass> : null);
   return (
-    <section className={`page-hero-v2 tone-${tone}`} id="hero" aria-labelledby="page-title">
-      <div className={`container phv-grid${visual ? "" : " is-solo"}`}>
+    <section className={`page-hero-v2 tone-${tone} lit-${hue}`} id="hero" aria-labelledby="page-title">
+      {photo && visual ? <div className="hero-photo" aria-hidden="true"><Photo id={photo} alt="" eager /></div> : null}
+      <div className={`container phv-grid${shown ? "" : " is-solo"}`}>
         <div className="phv-copy">
+          <Badge icon={icon} hue={hue} size="xl" />
           {kicker ? <p className="kicker">{kicker}</p> : null}
           <h1 id="page-title">{title}</h1>
           <p className="hero-sub">{glossify(sub)}</p>
           <div className="hero-actions">{cta}</div>
           {chips}
         </div>
-        {visual ? <div className="phv-visual">{visual}</div> : null}
+        {shown ? <div className="phv-visual">{shown}</div> : null}
       </div>
     </section>
   );

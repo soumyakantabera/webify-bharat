@@ -1,8 +1,9 @@
+import { iconHue } from "@/lib/section-icons";
+import { Badge, Slab, Tile } from "@/components/site/glass";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { PillarChips } from "@/components/clarity";
 import { LaunchCountdown } from "@/components/slides/LaunchCountdown";
@@ -27,12 +28,18 @@ const SIX = [
 
 const WHO = ["First-time founders", "Home businesses going formal", "New exporters", "New branches or franchises", "Side-projects turning real"];
 
+const WHO_ICON: Record<string, string> = { "First-time founders": "RocketLaunch", "Home businesses going formal": "House", "New exporters": "GlobeHemisphereWest", "New branches or franchises": "Buildings", "Side-projects turning real": "Lightbulb" };
+
 export default function Launch() {
   const path = getPath("launch")!;
   return (
     <Layout cta={{ title: "Tell us your idea.", message: path.waMessage, label: path.cta, path: "launch" }}>
       <BreadcrumbLd seoKey={"launch"} />
       <PageHero
+        photo="IMG-R04"
+        card={["Key", "Launch day", "Every customer yours from the first sale"]}
+        icon="RocketLaunch"
+        hue="blue"
         tone="marigold"
         title="From idea to open-for-business. We set up all of it."
         sub="Registrations, brand, website, payments, WhatsApp and books — ready on launch day, with every customer yours from the first sale."
@@ -45,13 +52,13 @@ export default function Launch() {
           <div>
             <SectionHead id="checklist-title" title="Everything a new business needs to be live and legal." sub="Tick what you already have — the rest is what we set up for you." />
           </div>
-          <ReadinessMeter
+          <Slab icon="ListChecks" hue="green" title="How ready are you?" note={null}><ReadinessMeter
             items={LAUNCH_CHECKLIST.map((c, i) => ({
               id: String(i),
               label: c.item,
               chip: c.block ? <span className="block-chip">{getBlock(c.block)?.name}</span> : undefined,
             }))}
-          />
+          /></Slab>
         </div>
       </section>
 
@@ -68,12 +75,12 @@ export default function Launch() {
           <div className="six-to-one">
             <div className="sticker-grid is-six">
               {SIX.map((s) => (
-                <StickerCard key={s.title} icon={s.icon} title={s.title} tone="marigold" />
+                <StickerCard key={s.title} icon={s.icon} title={s.title} />
               ))}
             </div>
             <span className="six-arrow" aria-hidden="true"><Arw /></span>
-            <div className="one-card">
-              <Icon name="UsersThree" size={40} />
+            <div className="one-card tile is-solid h-blue">
+              <Badge icon="HandWaving" size="lg" />
               <strong>Webify Bharat</strong>
               <span>One team, one WhatsApp chat, one written scope.</span>
             </div>
@@ -86,11 +93,9 @@ export default function Launch() {
         <div className="container">
           <div>
             <SectionHead id="who-title" title="Starting something? This is for you." />
-            <ul className="who-chips">
+            <ul className="tiles is-3">
               {WHO.map((w) => (
-                <li key={w}>
-                  <Icon name="RocketLaunch" size={18} /> {w}
-                </li>
+                <Tile key={w} as="li" row icon={WHO_ICON[w] ?? "RocketLaunch"} hue={iconHue(WHO_ICON[w] ?? "RocketLaunch")} title={w} heading="strong" />
               ))}
             </ul>
           </div>

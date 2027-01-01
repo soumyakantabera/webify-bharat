@@ -35,7 +35,7 @@ export function CityExplorer({ zones, items, map }: { zones: Zone[]; items: Item
 
   return (
     <div className="city-explorer">
-      <div className="city-map-col">
+      <div className="city-map-col slab h-blue"><div className="slab-well">
         <div ref={mapRef} className="city-map" onPointerOver={(e) => onHover(e.target)} onFocus={(e) => onHover(e.target)}>
           {map}
         </div>
@@ -49,7 +49,7 @@ export function CityExplorer({ zones, items, map }: { zones: Zone[]; items: Item
             <span>Hover or tap a dot to visit a city.</span>
           )}
         </p>
-      </div>
+      </div></div>
       <div className="city-list-col">
         <div className="filter-chips" role="group" aria-label="Filter cities by region">
           {[{ id: "all", label: "All" }, ...zones].map((z) => (

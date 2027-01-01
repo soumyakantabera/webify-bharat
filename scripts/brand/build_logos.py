@@ -5,7 +5,7 @@ The mark is a folded W on a 66 x 48 grid: four strokes, each 14 wide and
 leaning 13 over the full height. The two down strokes sit behind in blue, the
 middle stroke rises in navy, and the last one rises in ochre. The one-colour
 version cuts a 1.6 gap along each fold so the strokes stay separate.
-Text is Archivo 600, shaped with its own kerning and outlined.
+Text is Sora 600, shaped with its own kerning and outlined.
 
 Writes public/images/logo/wb-mark.svg, public/brand/logo/*.svg, app/icon.svg,
 public/favicon.svg, public/logo.svg, scripts/brand/{maskable,apple,favicon-small}.svg
@@ -42,7 +42,7 @@ class Face:
         self.glyphs, self.upm, self.order = self.font.getGlyphSet(), self.font["head"].unitsPerEm, self.font.getGlyphOrder()
         self.cap = self.font["OS/2"].sCapHeight / self.upm
 
-    def text(self, t, size, x=0.0, baseline=0.0, tracking=-0.02):
+    def text(self, t, size, x=0.0, baseline=0.0, tracking=-0.035):
         """Outline a line of text. Returns (path data, end x)."""
         b = hb.Buffer()
         b.add_str(t)
@@ -57,7 +57,7 @@ class Face:
         return "".join(d), x - tracking * size
 
 
-ARCHIVO = Face("app/fonts/archivo.woff2", 600)
+SORA = Face("app/fonts/sora.woff2", 600)
 
 
 def poly(points, fill):
@@ -98,15 +98,15 @@ def svg(w, h, body):
 
 def horizontal(m, ink):
     """(width, height, body). Capitals are two thirds of the mark's height and centred on it."""
-    size = MARK_H * 0.66 / ARCHIVO.cap
-    d, end = ARCHIVO.text("Webify Bharat", size, MARK_W + 17, MARK_H * 0.83)
+    size = MARK_H * 0.66 / SORA.cap
+    d, end = SORA.text("Webify Bharat", size, MARK_W + 17, MARK_H * 0.83)
     drop = size * 0.22 - MARK_H * 0.17
     return end, MARK_H + max(0, drop), f'{m}<path d="{d}" fill="{ink}"/>'
 
 
 def stacked(m, ink):
     size = 34
-    d, end = ARCHIVO.text("Webify Bharat", size, 0, 110)
+    d, end = SORA.text("Webify Bharat", size, 0, 110)
     return end, 118, f'<g transform="translate({n((end - MARK_W * 1.5) / 2)} 0) scale(1.5)">{m}</g><path d="{d}" fill="{ink}"/>'
 
 
@@ -141,8 +141,8 @@ def main():
         path.write_text(content)
         print("wrote", path.relative_to(ROOT))
     og = ROOT / "assets/og"
-    ARCHIVO.font.save(og / "archivo-600.ttf")
-    Face("app/fonts/plex-500.woff2").font.save(og / "plex-500.ttf")
+    SORA.font.save(og / "sora-600.ttf")
+    Face("app/fonts/sora.woff2", 400).font.save(og / "sora-400.ttf")
 
 
 if __name__ == "__main__":

@@ -5,7 +5,7 @@ import { cityGreeting, getZone, type City } from "@/lib/cities";
 export function CityTile({ city }: { city: City }) {
   const greet = cityGreeting(city);
   return (
-    <Link href={`/cities/${city.slug}`} className="city-tile">
+    <Link href={`/cities/${city.slug}`} className="city-tile tile is-link h-blue">
       {greet ? (
         <span className="city-greet" title={`Hello in ${city.greetingLang}`}>
           {city.greeting}!

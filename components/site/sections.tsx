@@ -1,18 +1,25 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Check, X } from "lucide-react";
+import { Icon } from "@/components/Icon";
+import { Badge, Tile } from "@/components/site/glass";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { featureRows, getStage, limitRows, stages, type FeatureCell, type StageSlug } from "@/lib/offers";
 import { asset } from "@/lib/asset";
 import { getLogo } from "@/lib/logos";
 import { gstNote } from "@/lib/site";
-import { services, tradeGroups } from "@/lib/services";
+import { sectionIcon, type Hue } from "@/lib/section-icons";
+import { tradeGroups } from "@/lib/services";
 import { waTier } from "@/lib/wa";
 
-export function Section({ id, title, children, tone = "white", side, lead }: { id: string; title: string; children: ReactNode; tone?: "white" | "mist" | "navy"; side?: boolean; lead?: ReactNode }) {
+/** A page section. Its icon and hue come from lib/section-icons.ts unless given here. */
+export function Section({ id, title, children, tone = "white", side, lead, icon, hue }: { id: string; title: string; children: ReactNode; tone?: "white" | "mist" | "navy"; side?: boolean; lead?: ReactNode; icon?: string; hue?: Hue }) {
+  const [i, h] = sectionIcon(id);
   return (
-    <section id={id} className={`nx-sec tone-${tone}`} aria-labelledby={`${id}-title`}>
+    <section id={id} className={`nx-sec tone-${tone} lit-${hue ?? h}`} aria-labelledby={`${id}-title`}>
       <div className={`nx-wrap${side ? " nx-side" : ""}`}>
         <div className="nx-head">
+          <Badge icon={icon ?? i} hue={hue ?? h} size="xl" />
           <h2 id={`${id}-title`}>{title}</h2>
           {lead ? <p>{lead}</p> : null}
         </div>
@@ -22,41 +29,28 @@ export function Section({ id, title, children, tone = "white", side, lead }: { i
   );
 }
 
-export function ServiceList() {
-  return (
-    <>
-      <ul className="nx-services">
-        {services.map((s) => (
-          <li key={s.slug} className={`ink-${s.tone}`}>
-            <h3><Link href={s.href}>{s.name}</Link></h3>
-            <p>{s.line}</p>
-            <p className="nx-from">{s.price} <span>a month</span></p>
-          </li>
-        ))}
-      </ul>
-      <p className="nx-after">
-        Hosting, backups and WhatsApp support are in every plan. Setup fees are on the <Link href="/pricing">pricing page</Link>.
-      </p>
-    </>
-  );
-}
-
-const GAP: [string, string, string, string[]][] = [
-  ["Zoho, Odoo, Tally, Google", "Nobody to choose, set up and customise them", "We plan, configure or build it in your brand", ["tally", "zoho", "google"]],
-  ["UPI and payment gateways", "Not connected to invoices, WhatsApp or books", "We connect them to the rest of your business", ["upi", "razorpay", "stripe"]],
-  ["Zomato, Swiggy, Amazon", "Every repeat order pays the app again", "We build your own channel for regulars", ["zomato", "swiggy", "amazon"]],
-  ["Freelancers and agencies", "Nobody who stays after launch", "Support is part of every monthly plan", []],
+const GAP: { icon: string; hue: Hue; have: string; missing: string; us: string; logos: string[] }[] = [
+  { icon: "Stack", hue: "navy", have: "Zoho, Odoo, Tally, Google", missing: "Nobody to choose, set up and customise them", us: "We plan, configure or build it in your brand", logos: ["tally", "zoho", "google"] },
+  { icon: "custom:rupee-coin", hue: "green", have: "UPI and payment gateways", missing: "Not connected to invoices, WhatsApp or books", us: "We connect them to the rest of your business", logos: ["upi", "razorpay", "stripe"] },
+  { icon: "ShoppingBag", hue: "brick", have: "Zomato, Swiggy, Amazon", missing: "Every repeat order pays the app again", us: "We build your own channel for regulars", logos: ["zomato", "swiggy", "amazon"] },
+  { icon: "HandWaving", hue: "ochre", have: "Freelancers and agencies", missing: "Nobody who stays after launch", us: "Support is part of every monthly plan", logos: [] },
 ];
 
 export function GapList() {
   return (
-    <ul className="nx-gap">
-      {GAP.map(([have, missing, us, logos]) => (
-        <li key={have}><div><strong>{have}</strong>{logos.length ? <p aria-hidden="true">{logos.map((id) => { const l = getLogo(id); return l?.file ? <i key={id}><img src={asset(l.file)} alt="" height={18} loading="lazy" /></i> : null; })}</p> : null}</div><span>{missing}</span><b>{us}</b></li>
+    <ul className="tiles is-2 nx-gaps">
+      {GAP.map((g) => (
+        <Tile key={g.have} as="li" icon={g.icon} hue={g.hue} title={g.have}>
+          {g.logos.length ? <p className="gap-logos" aria-hidden="true">{g.logos.map((id) => { const l = getLogo(id); return l?.file ? <i key={id}><img src={asset(l.file)} alt="" height={20} loading="lazy" /></i> : null; })}</p> : null}
+          <p className="gap-no"><X size={18} strokeWidth={2.25} role="img" aria-label="What's missing:" />{g.missing}</p>
+          <p className="gap-yes"><Check size={18} strokeWidth={2.5} role="img" aria-label="What we do:" />{g.us}</p>
+        </Tile>
       ))}
     </ul>
   );
 }
+
+const TRADE_ICON: Record<string, string> = { blue: "Storefront", green: "FirstAidKit", navy: "Factory" };
 
 export function TradeCards() {
   return (
@@ -64,10 +58,10 @@ export function TradeCards() {
       {tradeGroups.map((t) => {
         const plan = getStage(t.plan)!;
         return (
-          <article key={t.name} className={`tone-${t.tone}`}>
-            <h3>{t.name}</h3>
+          <article key={t.name} className={`slab h-${t.tone}`}>
+            <div className="slab-head"><Badge icon={TRADE_ICON[t.tone]} size="lg" /><div><h3 className="slab-title">{t.name}</h3></div></div>
             <p>{t.problem}</p>
-            <ul>{t.builds.map((b) => <li key={b}>{b}</li>)}</ul>
+            <ul>{t.builds.map((b) => <li key={b}><Check size={18} strokeWidth={2.5} aria-hidden="true" />{b}</li>)}</ul>
             <p className="nx-fits">Fits the {plan.name} plan, {plan.monthly} a month</p>
             <p className="nx-more">{t.links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}</p>
           </article>
@@ -77,24 +71,25 @@ export function TradeCards() {
   );
 }
 
-const STEPS = [
-  ["Say hello", "Message us on WhatsApp. A real person replies within a few hours."],
-  ["See a prototype", "We walk you through the one closest to your business."],
-  ["Approve the scope", "What we'll build, the setup fee and the monthly price, in writing."],
-  ["Review the build", "You get a private preview. Nothing goes live without your OK."],
-  ["Go live", "We train your team, then run and improve the system every month."],
+const STEPS: [string, string, string, Hue][] = [
+  ["Say hello", "Message us on WhatsApp. A real person replies within a few hours.", "ChatCircleDots", "green"],
+  ["See a prototype", "We walk you through the one closest to your business.", "AppWindow", "blue"],
+  ["Approve the scope", "What we'll build, the setup fee and the monthly price, in writing.", "ClipboardList", "ochre"],
+  ["Review the build", "You get a private preview. Nothing goes live without your OK.", "ListChecks", "blue"],
+  ["Go live", "We train your team, then run and improve the system every month.", "RocketLaunch", "green"],
 ];
 
 export function Steps() {
   return (
-    <ol className="nx-steps">
-      {STEPS.map(([name, text]) => (
-        <li key={name}><h3>{name}</h3><p>{text}</p></li>
+    <ol className="nx-steps tiles">
+      {STEPS.map(([name, text, icon, hue], i) => (
+        <Tile key={name} as="li" row icon={icon} hue={hue} title={name} step={i + 1}><p>{text}</p></Tile>
       ))}
     </ol>
   );
 }
 
+const PLAN_HUE: Record<StageSlug, Hue> = { starter: "green", business: "blue", command: "navy", custom: "ochre" };
 const PLAN_LINES: Record<StageSlug, string[]> = {
   starter: ["Custom website, 6 pages", "Google profile and email", "1 user, 1 location"],
   business: ["Store or bookings, payments", "WhatsApp automations", "3 users, 100 products"],
@@ -107,13 +102,14 @@ export function Plans({ yearly = false, heading: H = "h3" }: { yearly?: boolean;
   return (
     <div className="nx-plans">
       {stages.map((s) => (
-        <article key={s.slug} className={s.popular ? "is-pick" : undefined}>
-          <div className="nx-plan-top"><H>{s.name}</H>{s.popular ? <span>Suggested start</span> : null}</div>
+        <article key={s.slug} className={`tile h-${PLAN_HUE[s.slug]}${s.popular ? " is-solid is-pick" : ""}`}>
+          <div className="nx-plan-top"><Badge icon={s.icon} />{s.popular ? <span>Suggested start</span> : null}</div>
+          <H className="tile-title">{s.name}</H>
           <p className="nx-best">{s.bestFor}</p>
           <p className="nx-price">{s.from ? <small>from </small> : null}{s.monthly.replace("from ", "")}<span> / month{gst ? ` ${gst}` : ""}</span></p>
           <p className="nx-setup">{s.setup} setup{yearly ? <><br />{s.slug === "custom" ? "Quoted after a strategy session" : `${s.annual.replace("/yr", "")} if paid yearly`}</> : null}</p>
           <WhatsAppCTA message={waTier(s.name)} context={`plan-${s.slug}`} label={`Ask about ${s.name}`} />
-          <ul>{PLAN_LINES[s.slug].map((l) => <li key={l}>{l}</li>)}</ul>
+          <ul>{PLAN_LINES[s.slug].map((l) => <li key={l}><Check size={16} strokeWidth={2.5} aria-hidden="true" />{l}</li>)}</ul>
         </article>
       ))}
     </div>
@@ -158,7 +154,7 @@ export function PlanTable() {
     <div className="nx-scroll" tabIndex={0} role="region" aria-label="Plan comparison table">
       <table className="nx-compare">
         <thead>
-          <tr><th scope="col">What you get</th>{stages.map((s) => <th key={s.slug} scope="col" className={s.popular ? "is-pick" : undefined}>{s.name}</th>)}</tr>
+          <tr><th scope="col">What you get</th>{stages.map((s) => <th key={s.slug} scope="col" className={s.popular ? "is-pick" : undefined}><Badge icon={s.icon} hue={PLAN_HUE[s.slug]} size="sm" />{s.name}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((r) => (
@@ -170,32 +166,21 @@ export function PlanTable() {
   );
 }
 
-const OWN: [string, "you" | "us"][] = [
-  ["Customer list and every order", "you"],
-  ["Domain, brand and content", "you"],
-  ["Bank, payment and WhatsApp accounts", "you"],
-  ["A full export if you stop", "you"],
-  ["Software code", "us"],
-  ["Hosting, security and backups", "us"],
-  ["Fixes, updates and support", "us"],
+const OWN: { title: string; icon: string; hue: Hue; items: [string, string][] }[] = [
+  { title: "In your name", icon: "Key", hue: "green", items: [["Customer list and every order", "AddressBook"], ["Domain, brand and content", "Globe"], ["Bank, payment and WhatsApp accounts", "Bank"], ["A full export if you stop", "Package"]] },
+  { title: "Run by us", icon: "HandWaving", hue: "blue", items: [["Software code", "AppWindow"], ["Hosting, security and backups", "ShieldCheck"], ["Fixes, updates and support", "Lifebuoy"]] },
 ];
 
-/** Who holds what, as a two-column matrix. */
+/** Who holds what: one filled tile for the owner, one clear tile for us. */
 export function Owns() {
   return (
-    <table className="nx-own">
-      <thead>
-        <tr><th scope="col"><span className="sr-only">Item</span></th><th scope="col">In your name</th><th scope="col">Run by us</th></tr>
-      </thead>
-      <tbody>
-        {OWN.map(([item, who]) => (
-          <tr key={item}>
-            <th scope="row">{item}</th>
-            {(["you", "us"] as const).map((c) => <td key={c} className={c}>{who === c ? <i><span className="sr-only">Yes</span></i> : null}</td>)}
-          </tr>
-        ))}
-      </tbody>
-    </table>
+    <div className="tiles is-2 nx-owns">
+      {OWN.map((o, i) => (
+        <Tile key={o.title} icon={o.icon} hue={o.hue} title={o.title} solid={i === 0}>
+          <ul>{o.items.map(([t, ic]) => <li key={t}><Icon name={ic} size={20} />{t}</li>)}</ul>
+        </Tile>
+      ))}
+    </div>
   );
 }
 

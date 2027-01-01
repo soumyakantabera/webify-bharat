@@ -1,3 +1,5 @@
+import { Badge, Tile } from "@/components/site/glass";
+import { getStage } from "@/lib/offers";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
@@ -49,6 +51,10 @@ export default function Pricing() {
     <Layout cta={{ title: "Tell us roughly what you need. We'll send an exact quote." }}>
       <BreadcrumbLd seoKey="pricing" />
       <PageHero
+        photo="IMG-H01"
+        card={["Tag", `Business, ${getStage("business")!.monthly} a month`, `${getStage("business")!.setup} setup, paid once`]}
+        icon="Tag"
+        hue="ochre"
         tone="navy"
         title="One flat monthly fee. Not a cut of every order."
         sub={`A small setup fee to start, then one plan that runs everything. ${COMMITMENT_RULE}${gst ? ` Prices ${gst}.` : ""}`}
@@ -64,10 +70,10 @@ export default function Pricing() {
         <PlanTable />
       </Section>
       <Section id="terms" title="What costs extra, said upfront" tone="mist">
-        <div className="nx-three">
-          <div><h3>Third-party charges</h3><p>Billed separately by the provider: {THIRD_PARTY_COSTS.map((c, i) => (i ? c.charAt(0).toLowerCase() + c.slice(1) : c)).join(", ").replace("whatsApp", "WhatsApp")}.</p></div>
-          <div><h3>Going over a limit</h3><p>{OVER_LIMIT_RULE}</p></div>
-          <div id="care"><h3>Hosting and support</h3><p>{CARE_LINE} It&apos;s in every plan and never sold separately.</p></div>
+        <div className="tiles is-3">
+          <Tile icon="PlugsConnected" hue="navy" title="Third-party charges"><p>Billed separately by the provider: {THIRD_PARTY_COSTS.map((c, i) => (i ? c.charAt(0).toLowerCase() + c.slice(1) : c)).join(", ").replace("whatsApp", "WhatsApp")}.</p></Tile>
+          <Tile icon="Gauge" hue="ochre" title="Going over a limit"><p>{OVER_LIMIT_RULE}</p></Tile>
+          <div id="care" className="tile h-green"><Badge icon="Lifebuoy" /><h3>Hosting and support</h3><p>{CARE_LINE} It&apos;s in every plan and never sold separately.</p></div>
         </div>
       </Section>
       <Section id="more-prices" title="Everything else we charge for" side>

@@ -1,8 +1,9 @@
+import { iconHue } from "@/lib/section-icons";
+import { Badge } from "@/components/site/glass";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { EmptyState } from "@/components/EmptyState";
 import { BlogCard } from "@/components/blog";
@@ -25,6 +26,10 @@ export default function BlogPage() {
     <Layout cta={{ title: "Got a question a guide didn't answer? Ask us.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"blog"} />
       <PageHero
+        photo="blog"
+        card={["BookOpen", "Plain language", "No jargon, no invented numbers"]}
+        icon="BookOpenText"
+        hue="navy"
         title="Practical guides for Indian business owners."
         sub="Plain-language guides on getting found, getting paid, WhatsApp, GST and running your business on one system. No jargon, no invented numbers."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" variant="ghost" label="Ask us a question" />}
@@ -56,12 +61,12 @@ export default function BlogPage() {
       <section className="section" id="topics" aria-labelledby="topics-title">
         <div className="container">
           <SectionHead id="topics-title" title="Browse by topic." />
-          <div className="topic-bento">
-            {topics.map((t, i) => (
-              <a key={t.slug} href={`?topic=${t.slug}#all-guides`} className={`topic-tile${i === 0 ? " is-wide" : ""}`} style={{ ["--cat" as string]: t.bg, ["--cat-ink" as string]: t.ink }}>
-                <Icon name={t.icons[0]} size={28} />
-                <strong>{t.name}</strong>
-                <span className="mono">
+          <div className="tiles is-3 nx-topics">
+            {topics.map((t) => (
+              <a key={t.slug} href={`?topic=${t.slug}#all-guides`} className={`tile is-solid is-link h-${iconHue(t.icons[0])}`}>
+                <span className="tile-top"><Badge icon={t.icons[0]} /></span>
+                <strong className="tile-title">{t.name}</strong>
+                <span>
                   {t.count} {t.count === 1 ? "guide" : "guides"}
                 </span>
               </a>

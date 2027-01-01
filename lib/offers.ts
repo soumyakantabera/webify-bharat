@@ -36,7 +36,7 @@ export const stages: Stage[] = [
   {
     slug: "starter",
     name: "Starter",
-    icon: "Plant",
+    icon: "Globe",
     tagline: "Get online properly.",
     setup: "₹5,000",
     monthly: "₹3,000",
@@ -60,7 +60,7 @@ export const stages: Stage[] = [
   {
     slug: "business",
     name: "Business",
-    icon: "Star",
+    icon: "ShoppingBag",
     tagline: "Sell, get paid, follow up.",
     setup: "₹10,000",
     monthly: "₹7,500",
@@ -84,7 +84,7 @@ export const stages: Stage[] = [
   {
     slug: "command",
     name: "Command",
-    icon: "Buildings",
+    icon: "LayoutDashboard",
     tagline: "Run the whole business on one system.",
     setup: "₹15,000",
     monthly: "₹18,000",
@@ -108,7 +108,7 @@ export const stages: Stage[] = [
   {
     slug: "custom",
     name: "Custom",
-    icon: "Scissors",
+    icon: "SlidersHorizontal",
     tagline: "Built from zero, run for you.",
     setup: "from ₹50,000",
     monthly: "from ₹40,000",

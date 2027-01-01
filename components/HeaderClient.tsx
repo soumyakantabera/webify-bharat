@@ -3,14 +3,15 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { NavLink } from "@/lib/nav";
+
+type Item = { href: string; label: string; badge: ReactNode };
 
 function current(pathname: string, to: string) {
   const here = pathname.replace(/\/$/, "");
   return here === to || here.startsWith(`${to}/`) ? ("page" as const) : undefined;
 }
 
-export default function HeaderClient({ logo, links, more, cta }: { logo: ReactNode; links: NavLink[]; more: NavLink[]; cta: ReactNode }) {
+export default function HeaderClient({ logo, links, menu, cta }: { logo: ReactNode; links: Item[]; menu: Item[]; cta: ReactNode }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
@@ -30,13 +31,14 @@ export default function HeaderClient({ logo, links, more, cta }: { logo: ReactNo
 
   return (
     <header className="nx-header site-header">
-      <div className="nx-wrap nx-header-row">
+      <div className="nx-bar">
         <Link href="/" className="nx-home" aria-label="Webify Bharat home">
           {logo}
         </Link>
         <nav className="nx-nav" aria-label="Primary">
           {links.map((l) => (
             <Link key={l.href} href={l.href} aria-current={current(pathname, l.href)}>
+              {l.badge}
               {l.label}
             </Link>
           ))}
@@ -51,9 +53,10 @@ export default function HeaderClient({ logo, links, more, cta }: { logo: ReactNo
         </div>
       </div>
       <nav id="nx-menu" className="nx-menu" aria-label="Menu" hidden={!open}>
-        <div className="nx-wrap">
-          {[...links, ...more].map((l) => (
+        <div className="nx-menu-grid">
+          {menu.map((l) => (
             <Link key={l.href} href={l.href} aria-current={current(pathname, l.href)} onClick={() => setOpen(false)}>
+              {l.badge}
               {l.label}
             </Link>
           ))}

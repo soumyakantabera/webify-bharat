@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { glossify } from "@/components/clarity/glossify";
 import { Icon } from "@/components/Icon";
+import { Badge } from "@/components/site/glass";
+import { hueFor, iconHue } from "@/lib/section-icons";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { quoteStage } from "@/lib/estimator";
 import { featureRows, limitRows, stages, type FeatureCell, type FeatureGroup, type LimitValue, type Stage } from "@/lib/offers";
@@ -15,11 +17,12 @@ export function StageCard({ stage }: { stage: Stage }) {
   const gst = gstNote();
   const monthly = stage.monthly.replace(/^from\s+/, "");
   return (
-    <article className={`stage-card${stage.popular ? " is-popular" : ""}`} id={`stage-${stage.slug}`}>
+    <article className={`stage-card tile h-${hueFor(stage.slug)}${stage.popular ? " is-popular" : ""}`} id={`stage-${stage.slug}`}>
       {stage.popular ? <span className="ribbon-badge">Suggested start</span> : null}
       <div className="tier-body">
+        <Badge icon={stage.icon} />
         <h3>
-          <Icon name={stage.icon} size={20} className="stage-ic" /> <Link href={`/pricing/${stage.slug}`}>{stage.name}</Link>
+          <Link href={`/pricing/${stage.slug}`}>{stage.name}</Link>
         </h3>
         <p className="tier-tagline">{stage.tagline}</p>
         <p className="tier-price price-monthly">
@@ -174,10 +177,9 @@ export function MoveUpBar() {
 /** Small icon + text pair used in the extras / ownership / terms row. */
 export function InfoCard({ icon, title, children }: { icon: string; title: string; children: React.ReactNode }) {
   return (
-    <div className="info-card">
-      <h3>
-        <Icon name={icon} size={22} /> {title}
-      </h3>
+    <div className={`info-card tile h-${iconHue(icon)}`}>
+      <Badge icon={icon} />
+      <h3>{title}</h3>
       {children}
     </div>
   );

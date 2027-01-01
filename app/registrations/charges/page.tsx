@@ -4,9 +4,12 @@ import Link from "next/link";
 import Layout from "@/components/Layout";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { BreadcrumbLd } from "@/components/SeoLd";
+import { PageHero, SectionHead } from "@/components/tiles";
 import { pageMetadata } from "@/lib/page-seo";
 
 export const metadata: Metadata = pageMetadata("registrations-charges");
+
+const ASK = "Hi! Can you list every charge for my registration?";
 
 const ROWS: [string, string, string][] = [
   ["Government fees", "The department (e.g. DGFT's IEC fee)", "Paid on the portal, receipt in your name. Never marked up."],
@@ -22,15 +25,21 @@ const ROWS: [string, string, string][] = [
 
 export default function ChargesPage() {
   return (
-    <Layout cta={{ title: "Want a full list for your case? Ask us.", message: "Hi! Can you list every charge for my registration?" }}>
+    <Layout cta={{ title: "Want a full list for your case? Ask us.", message: ASK }}>
       <BreadcrumbLd seoKey="registrations-charges" />
-      <section className="section" aria-labelledby="page-title">
+      <PageHero
+        photo="IMG-B06"
+        card={["Receipt", "Listed before you pay", "Billed by others, never marked up"]}
+        icon="Receipt"
+        hue="ochre"
+        title="Charges outside our fee."
+        sub="These are billed by someone else. We list them before you pay, so nothing is folded into our number."
+        cta={<WhatsAppCTA message={ASK} context="hero" label="Ask about my case" />}
+        tone="indigo"
+      />
+      <section className="section" aria-labelledby="charges-title">
         <div className="container">
-          <div className="sec-head">
-            <p className="kicker">Registrations · charges</p>
-            <h1 id="page-title" className="page-h1">Charges outside our fee.</h1>
-            <p className="sec-sub">These are billed by someone else. We list them before you pay, so nothing is folded into our number.</p>
-          </div>
+          <SectionHead id="charges-title" title="Who bills what." />
           <div className="table-scroll">
             <table className="addon-table charges-table">
               <thead>
@@ -50,9 +59,6 @@ export default function ChargesPage() {
                 ))}
               </tbody>
             </table>
-          </div>
-          <div className="center-cta">
-            <WhatsAppCTA message="Hi! Can you list every charge for my registration?" context="charges" variant="ghost" label="Ask about my case" />
           </div>
           <p className="center-note">
             <Link href="/registrations" className="text-link">

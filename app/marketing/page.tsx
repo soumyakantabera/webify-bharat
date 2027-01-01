@@ -1,3 +1,5 @@
+import { hueFor, iconHue } from "@/lib/section-icons";
+import { Badge } from "@/components/site/glass";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -27,6 +29,9 @@ export default function MarketingHub() {
     <Layout cta={{ title: "Tell us where you want to be found.", message: WA_MSG.marketing, label: "Help me get found" }}>
       <BreadcrumbLd seoKey={"marketing"} />
       <PageHero
+        photo="IMG-BL04"
+        icon="Megaphone"
+        hue="ochre"
         tone="marigold"
         title="Get found on Google, maps, ads and AI."
         sub="Get found, then keep them: every enquiry lands on your WhatsApp and in your own customer list."
@@ -41,9 +46,10 @@ export default function MarketingHub() {
           <SectionHead id="where-title" title="Four places customers decide." sub={REACH_WHY} />
           <div className="look-grid">
             {LOOK.map((l) => (
-              <Link key={l.title} href={l.href} className="look-tile link-card">
+              <Link key={l.title} href={l.href} className={`look-tile tile is-link h-${iconHue(l.icon)}`}>
                 <div>
-                  <h3><Icon name={l.icon} size={20} /> {l.title}</h3>
+                  <Badge icon={l.icon} />
+                  <h3>{l.title}</h3>
                   <p>{l.text}</p>
                 </div>
               </Link>
@@ -57,9 +63,9 @@ export default function MarketingHub() {
           <SectionHead id="services-title" title="Pick one, or combine them." sub="Search (SEO), ads (SEM), local maps, AI visibility and WhatsApp campaigns — run for you, reported monthly." />
           <div className="reach-bento">
             {reachServices.map((r) => (
-              <Link key={r.slug} href={`/marketing/${r.slug}`} className={`reach-tile${r.slug === "ai-visibility" ? " is-featured" : ""}`} style={{ ["--accent" as string]: `var(${r.colour})` }}>
+              <Link key={r.slug} href={`/marketing/${r.slug}`} className={`reach-tile tile is-link h-${hueFor(r.slug)}`}>
                 {r.slug === "ai-visibility" ? <span className="new-badge">New</span> : null}
-                <span className="reach-tile-icon"><Icon name={r.icon} size={26} /></span>
+                <Badge icon={r.icon} />
                 <span className="reach-tile-kicker">{r.short}</span>
                 <span className="reach-tile-title">{r.promise}</span>
                 <span className="block-tile-more" aria-hidden="true">Explore <Arw /></span>
@@ -67,7 +73,7 @@ export default function MarketingHub() {
             ))}
           </div>
           <div className="caveat-box" role="note">
-            <Icon name="HandHeart" size={22} />
+            <Badge icon="HandHeart" size="sm" />
             <p>
               <strong>The honest part:</strong> no one can guarantee Google rankings or AI mentions. We do the work that improves your chances and report results every month. Ad spend is paid directly to Google or Meta.
             </p>
@@ -102,13 +108,13 @@ export default function MarketingHub() {
         <div className="container">
           <SectionHead id="pay-title" title="Our fee, and what goes straight to the platforms." />
           <div className="two-cards">
-            <div className="sticker-card tone-marigold">
-              <span className="sticker-icon"><Icon name="custom:rupee-coin" size={26} /></span>
+            <div className={`tile h-${iconHue("custom:rupee-coin")}`}>
+              <Badge icon="custom:rupee-coin" />
               <h3>Our monthly fee — from ₹8,000</h3>
               <p>Business plans include Local Lite; Command includes AI Basic. Stop any time with 30 days&apos; notice.</p>
             </div>
-            <div className="sticker-card tone-indigo">
-              <span className="sticker-icon"><Icon name="Target" size={26} /></span>
+            <div className={`tile h-${iconHue("Target")}`}>
+              <Badge icon="Target" />
               <h3>Ad spend — paid to Google or Meta directly</h3>
               <p>We never mark up your ad spend. WhatsApp and Meta message charges are billed by them too.</p>
             </div>

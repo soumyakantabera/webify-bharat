@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import QRCode from "qrcode";
 import Footer, { type CtaBand } from "./Footer";
 import Header from "./Header";
-import Motion from "./Motion";
+import GlassMotion from "./GlassMotion";
 import { OrgJsonLd } from "./JsonLd";
 import { WaEnhancer } from "./WaEnhancer";
 import { GlossFloat } from "./GlossFloat";
@@ -29,7 +29,7 @@ export default async function Layout({ children, cta }: { children: ReactNode; c
         Skip to content
       </a>
       <OrgJsonLd />
-      <Motion />
+      <GlassMotion />
       <Header />
       <main id="main-content">{children}</main>
       <Footer cta={cta} />

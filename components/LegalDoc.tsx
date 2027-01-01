@@ -1,9 +1,8 @@
 import Link from "next/link";
 import { glossify } from "@/components/clarity/glossify";
+import { Badge } from "@/components/site/glass";
 import { StickerCard } from "@/components/tiles";
 import { legalUpdated, type LegalDocData } from "@/lib/legal";
-
-const TONES = ["rani", "peacock", "haldi", "mehendi"];
 
 const anchor = (s: string) =>
   s
@@ -18,6 +17,7 @@ export function LegalDoc({ kicker, title, lede, doc }: { kicker: string; title: 
       <section className="legal-hero" aria-labelledby="page-title">
         <div className="container legal-hero-grid">
           <div>
+            <Badge icon="Scales" hue="navy" size="xl" />
             <p className="kicker">{kicker}</p>
             <h1 id="page-title">{title}</h1>
             <p className="hero-sub">{lede}</p>
@@ -28,8 +28,8 @@ export function LegalDoc({ kicker, title, lede, doc }: { kicker: string; title: 
       <section className="section surface-2" aria-label="In short">
         <div className="container">
           <div className="sticker-grid is-four">
-            {doc.summary.map((s, i) => (
-              <StickerCard key={s.title} icon={s.icon} title={s.title} tone={TONES[i % TONES.length]}>
+            {doc.summary.map((s) => (
+              <StickerCard key={s.title} icon={s.icon} title={s.title}>
                 {s.text}
               </StickerCard>
             ))}

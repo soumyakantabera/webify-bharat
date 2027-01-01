@@ -1,3 +1,5 @@
+import { Badge } from "@/components/site/glass";
+import { PART_PHOTO } from "@/lib/photos";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import { SITE_URL } from "@/lib/site-url";
@@ -14,6 +16,7 @@ import { blocks, getBlock } from "@/lib/blocks";
 import { getChannelSet } from "@/lib/channels";
 import { pageMetadata } from "@/lib/page-seo";
 import { Climb, PairTable, TagGrid } from "@/components/site/blocks";
+import { hueFor } from "@/lib/section-icons";
 
 const BASE = SITE_URL;
 
@@ -63,6 +66,9 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
       <BreadcrumbLd seoKey={`block:${slug}`} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <PageHero
+        photo={PART_PHOTO[block.slug]}
+        icon={block.icon}
+        hue={hueFor(block.slug)}
         kicker={block.name}
         title={block.headline}
         sub={
@@ -109,7 +115,7 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
             ))}
           </div>
           <div className="price-note-box">
-            <Icon name="Tag" size={22} />
+            <Badge icon="Tag" size="sm" />
             <div>
               <strong>{price.included}.</strong>
               {price.addon ? <span> {price.addon}</span> : null}

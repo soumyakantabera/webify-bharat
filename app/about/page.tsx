@@ -1,3 +1,5 @@
+import { iconHue } from "@/lib/section-icons";
+import { Slab, Tile } from "@/components/site/glass";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
@@ -14,10 +16,10 @@ import { WA_MSG } from "@/lib/wa";
 export const metadata: Metadata = pageMetadata("about");
 
 const VALUES = [
-  ["Custom", "Every build starts from how your business works."],
-  ["Honest", "No invented numbers, guaranteed rankings or surprise fees. If we're not the right fit, we say so."],
-  ["Owned", "Your domain, brand, data and accounts stay yours. Leave any day with a full data export."],
-  ["Local", "Built for Indian businesses: UPI, GST, WhatsApp and the languages your customers speak."],
+  ["Custom", "Every build starts from how your business works.", "Ruler"],
+  ["Honest", "No invented numbers, guaranteed rankings or surprise fees. If we're not the right fit, we say so.", "Scales"],
+  ["Owned", "Your domain, brand, data and accounts stay yours. Leave any day with a full data export.", "Key"],
+  ["Local", "Built for Indian businesses: UPI, GST, WhatsApp and the languages your customers speak.", "MapPin"],
 ];
 
 export default function AboutPage() {
@@ -25,6 +27,10 @@ export default function AboutPage() {
     <Layout cta={{ title: "Tell us how your business works. We'll build around it.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey="about" />
       <PageHero
+        photo="IMG-B11"
+        card={["MapPin", "Based in Kolkata", "Working with businesses across India"]}
+        icon="Buildings"
+        hue="navy"
         title="We build and run software for small Indian businesses."
         sub="Your website, orders, payments and records in one system, with every customer in your own list. We work remotely over WhatsApp, from Kolkata."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Talk to us" />}
@@ -37,7 +43,7 @@ export default function AboutPage() {
         </div>
       </Section>
       <Section id="values" title="What we hold to" tone="mist" side>
-        <ul className="nx-plain">{VALUES.map(([n, t]) => <li key={n}><strong>{n}.</strong> {t}</li>)}</ul>
+        <ul className="tiles is-2">{VALUES.map(([n, t, icon]) => <Tile key={n} as="li" icon={icon} hue={iconHue(icon)} title={n}><p>{t}</p></Tile>)}</ul>
       </Section>
       <Section id="ownership" title="What's yours and what we run" side>
         <Owns />
@@ -48,7 +54,7 @@ export default function AboutPage() {
         </div>
       </Section>
       <Section id="where" title="Based in Kolkata, working across India" side>
-        <IndiaDotMap />
+        <Slab icon="MapPinned" hue="blue" title="Every city we have a page for" note={null}><IndiaDotMap /></Slab>
         <p className="nx-after">We have pages for {cities.length} cities, and work with businesses anywhere in India. <Link href="/cities">Find your city</Link></p>
       </Section>
       <Section id="details" title="Who you're dealing with" tone="mist" side>

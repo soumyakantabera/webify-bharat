@@ -25,6 +25,10 @@ export default function FaqPage() {
         }}
       />
       <PageHero
+        photo="contact"
+        card={["ChatCircleDots", "Not answered here?", "Ask us on WhatsApp"]}
+        icon="Question"
+        hue="navy"
         title="Questions, answered."
         sub="Straight answers on custom work, pricing, what you own, registrations and support. Search, or pick a topic."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" variant="ghost" label="Ask on WhatsApp" />}

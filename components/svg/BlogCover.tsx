@@ -1,14 +1,18 @@
-import { Icon } from "@/components/Icon";
-import { getCategory, type BlogCategory } from "@/lib/blog-categories";
+import { Badge } from "@/components/site/glass";
+import { Photo } from "@/components/site/Photo";
+import { publishedPosts, type Post } from "@/lib/posts";
+import { getCategory } from "@/lib/blog-categories";
+import { topicPhoto } from "@/lib/photos";
+import { iconHue } from "@/lib/section-icons";
 
-const GLOW: Partial<Record<BlogCategory["slug"], string>> = { payments: "#2FAE83", whatsapp: "#2FAE83", "rent-own": "#7C98FF", "costs-gst": "#7C98FF" };
-
-/** Blog cover: the category's icon on a frosted tile, over soft light. */
-export function BlogCover({ category, className }: { category: BlogCategory["slug"]; showLabel?: boolean; className?: string }) {
-  const cat = getCategory(category);
+/** Blog cover: the topic's photo with its icon on a glass badge. */
+export function BlogCover({ post, className }: { post: Post; className?: string }) {
+  const cat = getCategory(post.category);
+  const place = publishedPosts.filter((p) => p.category === post.category).findIndex((p) => p.slug === post.slug);
   return (
-    <span className={`blog-cover${className ? ` ${className}` : ""}`} role="img" aria-label={`${cat.name} article cover`} style={{ ["--g" as string]: GLOW[cat.slug] ?? "#4A74FF" }}>
-      <span><Icon name={cat.icons[0]} size={48} /></span>
+    <span className={`blog-cover${className ? ` ${className}` : ""}`}>
+      <Photo id={topicPhoto(cat.slug, place)} alt="" sizes="(min-width: 900px) 420px, 100vw" />
+      <Badge icon={cat.icons[0]} hue={iconHue(cat.icons[0])} size="lg" />
     </span>
   );
 }
