@@ -67,6 +67,10 @@ Start a new session for each phase. It keeps the work focused and costs less.
 
 **Done when** `npm run check` lists fewer than 15 kinds of bordered box and no pale text.
 
+## Phase 2b: Working samples everywhere (done 1 January 2027, asked for by the owner)
+
+Every still sample became a working one, the contact page writes the first message, each of the seven trade pages carries its own system, and city and marketing pages got the map and AI samples. `npm run smoke` was added.
+
 ## Phase 3: Services and pricing
 
 **Pages.** `/what-we-do/`, `/how-we-work/`, `/how-we-build/`, `/work/`, `/pricing/` and 9 pages under it, 7 under `/services/`.
@@ -116,7 +120,7 @@ Start a new session for each phase. It keeps the work focused and costs less.
 
 **Done when** a stranger can find how to reach us from any page in one tap.
 
-## Phase 7: Two more prototypes
+## Phase 7: Two more prototypes (done early, in phase 2b, with two extra)
 
 **Goal.** Build the kirana store and the coaching centre from `PROTOTYPES.md`, sections 4 and 5.
 

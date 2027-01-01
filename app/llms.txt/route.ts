@@ -43,7 +43,7 @@ export function GET() {
     "## Other pages",
     `- Three paths — Launch, Organise, Grow: ${BASE}/what-we-do`,
     `- How we work: ${BASE}/how-we-work`,
-    `- Prototypes (three sample systems to try, walkthroughs on WhatsApp): ${BASE}/prototypes`,
+    `- Prototypes (seven sample systems to try, walkthroughs on WhatsApp): ${BASE}/prototypes`,
     `- Integrations: ${BASE}/integrations`,
     `- Registrations (GST, Udyam, IEC; UK VAT and EU IOSS via a registered agent): ${BASE}/registrations`,
     `- Cities (${cities.length}): ${BASE}/cities`,

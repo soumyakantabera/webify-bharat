@@ -17,7 +17,7 @@ export default function PrototypesPage() {
       <BreadcrumbLd seoKey="prototypes" />
       <PageHero
         title="Use it before you ask for it."
-        sub="Three sample systems you can try right here. We rebuild the closest one around your business, in your brand."
+        sub="Seven sample systems you can try right here. We rebuild the closest one around your business, in your brand."
         cta={<WhatsAppCTA message={WA_MSG.prototypes} context="hero" label="Ask for a walkthrough" />}
       />
       <Section id="try" title="Be the customer. Then be the owner." tone="navy" lead="Everything here works. Names, prices and orders are samples, and no money moves.">

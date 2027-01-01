@@ -1,6 +1,6 @@
 # The sample systems
 
-Three systems work today at `/prototypes`, each with two linked sides: the customer's phone and the owner's screen. What one side does, the other side sees at once. Two more are specified below and not built yet.
+Seven systems work today. All are at `/prototypes`, and each one also runs on its own trade page (`/industries/…`, through `<System id="…" />`). Each has two linked sides: the customer's phone and the owner's screen. What one side does, the other side sees at once.
 
 They are the best proof we have, since we have no clients to show. Treat every number in them as something an owner will check.
 
@@ -11,10 +11,11 @@ components/proto/
   logic/shared.ts       money, clock, message types
   logic/restaurant.ts   data, rules and reducer: no React in here
   logic/clinic.ts
-  logic/dealer.ts
-  ui.tsx                Stage, Phone, Desk, Sheet, Stepper, Choice, Table, Chat, Upi, Tag
-  Restaurant.tsx  Clinic.tsx  Dealer.tsx
-  index.tsx             the three tabs
+  logic/dealer.ts  kirana.ts  coaching.ts  exporter.ts  homes.ts
+  logic/tools.ts        rules for the small samples in components/try
+  ui.tsx                Stage, Phone, Desk, Sheet, Stepper, Choice, Table, Face, Figures, Chat, Upi, Tag
+  Restaurant.tsx  Kirana.tsx  Clinic.tsx  Coaching.tsx  Dealer.tsx  Exporter.tsx  Homes.tsx
+  index.tsx             System (one) and Systems (the seven tabs, loaded when opened)
 app/proto.css
 ```
 
@@ -29,9 +30,9 @@ Rules for changing or adding one:
 7. **Start again** resets everything.
 8. **No dead buttons.** If it looks tappable, it works.
 9. Payment never asks for a PIN or a card number, and says no money moves.
-10. Add each new flow to `scripts/checks/prototypes.mjs` with the sums written out.
+10. Add each new flow to `scripts/checks/prototypes.mjs` or `prototypes-trades.mjs` with the sums written out.
 
-Look: white screens; a navy rail with white icons; the shop's own colour only inside its customer app (restaurant indigo `#3C3A85`, clinic teal `#1D5F63`, dealer blue `#1F45C9`), which the chosen tab and charts on the owner's screen share.
+Look: white screens and a navy rail with white icons. On the owner's screen each page has its own deep colour (`--t` in `app/colour.css`: blue, teal, indigo, steel, slate, in rail order) for the menu button, title band and chosen row. Key figures are solid tiles; people get initials on a colour (`Face`); bronze means waiting, brick means late. The customer app keeps the shop's colour: restaurant and real estate indigo, clinic and exporter teal, dealer blue, kirana steel, coaching navy.
 
 ## 1. Restaurant: Annapurna Rasoi, Kolkata
 
@@ -92,42 +93,30 @@ Look: white screens; a navy rail with white icons; the shop's own colour only in
 
 **Check.** 10 × 2,225 + 12 × 2,047 = 46,814. With 18% GST: 55,240.52. Dues 1,12,400 + 55,240.52 = 1,67,640.52.
 
-## 4. To build: Kirana store, Sharma Kirana, Jaipur
+## 4. Kirana store: Sharma Kirana, Jaipur
 
-Customer colour ochre `#7A5700`. Uses the same `ui.tsx` parts.
+- Phone (Meena D.): last month's list with steppers (₹1,550), search and add, delivery slot, UPI or monthly account, order trail, substitute answer, messages.
+- Shop: Orders (pack list), Regulars, Accounts, Stock with a buy list by supplier, GST by rate.
+- Rules: a missing item marks the stock finished and asks the customer. The total changes only after the answer, and the difference goes back or is paid at the door. An account order past the limit is refused. A regular is due 28 days after the last order.
 
-**Customer's phone.** "Same as last month" opens with last month's basket, each line adjustable. Search and add from about 20 items in Staples, Oil and ghee, Snacks, Home care. Out-of-stock items offer a substitute to accept or decline. Delivery slot today or tomorrow. Pay by UPI, or add to the monthly account if the shop allows it. Messages.
+## 5. Coaching: Bright Path Classes, Lucknow
 
-**Shop's screen.**
+- Phone (parent of Anya S.): class, batch and demo day, fees with receipts, timetable and attendance, messages.
+- Office: Admissions board with seats, Fees, Batches, Attendance, Month.
+- Rules: instalments are whole rupees and always add up (₹20,000 in three is 6,668 + 6,666 + 6,666). A full batch stops admissions. A receipt number is used once. Late means past due on the sample date. Instalments are taken in order.
 
-| Page | What it does |
-|---|---|
-| Orders | To pack, packed, out, delivered. Packing is a tick list; a missing item asks the customer about a substitute |
-| Regulars | Who is due, as the dot timeline from the home page. "Remind" sends a WhatsApp with last month's basket |
-| Accounts | Monthly credit per family: limit, used, due date. Take a payment |
-| Stock | On hand, low mark, buy list grouped by supplier |
-| GST | Sales by tax rate for the month, ready for the accountant |
+## 6. Exporter: Neel Handlooms, Panipat
 
-**Rules to write first.** Each item has a tax rate of 0, 5 or 18% (sample values, shown as sample). Prices include tax. A substitute changes the total only after the customer accepts. An account order is refused above the limit. Due means 28 days since the last order.
+- Phone (Clara B., Hamburg): catalogue in euro, dollar or pound, quantity above the smallest order, quote, 30% advance, balance, trail.
+- Export desk: Orders with the quote, Papers, Money in rupees.
+- Rules: rates are fixed samples and say so. Unit prices are rounded first, so lines always add up. Balance is total minus advance. Nothing ships until all four papers are ticked.
 
-**Four to try.** Repeat last month's order. Offer a substitute. Remind a regular. Take an account payment.
+## 7. Real estate: Banyan Court Homes, Bhubaneswar
 
-## 5. To build: Coaching centre, name to be added to `lib/examples.ts`
+- Phone (Nisha R.): flats by size, price, loan payment, site visit, hold for 7 days with a refundable ₹25,000.
+- Sales office: Visits with a week plan, Flats, Follow-up, Sources.
+- Rules: an agent cannot be booked twice at one time. A flat can be held only when free. Each floor adds ₹40,000. The loan payment is the standard equal-instalment sum.
 
-Customer colour navy `#22356F`. Parent's phone against the office screen.
+## The small samples on other pages
 
-**Parent's phone.** Enquire for a class and batch, book a demo class, pay the admission fee, see instalments with due dates, pay one, get a receipt. Attendance this month as a small calendar. Messages.
-
-**Office screen.**
-
-| Page | What it does |
-|---|---|
-| Admissions | Board: Enquiry, Demo booked, Demo done, Admitted. Move by button, with a note and the next call date |
-| Fees | Students against months: paid, due, late. Tap a cell to take a payment or send a reminder |
-| Batches | Seats, teacher, timetable. A full batch stops admissions |
-| Attendance | Mark a batch in one pass; absent sends a message to the parent |
-| Month | Fees received, due, new admissions, demo classes that turned into admissions |
-
-**Rules to write first.** The course fee splits into instalments that add up exactly, with the remainder in the first. A batch cannot go over its seats. Late means past the due date on the sample clock. A receipt number is used once.
-
-**Four to try.** Book a demo from the phone. Admit the student. Take an instalment. Mark attendance.
+`components/try` holds the working panels: search, map, AI answer, ads, campaign, report, store, chat, dashboard, invoice, filings, leads, access, mail, tools and brand. Content per trade is in `lib/places.ts`, rules in `logic/tools.ts`, look in `app/try.css`. Each has one line saying what to try, and every button changes something. `npm run smoke` presses them all.

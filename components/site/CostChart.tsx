@@ -39,7 +39,7 @@ export function CostChart({ plan, monthly, setup }: { plan: string; monthly: num
         {inputs.map((i) => (
           <label key={i.label}>
             <span>{i.label}<output>{i.show}</output></span>
-            <input type="range" min={i.min} max={i.max} step={i.step} value={i.v} onChange={(e) => i.set(Number(e.target.value))} aria-valuetext={i.show} />
+            <input type="range" min={i.min} max={i.max} step={i.step} value={i.v} onChange={(e) => i.set(Number(e.target.value))} aria-label={i.label} aria-valuetext={i.show} />
           </label>
         ))}
         <p aria-live="polite">

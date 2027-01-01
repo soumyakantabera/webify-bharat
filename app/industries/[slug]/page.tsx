@@ -20,10 +20,12 @@ import { pageMetadata } from "@/lib/page-seo";
 import { publishedPrototypes } from "@/lib/prototypes";
 import { waIndustry, waPrototype } from "@/lib/wa";
 import { Climb, DayLine, PairTable, Parts } from "@/components/site/blocks";
-import { LocalView } from "@/components/site/views";
-import { EXAMPLE } from "@/lib/examples";
+import { System, type SystemId } from "@/components/proto";
+import { AiView, LocalView } from "@/components/site/views";
 
-const LOCAL_NAME: Record<string, string> = { retail: EXAMPLE.kirana.name, restaurant: EXAMPLE.restaurant.name, healthcare: EXAMPLE.clinic.name, manufacturing: EXAMPLE.traders.name };
+const SYSTEM: Record<string, SystemId> = { retail: "kirana", restaurant: "restaurant", healthcare: "clinic", education: "coaching", manufacturing: "dealer", exporters: "exporter", "real-estate": "homes" };
+
+const RUN: Record<string, string> = { retail: "a kirana store", restaurant: "a restaurant", healthcare: "a clinic", education: "a coaching centre", manufacturing: "a dealer network", exporters: "an export desk", "real-estate": "a sales office" };
 
 export const dynamicParams = false;
 
@@ -43,7 +45,6 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   const message = waIndustry(ind.waLabel);
   const channel = getChannelSet(ind.channel);
   const own = publishedPrototypes.filter((p) => p.industry === ind.prototype);
-  const protos = own.length ? own : publishedPrototypes.filter((p) => p.industry === "any");
   const accent = { ["--accent" as string]: `var(${ind.colour})` };
 
   return (
@@ -59,10 +60,11 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           visual={ind.slug === "real-estate" ? undefined : <TradeView slug={ind.slug} />}
         />
 
-        <section className="nx-sec tone-navy" id="day" aria-labelledby="day-title">
+        <section className="nx-sec tone-navy" id="prototype" aria-labelledby="proto-title">
           <div className="container">
-            <SectionHead id="day-title" title={`A day in your ${ind.place}.`} sub="Each moment names the block that quietly helps. An example; your day shapes your build." />
-            <DayLine day={ind.day} />
+            <SectionHead id="proto-title" title={`Run ${RUN[ind.slug]} for five minutes.`} sub="Be the customer on the phone, then the owner at the desk. Everything works. Names, prices and orders are samples, and no money moves." />
+            <System id={SYSTEM[ind.slug]} />
+            <div className="ind-ask"><WhatsAppCTA message={own[0] ? waPrototype(own[0].name) : message} context="industry-prototypes" label="Ask for one like this" /><Link href="/prototypes">Try another trade</Link></div>
           </div>
         </section>
 
@@ -70,6 +72,13 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           <div className="container">
             <SectionHead id="pf-title" title="The usual headaches, and what we'd build" />
             <PairTable head={["What goes wrong", "What we'd build"]} rows={ind.pains.map((p) => ({ a: p.pain, b: p.fix, href: `/systems/${p.block}`, link: getBlock(p.block)?.name }))} />
+          </div>
+        </section>
+
+        <section className="nx-sec tone-navy" id="day" aria-labelledby="day-title">
+          <div className="container">
+            <SectionHead id="day-title" title={`A day in your ${ind.place}.`} sub="Each moment names the block that quietly helps. An example; your day shapes your build." />
+            <DayLine day={ind.day} />
           </div>
         </section>
 
@@ -115,7 +124,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
         <section className="section" id="local" aria-labelledby="local-title">
           <div className="container local-tile">
-            <LocalView q={ind.nearMe} name={LOCAL_NAME[ind.slug] ?? "Your business"} />
+            <LocalView trade={ind.slug} />
             <div>
               <SectionHead id="local-title" title={`Be found for “${ind.nearMe}”.`} sub="Google Business Profile, maps, reviews and city pages — set up properly, then kept up to date." />
               <Link href="/marketing/local" className="text-link">
@@ -125,15 +134,15 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           </div>
         </section>
 
-        <section className="section surface-2" id="prototype" aria-labelledby="proto-title">
-          <div className="container">
-            <SectionHead id="proto-title" title="Start from a prototype, not a blank page." sub="Ask on WhatsApp and we'll walk you through it, then rebuild it around you." />
-            <ul className="nx-services nx-asks">
-              {protos.map((p) => (
-                <li key={p.slug}><h3>{p.name}</h3><p>{p.shows.join(", ")}</p><WhatsAppCTA message={waPrototype(p.name)} context="industry-prototypes" variant="ghost" label="Ask about this" /></li>
-              ))}
-            </ul>
-            <p className="nx-after"><Link href="/prototypes">Try the working samples</Link></p>
+        <section className="section surface-2" id="ai" aria-labelledby="ai-title">
+          <div className="container local-tile is-flip">
+            <div>
+              <SectionHead id="ai-title" title="And be the answer when people ask an AI." sub="Assistants repeat facts they can find and check. We put yours on your own pages, in plain words they can read. Nobody can promise a mention." />
+              <Link href="/marketing/ai-visibility" className="text-link">
+                How AI visibility works <Arw />
+              </Link>
+            </div>
+            <AiView trade={ind.slug} />
           </div>
         </section>
 

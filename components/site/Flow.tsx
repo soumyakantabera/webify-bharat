@@ -1,5 +1,4 @@
 import { sankey, sankeyJustify } from "d3-sankey";
-import type { ReactNode } from "react";
 
 /** Series colours: s1 blue, s2 green, s3 ochre, s4 brick, s5 ink. They switch to lighter steps on dark glass (theme.css). */
 export type Series = "s1" | "s2" | "s3" | "s4" | "s5";
@@ -62,12 +61,4 @@ export function Flow({ id, nodes, links, height = 300, format, label }: { id: st
   );
 }
 
-/** The shared panel for every sample screen and chart. */
-export function View({ title, note = "Sample data", children, className }: { title: ReactNode; note?: string | null; children: ReactNode; className?: string }) {
-  return (
-    <figure className={`vw${className ? ` ${className}` : ""}`}>
-      <figcaption><strong>{title}</strong>{note ? <span>{note}</span> : null}</figcaption>
-      {children}
-    </figure>
-  );
-}
+export { View } from "@/components/try/View";

@@ -37,6 +37,9 @@ export const waCompass = (offer: string) => `Hi! I'd like to book a ${offer}.`;
 export const waAdvisory = (plan: string) => `Hi! I'm interested in ${plan} — reports, profit review and live sessions. Can we talk?`;
 export const waFiling = (filing: string) => `Hi! I want help with ${filing} registration.`;
 export const waPost = (title: string) => `Hi! I read "${title}" and have a question.`;
+/** The three things that help us reply, put together by the visitor on the contact page. */
+export const waFirst = (o: { trade: string; city: string; need: string }) =>
+  `Hi Webify Bharat! I run ${o.trade}${o.city ? ` in ${o.city}` : ""}. I need help with ${o.need}.`;
 export const waEstimate = (o: { path: string; tier: string; addons: string[]; from: string }) =>
   `Hi! My rough scope: Path ${o.path}; Tier ${o.tier}; Add-ons ${o.addons.length ? o.addons.join(", ") : "none"}; Estimated from ${o.from}. Please share an exact quote.`;
 

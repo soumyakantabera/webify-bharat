@@ -3,6 +3,8 @@ import QRCode from "qrcode";
 import Layout from "@/components/Layout";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
+import { FirstMessage } from "@/components/try/FirstMessage";
+import { cities } from "@/lib/cities";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { PageHero, PromiseOrb, SectionHead } from "@/components/tiles";
 import { pageMetadata } from "@/lib/page-seo";
@@ -76,25 +78,15 @@ export default async function ContactPage() {
 
       <section className="section" id="send" aria-labelledby="send-title">
         <div className="container">
-          <SectionHead id="send-title" title="Three things help us reply properly." align="center" />
-          <ul className="send-chips">
-            <li>
-              <Icon name="Storefront" size={22} /> Your business type
-            </li>
-            <li>
-              <Icon name="MapPin" size={22} /> Your city
-            </li>
-            <li>
-              <Icon name="FileText" size={22} /> What you need help with
-            </li>
-          </ul>
+          <SectionHead id="send-title" title="Three things help us reply properly." sub="Pick yours and the message writes itself." />
+          <FirstMessage cities={cities.map((c) => c.name)} />
         </div>
       </section>
 
       <section className="section surface-2" id="next" aria-labelledby="next-title">
-        <div className="container narrow">
-          <SectionHead id="next-title" title="From hello to a written scope." align="center" />
-          <ol className="nx-steps nx-stops-light">
+        <div className="container">
+          <SectionHead id="next-title" title="From hello to a written scope." />
+          <ol className="ct-next">
             <li><h3>You message us</h3><p>A real person replies within a few hours.</p></li>
             <li><h3>A short chat</h3><p>We ask how your business works and what you need.</p></li>
             <li><h3>Written scope and price</h3><p>On WhatsApp, before you pay anything.</p></li>

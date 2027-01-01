@@ -29,6 +29,7 @@ import "./glass.css";
 import "./clear.css";
 import "./proto.css";
 import "./parts.css";
+import "./try.css";
 import "./colour.css";
 import { fontVariables } from "./fonts";
 

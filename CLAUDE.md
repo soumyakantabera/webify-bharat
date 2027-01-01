@@ -8,12 +8,12 @@
 - Lead with four services (`lib/services.ts`): website, online orders and payments, business system, marketing. Prices come from `lib/offers.ts`.
 - New pages are built from `components/site/*` and `nx-*` classes. Older pages still use the previous markup and should move over.
 - No mascot, no Hinglish lines. Photos come from `lib/photos.ts` through `components/site/Photo.tsx`, never `public/images/real` (old logo painted in). They show kinds of business, not clients.
-- Sample systems are in `components/proto`; their rules are in `PROTOTYPES.md`. Money rules live in `components/proto/logic`, never in a screen. Label sample data as sample.
+- Seven sample systems are in `components/proto`, and small working samples in `components/try` (content in `lib/places.ts`, look in `app/try.css`); rules for both are in `PROTOTYPES.md`. No still sample screens. Money rules live in `components/proto/logic`, never in a screen. Label sample data as sample.
 - Every CTA uses waLink() with the page-specific message (§4.2). Messages live in `lib/wa.ts`.
 - Fonts: Stack Sans Notch for headings (`--font-display`), Sora for everything else (`--font-body`), in `app/fonts.ts`.
 - No drop shadows (box-shadow, drop-shadow, text-shadow). Use icons (`<Icon>`, `<Arw>`, all Lucide) instead of text symbols or emoji. No small label above section headings.
 - Diagrams and sample screens use example business names from `lib/examples.ts`, never "YOUR SHOP".
-- Before finishing any task run `npm run lint`, `npm run build`, `npm run check -- /changed/pages/` and, if prototypes changed, `npm run check:prototypes`. Then `npm run shots -- /changed/pages/` and look at the pictures in `.shots/`. Fix what you find.
+- Before finishing any task run `npm run lint`, `npm run build`, `npm run check -- /changed/pages/` and, if prototypes changed, `npm run check:prototypes`. Run `npm run smoke` too: it presses every sample button at phone and computer width. Then `npm run shots -- /changed/pages/` and look at the pictures in `.shots/`. Fix what you find.
 - Commit at the end of each phase with message "Phase N: <summary>".
 - The site is hosted only on GitHub Pages: `npm run build` always writes a static export to `out/` under the `/webify-bharat` base path (no Vercel). Redirects are static stub pages (see `lib/redirects.ts`); always wrap public-file paths in `asset()`; absolute URLs come from `SITE_URL` in `lib/site-url.ts`.
 - Logo: a folded W (blue, navy, blue, ochre). On dark grounds use `<Mark onDark>` or the on-navy file.

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import Layout from "@/components/Layout";
@@ -7,6 +8,7 @@ import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { PillarChips } from "@/components/clarity";
 import { LaunchCountdown } from "@/components/slides/LaunchCountdown";
 import { PageHero, SectionHead, StickerCard } from "@/components/tiles";
+import { FilingView } from "@/components/site/views";
 import { FeeBars } from "@/components/site/blocks";
 import { ReadinessMeter } from "@/components/viz/ReadinessMeter";
 import { getBlock } from "@/lib/blocks";
@@ -63,7 +65,17 @@ export default function Launch() {
         </div>
       </section>
 
-      <section className="section" id="one-team" aria-labelledby="one-team-title">
+      <section className="section" id="filing" aria-labelledby="filing-title">
+        <div className="container local-tile is-flip">
+          <div>
+            <SectionHead id="filing-title" title="Know where every filing stands." sub="What is sent, what is waiting, and what we still need from you, in one list." />
+            <Link href="/registrations" className="text-link">What we file, and the fees <Arw /></Link>
+          </div>
+          <FilingView />
+        </div>
+      </section>
+
+      <section className="section surface-2" id="one-team" aria-labelledby="one-team-title">
         <div className="container">
           <SectionHead id="one-team-title" title="One team on WhatsApp instead of six vendors" />
           <div className="six-to-one">

@@ -123,6 +123,12 @@ A section has one idea and one graphic. If two sections look the same, one of th
 
 **Status.** A dot and a word: filled green for done, open ochre ring for waiting, brick square for a problem.
 
+**Working samples.** A sample screen is never still. It has one hint line (`<Try>`), and every button changes something. Trade pages carry their full system right under the header. Inside the systems three parts stay white; the fourth is one deep colour per page (title band, menu button), solid figure tiles and initials. Bronze is waiting, brick is late.
+
+**Phone header.** The WhatsApp button shows its logo. Under 390px wide only the logo stays, with the label kept for screen readers.
+
+**Sizes the smoke test holds us to.** Text 12.5px or larger, buttons and menu links 40px or taller on phones, nothing wider than the screen at 360px.
+
 ## 7. Charts
 
 1. Choose the form from the question. Compare amounts: bars. Over time: line. Where it goes: flow (`Flow.tsx`, d3-sankey). Who and when: dot timeline. Stage by stage: cells or a board. Where: the India map.

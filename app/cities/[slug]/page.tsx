@@ -18,7 +18,7 @@ import { pageMetadata } from "@/lib/page-seo";
 import { paths } from "@/lib/paths";
 import { waCity } from "@/lib/wa";
 import { Climb } from "@/components/site/blocks";
-import { ChatView } from "@/components/site/views";
+import { AiView, ChatView, LocalView } from "@/components/site/views";
 
 export const dynamicParams = false;
 
@@ -61,6 +61,8 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
   const zone = getZone(city.zone);
   const store = getChannelSet("store")!;
   const hasFood = city.industries.some((i) => /food|f&b|restaurant|kitchen|hospitality|touris/i.test(i));
+  const TRADE: [RegExp, string][] = [[/food|f&b|restaurant|hospitality|touris/i, "restaurant"], [/health|medical/i, "healthcare"], [/educat|coaching/i, "education"], [/export|handloom|textile/i, "exporters"], [/real estate|construction/i, "real-estate"], [/manufactur|industr|steel|engineer/i, "manufacturing"]];
+  const trade = TRADE.find(([re]) => re.test(city.industries[0]))?.[1] ?? "retail";
   const starter = getStage("starter")!;
   const language = addons.find((a) => a.slug === "language");
   const faqs = [
@@ -127,6 +129,16 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
             })}
           </div>
           <Climb set={store} />
+        </div>
+      </section>
+
+      <section className="nx-sec tone-navy" id="found" aria-labelledby="found-title">
+        <div className="container">
+          <SectionHead id="found-title" title={`Be found when ${city.name} searches.`} sub={<>On the map and in AI answers. These use sample businesses, so you can see how yours would look. <Link href="/marketing" className="on-navy">How we do it <Arw /></Link></>} />
+          <div className="city-try">
+            <LocalView trade={trade} />
+            <AiView trade={trade} />
+          </div>
         </div>
       </section>
 

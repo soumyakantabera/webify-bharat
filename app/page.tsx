@@ -56,8 +56,9 @@ export default function Home() {
       <Section id="who" title="What you'd open every morning" tone="mist">
         <Trades />
       </Section>
-      <Section id="try" title="Don't take our word for it. Use one." lead="Three working systems with sample data. Be the customer on the phone, then the owner at the desk.">
+      <Section id="try" title="Don't take our word for it. Use one." lead="Working systems with sample data. Be the customer on the phone, then the owner at the desk.">
         <ProtoSlides />
+        <p className="nx-after"><Link href="/prototypes#try">Four more: kirana store, coaching, exporter and real estate</Link></p>
       </Section>
       <Section id="how" title="You see the price in writing before you pay anything." tone="navy">
         <div className="nx-scope"><Steps /><ScopeView plan={business.name} setup={business.setup} monthly={business.monthly} /></div>

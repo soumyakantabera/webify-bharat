@@ -6,10 +6,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { inr, type Message, type Notice } from "./logic/shared";
 
 export type LucideIcon = typeof Check;
-export type Brand = "brick" | "green" | "blue";
+export type Brand = "brick" | "green" | "blue" | "steel" | "navy" | "homes" | "sea";
 
 /** Both screens side by side; on small screens, one at a time with a switch. */
-export function Stage({ brand, owner, steps, notice, phone, desk, onReset }: { brand: Brand; owner: string; steps: [string, boolean][]; notice: Notice | null; phone: ReactNode; desk: ReactNode; onReset: () => void }) {
+export function Stage({ brand, owner, steps, notice, phone, desk, onReset, customer = "Customer" }: { customer?: string; brand: Brand; owner: string; steps: [string, boolean][]; notice: Notice | null; phone: ReactNode; desk: ReactNode; onReset: () => void }) {
   const [view, setView] = useState<"phone" | "desk">("phone");
   const [seen, setSeen] = useState(0);
   const next = steps.findIndex(([, done]) => !done);
@@ -24,9 +24,10 @@ export function Stage({ brand, owner, steps, notice, phone, desk, onReset }: { b
         <button type="button" className="pt-reset" onClick={onReset}><RotateCcw size={17} strokeWidth={2} aria-hidden="true" />Start again</button>
       </div>
       <div className="pt-switch" role="group" aria-label="Choose a screen">
-        <button type="button" aria-pressed={view === "phone"} onClick={() => go("phone")}>Customer&apos;s phone{waiting === "phone" ? <b>New</b> : null}</button>
+        <button type="button" aria-pressed={view === "phone"} onClick={() => go("phone")}>{customer}&apos;s phone{waiting === "phone" ? <b>New</b> : null}</button>
         <button type="button" aria-pressed={view === "desk"} onClick={() => go("desk")}>{owner}{waiting === "desk" ? <b>New</b> : null}</button>
       </div>
+      <h3 className="sr-only">{customer}&apos;s phone and {owner.toLowerCase()}, side by side</h3>
       <div className="pt-pair" data-view={view}>{phone}{desk}</div>
       <p className="sr-only" aria-live="polite">{notice ? `${notice.title}. ${notice.text}` : ""}</p>
     </div>
@@ -91,7 +92,7 @@ export function Back({ to, onClick }: { to: string; onClick: () => void }) {
 
 export function Desk<T extends string>({ shop, role, nav, at, onNav, notice, title, sub, actions, children }: { shop: string; role: string; nav: Tab<T>[]; at: T; onNav: (t: T) => void; notice: Notice | null; title: string; sub: string; actions?: ReactNode; children: ReactNode }) {
   return (
-    <section className="pt-desk" aria-label={`${shop}, ${role}`}>
+    <section className={`pt-desk at-${nav.findIndex((n) => n.id === at)}`} aria-label={`${shop}, ${role}`}>
       <nav className="pt-rail" aria-label={`${shop} office`}>
         {nav.map((n) => <button key={n.id} type="button" aria-current={n.id === at ? "page" : undefined} onClick={() => onNav(n.id)}><n.icon size={25} strokeWidth={1.6} aria-hidden="true" />{n.label}{n.count ? <b>{n.count}</b> : null}</button>)}
       </nav>
@@ -108,8 +109,15 @@ export function Desk<T extends string>({ shop, role, nav, at, onNav, notice, tit
   );
 }
 
-export function Figures({ list }: { list: [string, number | string, boolean?][] }) {
-  return <dl className="pt-figs">{list.map(([name, v, money]) => <div key={name}><dt>{name}</dt><dd>{typeof v === "number" ? <NumberFlow value={v} locales="en-IN" format={money ? { style: "currency", currency: "INR", maximumFractionDigits: 0 } : undefined} /> : v}</dd></div>)}</dl>;
+const FACES = ["blue", "teal", "indigo", "steel", "slate"];
+/** A person's initials on a deep colour. The same name always gets the same colour. */
+export function Face({ name }: { name: string }) {
+  const n = [...name].reduce((t, c) => t + c.charCodeAt(0), 0);
+  return <i className={`pt-face hue-${FACES[n % FACES.length]}`} aria-hidden="true">{name.split(" ").map((w) => w[0]).join("").slice(0, 2)}</i>;
+}
+
+export function Figures({ list, tones = ["blue", "teal", "indigo", "steel"] }: { tones?: string[]; list: [string, number | string, boolean?][] }) {
+  return <dl className="pt-figs">{list.map(([name, v, money], i) => <div key={name} className={`is-${tones[i % tones.length]}`}><dt>{name}</dt><dd>{typeof v === "number" ? <NumberFlow value={v} locales="en-IN" format={money ? { style: "currency", currency: "INR", maximumFractionDigits: 0 } : undefined} /> : v}</dd></div>)}</dl>;
 }
 
 export function Stepper({ name, qty, min = 0, max = 99, onChange }: { name: string; qty: number; min?: number; max?: number; onChange: (n: number) => void }) {
@@ -147,7 +155,7 @@ export function Switch({ on, label, onChange }: { on: boolean; label: string; on
 export const Tag = ({ kind, children }: { kind: "ok" | "wait" | "bad" | "plain"; children: ReactNode }) => <span className={`pt-tag is-${kind}`}>{children}</span>;
 
 /** Stands in for the customer's own UPI app. It never asks for a PIN. */
-export function Upi({ amount, to, onClose, onDone }: { amount: number; to: string; onClose: () => void; onDone: () => void }) {
+export function Upi({ amount, to, onClose, onDone, title = "Approve in your UPI app", shown }: { title?: string; shown?: string; amount: number; to: string; onClose: () => void; onDone: () => void }) {
   const [going, setGoing] = useState(false);
   useEffect(() => {
     if (!going) return;
@@ -156,8 +164,8 @@ export function Upi({ amount, to, onClose, onDone }: { amount: number; to: strin
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [going]);
   return (
-    <Sheet title="Approve in your UPI app" onClose={onClose}>
-      <p className="pt-pay"><span>To {to}</span><b>{inr(amount)}</b></p>
+    <Sheet title={title} onClose={onClose}>
+      <p className="pt-pay"><span>To {to}</span><b>{shown ?? inr(amount)}</b></p>
       <p className="pt-quiet">This is a sample, so no money moves.</p>
       <button type="button" className="pt-go" disabled={going} onClick={() => setGoing(true)}><b>{going ? "Waiting for the bank" : "Approve payment"}</b></button>
     </Sheet>

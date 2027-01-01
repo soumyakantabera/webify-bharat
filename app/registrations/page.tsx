@@ -8,6 +8,7 @@ import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { FeeBars } from "@/components/site/blocks";
 import { PageHero, SectionHead } from "@/components/tiles";
+import { FilingView } from "@/components/site/views";
 import { getStage } from "@/lib/offers";
 import { pageMetadata } from "@/lib/page-seo";
 import { registrations, type Registration } from "@/lib/registrations";
@@ -77,6 +78,13 @@ export default function RegistrationsPage() {
               See the Launch path <Arw />
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="nx-sec tone-navy" id="track" aria-labelledby="track-title">
+        <div className="container local-tile is-flip">
+          <div><SectionHead id="track-title" title="Follow each filing without asking." sub="Tap a step to see who does what at each point. Sample data." /></div>
+          <FilingView />
         </div>
       </section>
 

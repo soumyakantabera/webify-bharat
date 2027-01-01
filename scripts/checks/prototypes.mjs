@@ -1,5 +1,5 @@
 /**
- * Uses the three sample systems the way a visitor would and checks every number.
+ * Uses the restaurant, clinic and dealer systems the way a visitor would and checks every number. The other four are in prototypes-trades.mjs.
  *   npm run build && npm run check:prototypes
  */
 import { mkdirSync } from "node:fs";
@@ -60,7 +60,7 @@ await desk(".pt-note .pt-main").click();
 ok((await tried()) === 4, "all four things to try can be done");
 
 console.log("\nClinic");
-await page.locator(".pt-pick button").nth(1).click();
+await page.locator(".pt-pick button").filter({ hasText: "Clinic" }).click();
 await phone(".pt-picks button").filter({ hasText: "Filling" }).click();
 await phone(".pt-slots button:not([disabled])").first().click();
 await phone(".pt-go").click();
@@ -98,7 +98,7 @@ await phone(".pt-second.is-bad").click();
 ok((await text(phone(".pt-mine").first())).includes("Cancelled"), "a visit can be cancelled");
 
 console.log("\nDealer portal");
-await page.locator(".pt-pick button").nth(2).click();
+await page.locator(".pt-pick button").filter({ hasText: "Dealer" }).click();
 ok((await text(phone(".pt-go"))).includes("₹46,814"), "22,250 + 24,564 = 46,814");
 await phone(".pt-go").click();
 ok((await text(phone(".pt-bill"))).includes("55,240.52"), "with 18% GST it is 55,240.52");
@@ -138,8 +138,9 @@ ok((await tried()) === 0, "start again puts everything back");
 console.log("\nPhone width");
 const small = await browser.newPage({ viewport: { width: 390, height: 900 } });
 await small.goto(`${url}/prototypes/`);
-for (const [i, name] of ["Restaurant", "Clinic", "Dealer portal"].entries()) {
+for (const [i, name] of ["Restaurant", "Kirana store", "Clinic", "Coaching", "Dealer portal", "Exporter", "Real estate"].entries()) {
   await small.locator(".pt-pick button").nth(i).click();
+  await small.locator(".pt-switch:visible").waitFor();
   for (const k of [0, 1]) { await small.locator(".pt-switch:visible button").nth(k).click(); ok(await small.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}, ${k ? "owner" : "customer"}: no sideways scroll`); }
 }
 ok(!errors.length, `no errors ${errors.slice(0, 2).join(" ")}`);

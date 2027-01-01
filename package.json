@@ -7,9 +7,10 @@
     "build": "next build",
     "lint": "tsc --noEmit",
     "check": "node scripts/checks/site.mjs",
-    "check:prototypes": "node scripts/checks/prototypes.mjs",
+    "check:prototypes": "node scripts/checks/prototypes.mjs && node scripts/checks/prototypes-trades.mjs",
     "shots": "node scripts/checks/shots.mjs",
-    "pictures": "node scripts/checks/proto-pictures.mjs"
+    "pictures": "node scripts/checks/proto-pictures.mjs",
+    "smoke": "node scripts/checks/smoke.mjs"
   },
   "dependencies": {
     "@number-flow/react": "^0.6.2",

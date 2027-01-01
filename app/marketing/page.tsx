@@ -8,7 +8,7 @@ import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { GlossaryChip } from "@/components/clarity";
 import { FaqList } from "@/components/FaqList";
 import { PageHero, SectionHead } from "@/components/tiles";
-import { AiView, EnquiryFlow, ReportView, SearchView } from "@/components/site/views";
+import { AdsView, AiView, CampaignView, EnquiryFlow, LocalView, ReportView, SearchView } from "@/components/site/views";
 import { pageMetadata } from "@/lib/page-seo";
 import { REACH_HUB_FAQS, REACH_WHY, reachServices } from "@/lib/reach";
 import { WA_MSG } from "@/lib/wa";
@@ -50,6 +50,17 @@ export default function MarketingHub() {
                 </div>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="nx-sec tone-navy" id="maps" aria-labelledby="maps-title">
+        <div className="container">
+          <SectionHead id="maps-title" title="See it from your customer's side." sub="Tap around. A map search, an ad and a WhatsApp offer, each with sample data." />
+          <div className="mk-try">
+            <LocalView trade="restaurant" />
+            <AdsView />
+            <CampaignView />
           </div>
         </div>
       </section>
