@@ -2,15 +2,15 @@ import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
+import { TradeView } from "@/components/site/Trades";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { Img, PhotoUiLayer } from "@/components/collage";
 import { PillarChips } from "@/components/clarity";
 import { TabbedShowcase } from "@/components/slides/TabbedShowcase";
 import { FlipCard, PageHero, SectionHead } from "@/components/tiles";
-import { GrowthTree, ReachFunnel } from "@/components/svg/flows";
-import { OwnerDashboard } from "@/components/svg/mocks";
+import { ReachFunnel } from "@/components/svg/flows";
+import { OwnerDashboard, ReportMock } from "@/components/svg/mocks";
 import { RentVsOwnChart } from "@/components/viz/RentVsOwnChart";
 import { PLAN_STAGES } from "@/lib/offers";
 import { pageMetadata } from "@/lib/page-seo";
@@ -23,26 +23,26 @@ import { WA_MSG } from "@/lib/wa";
 export const metadata: Metadata = pageMetadata("grow");
 
 const MOVES = [
-  { cls: "g-2x2", title: "Direct ordering", text: "Move regulars off aggregator commission — keep the apps for new customers.", photo: "/images/snapshots/market-counter.webp", icon: "ShoppingBag", href: "/systems/store" },
-  { cls: "g-2x1", title: "Sell abroad", text: "Stripe, multi-currency checkout, UK VAT / EU IOSS through a registered agent.", photo: "IMG-H05", icon: "GlobeHemisphereWest", href: "/systems/pay" },
+  { cls: "g-2x2", title: "Direct ordering", text: "Move regulars off aggregator commission — keep the apps for new customers.", icon: "ShoppingBag", href: "/systems/store" },
+  { cls: "g-2x1", title: "Sell abroad", text: "Stripe, multi-currency checkout, UK VAT / EU IOSS through a registered agent.", icon: "GlobeHemisphereWest", href: "/systems/pay" },
   { cls: "", title: "Dealer / B2B portal", text: "Each dealer sees their own prices.", icon: "Factory", href: "/systems/store" },
   { cls: "", title: "Automation", text: "Reminders, follow-ups, payment links.", icon: "Lightning", href: "/systems/chat" },
   { cls: "", title: "Owner dashboard", text: "The 3–5 numbers you actually ask about.", icon: "ChartLineUp", href: "/systems/pulse" },
   { cls: "", title: "New city or branch", text: "Pages and listings for every location.", icon: "MapPin", href: "/marketing/local" },
-  { cls: "g-2x1", title: "Integrations", text: "Tally, Zoho, Shiprocket and Google Sheets, connected.", photo: "IMG-B08", icon: "PlugsConnected", href: "/systems/connect" },
+  { cls: "g-2x1", title: "Integrations", text: "Tally, Zoho, Shiprocket and Google Sheets, connected.", icon: "PlugsConnected", href: "/systems/connect" },
 ];
 
 const RENT_OWN = [
-  { id: "food", front: "Food delivery apps", keep: "Keep them for new diners who find you there.", own: "Give regulars a direct-order menu and WhatsApp ordering.", photo: "/images/snapshots/market-spice.webp" },
-  { id: "market", front: "Marketplaces", keep: "Keep them for first orders from strangers.", own: "Bring repeat buyers to your own store with your own prices.", photo: "/images/snapshots/market-electronics.webp" },
-  { id: "directory", front: "Directories & lead apps", keep: "Keep a listing where it still brings new enquiries.", own: "Let people who search your name land on your site and your WhatsApp.", photo: "/images/snapshots/market-mandi.webp" },
+  { id: "food", front: "Food delivery apps", keep: "Keep them for new diners who find you there.", own: "Give regulars a direct-order menu and WhatsApp ordering." },
+  { id: "market", front: "Marketplaces", keep: "Keep them for first orders from strangers.", own: "Bring repeat buyers to your own store with your own prices." },
+  { id: "directory", front: "Directories & lead apps", keep: "Keep a listing where it still brings new enquiries.", own: "Let people who search your name land on your site and your WhatsApp." },
 ];
 
 export default function Grow() {
   const path = getPath("grow")!;
   const stageOpts = PLAN_STAGES.map((s) => ({ slug: s.slug, name: s.name, setup: s.setupAmount, monthly: s.monthlyAmount }));
   return (
-    <Layout cta={{ title: "Tell us what's working. We'll build what's next.", message: path.waMessage, label: path.cta, webu: "pointing", path: "grow" }}>
+    <Layout cta={{ title: "Tell us what's working. We'll build what's next.", message: path.waMessage, label: path.cta, path: "grow" }}>
       <BreadcrumbLd seoKey={"grow"} />
       <PageHero
         kicker="Grow"
@@ -51,19 +51,17 @@ export default function Grow() {
         sub="Direct ordering, dealer portals, international payments, automation and marketing — built on top of what already sells."
         cta={<WhatsAppCTA message={path.waMessage} context="hero" path="grow" label={path.cta} />}
         chips={<PillarChips pillars={["marketing", "systems", "strategy"]} />}
-        visual={<PhotoUiLayer slot="IMG-P03" priority stickers={[{ text: "New order from Dubai" }, { text: "Dealer reorder placed" }]} />}
+        visual={<TradeView slug="restaurant" />}
       />
 
       <section className="section" id="moves" aria-labelledby="moves-title">
         <div className="container">
           <div className="moves-head">
             <SectionHead kicker="Growth moves" id="moves-title" title="Pick the next branch to grow." />
-            <GrowthTree className="moves-tree" />
           </div>
           <div className="growth-bento">
             {MOVES.map((m) => (
-              <Link key={m.title} href={m.href} className={`gb-cell link-card ${m.cls}${m.photo ? " has-photo" : ""}`}>
-                {m.photo ? <Img slot={m.photo} mask="none" className="gb-photo" width={800} height={600} decorative /> : null}
+              <Link key={m.title} href={m.href} className={`gb-cell link-card ${m.cls}`}>
                 <div className="gb-body">
                   <Icon name={m.icon} size={26} />
                   <h3>{m.title}</h3>
@@ -88,7 +86,6 @@ export default function Grow() {
                 flipLabel="Rent + Own"
                 front={
                   <>
-                    <Img slot={r.photo} mask="none" tone="mehendi" className="flip-photo" width={400} height={260} decorative />
                     <span className="flip-title">{r.front}</span>
                   </>
                 }
@@ -121,7 +118,7 @@ export default function Grow() {
         <div className="container">
           <SectionHead kicker="Get found everywhere" id="found-title" title="Growth starts with being found — on Google, maps, ads and AI assistants." sub="Search (SEO), ads (SEM), local maps, AI visibility and WhatsApp campaigns." />
           <div className="split">
-            <Img slot="IMG-B01" mask="rounded" width={800} height={600} />
+            <div className="nx-mock"><ReportMock /></div>
             <div>
               <ReachFunnel />
               <ul className="reach-chips">
@@ -141,7 +138,7 @@ export default function Grow() {
 
       <section className="section" id="by-type" aria-labelledby="bytype-title">
         <div className="container">
-          <SectionHead kicker="By business type" id="bytype-title" title="Grow moves for businesses like yours." />
+          <SectionHead kicker="By business type" id="bytype-title" title="What growing could look like in your trade" />
           <TabbedShowcase
             label="Business type"
             tabs={SHOWCASE_TRADES.map((slug) => {
@@ -154,10 +151,9 @@ export default function Grow() {
                   </>
                 ),
                 panel: (
-                  <div className="showcase-panel">
-                    <Img slot={t.photo} mask="rounded" width={600} height={420} />
+                  <div className="showcase-panel is-text">
                     <div>
-                      <h3>Next moves we often build</h3>
+                      <h3>Possible next moves</h3>
                       <ul className="ticks">{t.grow.map((g) => <li key={g}>{g}</li>)}</ul>
                       <p className="caveat">Starting points. Yours will be different.</p>
                     </div>

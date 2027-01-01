@@ -29,7 +29,7 @@
   z-index: 3;
   color: #fff;
   padding: 14px 16px 16px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: rgba(8, 14, 12, 0.55);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -41,7 +41,7 @@
   background: var(--teal);
   color: #fff;
   padding: 6px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 0.1em;

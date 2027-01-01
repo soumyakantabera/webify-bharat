@@ -4,7 +4,6 @@ import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { ArchWindows, Img } from "@/components/collage";
 import { PageHero, SectionHead, StickerCard } from "@/components/tiles";
 import { DecisionTree } from "@/components/svg/flows";
 import { BillingToggle, InfoCard } from "@/components/pricing";
@@ -22,7 +21,6 @@ const WHO = [
   { icon: "Target", title: "Spending on ads with no clear results" },
 ];
 
-const STRIPS = ["/images/snapshots/pricing.webp", "IMG-A01", "IMG-A02"];
 
 const SAMPLE_PHASES = [
   { name: "Foundations", items: ["Registrations and accounts in your name", "Website and payments", "Google Business Profile"] },
@@ -33,7 +31,7 @@ const SAMPLE_PHASES = [
 function AdvisoryCard({ plan, gst }: { plan: AdvisoryPlan; gst: string }) {
   return (
     <article className={`stage-card${plan.popular ? " is-popular" : ""}`} id={`advisory-${plan.slug}`}>
-      {plan.popular ? <span className="ribbon-badge">Most chosen</span> : null}
+      {plan.popular ? <span className="ribbon-badge">Suggested start</span> : null}
       <div className="tier-body">
         <h3>
           <Icon name={plan.icon} size={20} className="stage-ic" /> {plan.name}
@@ -70,14 +68,13 @@ function CompareCell({ v }: { v: boolean | string }) {
 export default function Strategy() {
   const gst = gstNote();
   return (
-    <Layout cta={{ title: "One session. A clear plan.", message: WA_MSG.strategy, label: "Book a strategy session", webu: "thinking" }}>
+    <Layout cta={{ title: "One session. A clear plan.", message: WA_MSG.strategy, label: "Book a strategy session" }}>
       <BreadcrumbLd seoKey={"strategy"} />
       <PageHero
         kicker="Strategy · paid consulting"
         title="Know what to build before you spend a rupee on it."
         sub="A practical plan for your website, payments, software and marketing — including whether Zoho, Odoo, Google, Microsoft or a custom build fits you best. Then, if you want it, ongoing help with your numbers, profit and marketing."
         cta={<WhatsAppCTA message={WA_MSG.strategy} context="hero" label="Book a strategy session" />}
-        visual={<ArchWindows priority slots={["/images/snapshots/work.webp", "/images/snapshots/contact.webp", "IMG-R03"]} />}
       />
 
       <section className="section" id="who" aria-labelledby="who-title">
@@ -97,7 +94,6 @@ export default function Strategy() {
           <div className="ticket-row is-three">
             {compassOffers.map((o, i) => (
               <article key={o.slug} className="tier-ticket">
-                <Img slot={STRIPS[i]} mask="none" className="tier-strip" width={600} height={150} decorative />
                 <div className="tier-body">
                   <h3>{o.name}</h3>
                   <p className="tier-tagline">{glossify(o.what)}</p>

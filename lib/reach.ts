@@ -176,7 +176,7 @@ export const reachPlans: ReachPlan[] = [
 ];
 
 export const REACH_WHY =
-  "Your customers search on Google, check maps, scroll Instagram — and now ask AI assistants. Most small businesses are invisible in at least one of those places. Reach fixes that.";
+  "Your customers search on Google, check maps, scroll Instagram — and now ask AI assistants. We help you show up in each.";
 
 export function getReachService(slug: string) {
   return reachServices.find((s) => s.slug === slug);

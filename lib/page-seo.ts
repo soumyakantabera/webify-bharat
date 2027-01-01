@@ -54,8 +54,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     ],
   ),
   "what-we-do": page(
-    "One-stop business software & marketing team | What we do",
-    "Strategy, custom software, marketing and care from one team on WhatsApp — instead of juggling five vendors. Compass, the 11 blocks, Reach and Care, explained.",
+    "Websites, online orders, business systems and marketing | Services",
+    "Four services for Indian small businesses, from ₹3,000 a month: website, online orders and payments, a full business system, and marketing. Hosting and support included.",
     "/what-we-do",
     ["what Webify Bharat does", "custom software MSME", "digital strategy India", "SEO and AI visibility"],
     [{ name: "What we do", path: "/what-we-do" }],
@@ -102,8 +102,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     [],
   ),
   prototypes: page(
-    "Prototype Room: we've already built for businesses like yours",
-    "Eight working prototypes — restaurant ordering, clinic booking, coaching admissions, retail, dealer portal, CRM/ERP, employee portal and exporter payments. Ask on WhatsApp for a walkthrough; your build is customised for your business.",
+    "Try our sample systems: restaurant, clinic and dealer portal",
+    "Place a food order, book a clinic slot or send a dealer order, and see it reach the business. Ask on WhatsApp for a walkthrough closer to your trade.",
     "/prototypes",
     ["software prototype small business", "restaurant ordering demo", "clinic booking demo", "CRM ERP demo India"],
     [{ name: "Prototypes", path: "/prototypes" }],

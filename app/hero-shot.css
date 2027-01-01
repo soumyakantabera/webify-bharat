@@ -11,7 +11,7 @@
 }
 .hero-shot-frame {
   position: relative;
-  border-radius: 28px;
+  border-radius: var(--radius);
   overflow: visible;
   background: transparent;
 }
@@ -56,7 +56,7 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: #efe8df;
   box-shadow: none;
   animation: shot-in 0.7s var(--ease-out) both;

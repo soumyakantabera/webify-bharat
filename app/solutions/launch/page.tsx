@@ -4,11 +4,9 @@ import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { PhotoBento, PolaroidCluster } from "@/components/collage";
 import { PillarChips } from "@/components/clarity";
 import { LaunchCountdown } from "@/components/slides/LaunchCountdown";
 import { PageHero, SectionHead, StickerCard } from "@/components/tiles";
-import { LaunchRocket } from "@/components/svg/flows";
 import { FeeDonut } from "@/components/viz/FeeDonut";
 import { ReadinessMeter } from "@/components/viz/ReadinessMeter";
 import { getBlock } from "@/lib/blocks";
@@ -32,7 +30,7 @@ const WHO = ["First-time founders", "Home businesses going formal", "New exporte
 export default function Launch() {
   const path = getPath("launch")!;
   return (
-    <Layout cta={{ title: "Tell us your idea.", accent: { phrase: "Chalo, shuru karein.", meaning: "let's get started." }, message: path.waMessage, label: path.cta, webu: "celebrating", path: "launch" }}>
+    <Layout cta={{ title: "Tell us your idea.", message: path.waMessage, label: path.cta, path: "launch" }}>
       <BreadcrumbLd seoKey={"launch"} />
       <PageHero
         kicker="Launch"
@@ -41,22 +39,12 @@ export default function Launch() {
         sub="Registrations, brand, website, payments, WhatsApp and books — ready on launch day, with every customer yours from the first sale."
         cta={<WhatsAppCTA message={path.waMessage} context="hero" path="launch" label={path.cta} />}
         chips={<PillarChips pillars={["strategy", "systems", "marketing", "care"]} />}
-        visual={
-          <PolaroidCluster
-            items={[
-              { slot: "IMG-P02", caption: "the idea" },
-              { slot: "IMG-B07", caption: "registered" },
-              { slot: "IMG-B11", caption: "open for business" },
-            ]}
-          />
-        }
       />
 
       <section className="section" id="checklist" aria-labelledby="checklist-title">
         <div className="container split">
           <div>
             <SectionHead kicker="Launch checklist" id="checklist-title" title="Everything a new business needs to be live and legal." sub="Tick what you already have — the rest is what we set up for you." />
-            <LaunchRocket className="launch-rocket" />
           </div>
           <ReadinessMeter
             items={LAUNCH_CHECKLIST.map((c, i) => ({
@@ -96,7 +84,7 @@ export default function Launch() {
       </section>
 
       <section className="section surface-2" id="who" aria-labelledby="who-title">
-        <div className="container split">
+        <div className="container">
           <div>
             <SectionHead kicker="Who it's for" id="who-title" title="Starting something? This is for you." />
             <ul className="who-chips">
@@ -107,7 +95,6 @@ export default function Launch() {
               ))}
             </ul>
           </div>
-          <PhotoBento cells={[{ slot: "IMG-H04" }, { slot: "IMG-P02", alt: "A new founder planning" }, { slot: "/images/snapshots/registrations.webp", alt: "Registration paperwork" }]} />
         </div>
       </section>
 

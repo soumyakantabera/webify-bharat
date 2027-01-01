@@ -1,71 +1,41 @@
 import type { Metadata } from "next";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
+import { OrderPath } from "@/components/site/OrderPath";
+import { Owns, Section } from "@/components/site/sections";
+import { PageHero } from "@/components/tiles";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { BazaarStrip } from "@/components/collage";
-import { KanbanStrip, MiniGantt, ProcessRoadmap } from "@/components/process";
-import { PageHero, PromiseOrb, SectionHead } from "@/components/tiles";
-import { TailorTape } from "@/components/svg/TailorTape";
 import { pageMetadata } from "@/lib/page-seo";
-import { NEEDS_FROM_YOU, TYPICAL_TIMELINES } from "@/lib/process";
-import { resolveImage } from "@/lib/images";
-import { WA_MSG } from "@/lib/wa";
+import { NEEDS_FROM_YOU, PROCESS_STOPS } from "@/lib/process";
 
 export const metadata: Metadata = pageMetadata("how-we-work");
 
-const STRIP = ["IMG-R01", "/images/snapshots/work.webp", "IMG-R03", "IMG-R04", "IMG-R05"]
-  .map((s) => resolveImage(s)?.src)
-  .filter((s): s is string => Boolean(s));
-
 export default function HowWeWork() {
   return (
-    <Layout cta={{ title: "Stop 1 is one WhatsApp message.", message: WA_MSG.default, webu: "waving" }}>
-      <BreadcrumbLd seoKey={"how-we-work"} />
+    <Layout cta={{ title: "It starts with one WhatsApp message." }}>
+      <BreadcrumbLd seoKey="how-we-work" />
       <PageHero
-        kicker="How we work"
-        tone="marigold"
-        title="Simple from the first hello: one WhatsApp chat, start to launch."
-        sub="We listen first, show you what we've built and map how you work — then build, launch and stay. No tech jargon, no forms to fill."
-        accent={{ phrase: "Chai-pe-charcha", meaning: "it starts with a chat over chai." }}
-        cta={<WhatsAppCTA context="hero" />}
-        visual={<TailorTape />}
+        title="You always know what happens next, and what it costs."
+        sub="We listen first and put the price in writing. Then we build, launch and keep it running."
+        cta={<WhatsAppCTA context="hero" label="Say hello" />}
       />
-
-      <BazaarStrip photos={STRIP} className="process-strip" />
-
-      <section className="section" id="roadmap" aria-labelledby="roadmap-title">
-        <div className="container">
-          <SectionHead kicker="Eleven stops" id="roadmap-title" title="From hello to a system that keeps improving." align="center" />
-          <ProcessRoadmap />
-        </div>
-      </section>
-
-      {TYPICAL_TIMELINES.published ? (
-        <section className="section surface-2" id="timelines" aria-labelledby="timelines-title">
-          <div className="container">
-            <SectionHead kicker="Timelines" id="timelines-title" title="Typical durations by path." />
-            <MiniGantt />
-          </div>
-        </section>
-      ) : null}
-
-      <section className="section surface-2" id="needs" aria-labelledby="needs-title">
-        <div className="container">
-          <SectionHead kicker="What we need from you" id="needs-title" title="A few things from you. We handle the rest." />
-          <KanbanStrip items={NEEDS_FROM_YOU} />
-        </div>
-      </section>
-
-      <section className="section" id="promises" aria-labelledby="promises-title">
-        <div className="container">
-          <SectionHead kicker="Our promises" id="promises-title" title="Three things you can hold us to." align="center" />
-          <div className="orb-row">
-            <PromiseOrb icon="FileText">Scope in writing — before you pay.</PromiseOrb>
-            <PromiseOrb icon="ChatCircleDots">Updates on WhatsApp, as we build.</PromiseOrb>
-            <PromiseOrb icon="Key">Your domain, data and accounts stay yours.</PromiseOrb>
-          </div>
-        </div>
-      </section>
+      <Section id="stops" title="From hello to running every month" side>
+        <ol className="nx-steps nx-stops-light">
+          {PROCESS_STOPS.map((s) => (
+            <li key={s.name}><h3>{s.name}</h3><p>{s.what}</p><p><strong>You get:</strong> {s.get}</p></li>
+          ))}
+        </ol>
+      </Section>
+      <Section id="needs" title="What we need from you" tone="mist" side>
+        <ul className="nx-plain">{NEEDS_FROM_YOU.map((n) => <li key={n}>{n}</li>)}</ul>
+        <p className="nx-after">Missing something? We help you get it ready.</p>
+      </Section>
+      <Section id="path" title="What it does once it's live">
+        <OrderPath />
+      </Section>
+      <Section id="ownership" title="What's yours and what we run" tone="mist" side>
+        <Owns />
+      </Section>
     </Layout>
   );
 }

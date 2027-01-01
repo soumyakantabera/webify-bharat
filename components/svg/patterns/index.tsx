@@ -97,11 +97,11 @@ export function MarigoldGarland({ className, count = 13 }: { className?: string;
   });
   return (
     <svg className={`marigold-garland${className ? ` ${className}` : ""}`} viewBox="0 0 400 64" aria-hidden="true">
-      <path d="M10 10 Q200 78 390 10" fill="none" stroke="#4F8A10" strokeWidth="2" />
+      <path d="M10 10 Q200 78 390 10" fill="none" stroke="#1B6B52" strokeWidth="2" />
       {pts.map((p, i) => (
         <g key={i}>
-          <circle cx={p.x} cy={p.y} r="8" fill={i % 3 === 1 ? "#FFB400" : "#FF6B00"} />
-          <circle cx={p.x} cy={p.y} r="3.2" fill={i % 3 === 1 ? "#FF6B00" : "#FFB400"} />
+          <circle cx={p.x} cy={p.y} r="8" fill={i % 3 === 1 ? "#E2B04A" : "#B5482F"} />
+          <circle cx={p.x} cy={p.y} r="3.2" fill={i % 3 === 1 ? "#B5482F" : "#E2B04A"} />
         </g>
       ))}
     </svg>

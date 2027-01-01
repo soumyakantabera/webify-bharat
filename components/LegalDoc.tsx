@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { glossify } from "@/components/clarity/glossify";
-import { Img } from "@/components/collage";
 import { StickerCard } from "@/components/tiles";
 import { legalUpdated, type LegalDocData } from "@/lib/legal";
 
@@ -24,7 +23,6 @@ export function LegalDoc({ kicker, title, lede, doc }: { kicker: string; title: 
             <p className="hero-sub">{lede}</p>
             <p className="legal-updated">Last updated {legalUpdated}.</p>
           </div>
-          <Img slot="/images/snapshots/legal.webp" mask="rounded" className="legal-photo" width={420} height={300} alt="Documents on a desk" />
         </div>
       </section>
       <section className="section surface-2" aria-label="In short">

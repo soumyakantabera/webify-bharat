@@ -22,12 +22,12 @@ const BLOCK_HEX: Record<string, string> = {
   "--indigo": C.indigo,
   "--haldi": C.haldi,
   "--marigold": C.marigold,
-  "--dusk": "#6A1E8C",
+  "--dusk": "#0F1C3F",
 };
 
 /** RangoliMandala (#1): 8 petals in block colours; draws once on load. */
 export function RangoliMandala({ className }: { className?: string }) {
-  const colours = [C.rani, C.marigold, C.haldi, C.mehendi, C.peacock, C.indigo, "#6A1E8C", C.rani];
+  const colours = [C.rani, C.marigold, C.haldi, C.mehendi, C.peacock, C.indigo, "#0F1C3F", C.rani];
   return (
     <svg viewBox="-100 -100 200 200" className={cls("svg-mandala", className)} aria-hidden="true">
       {colours.map((c, i) => (

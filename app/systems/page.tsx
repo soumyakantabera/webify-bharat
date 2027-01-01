@@ -6,7 +6,6 @@ import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { LogoChip } from "@/components/LogoChip";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { PhotoBento } from "@/components/collage";
 import { GlossaryChip } from "@/components/clarity";
 import { BlockFilterGrid, BlockTile } from "@/components/blocks";
 import { TabbedShowcase } from "@/components/slides/TabbedShowcase";
@@ -20,34 +19,32 @@ import { WA_MSG } from "@/lib/wa";
 
 export const metadata: Metadata = pageMetadata("systems");
 
-const PHOTO_TILES = new Set(["site", "store", "pay", "desk", "team"]);
 const HONEY = ["razorpay", "cashfree", "stripe", "whatsapp", "google-workspace", "microsoft-365", "zoho", "odoo", "tally", "shiprocket", "google-sheets"];
 
 export default function SystemsHub() {
   return (
-    <Layout cta={{ title: "Not sure which blocks you need? That's our job.", message: WA_MSG.default, webu: "thinking" }}>
+    <Layout cta={{ title: "Not sure which blocks you need? That's our job.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"systems"} />
       <PageHero
-        kicker="Systems · the 11 blocks"
+        kicker="What goes inside"
         tone="rani"
-        title="Eleven building blocks. One system where your customers stay yours."
+        title="Start with the parts you need. Add the rest later."
         sub={
           <>
             Your website, store, payments, WhatsApp, a <GlossaryChip term="CRM" /> or <GlossaryChip term="ERP" />, staff portals and more — start with what you need today, add the rest later, all in one system. {BLOCK_REPEAT_LINE}
           </>
         }
         cta={<WhatsAppCTA context="hero" />}
-        visual={<PhotoBento cells={["site", "store", "pay", "desk", "team"].map((s) => ({ slot: getBlock(s)!.photo, alt: getBlock(s)!.becomes, href: `/systems/${s}`, label: getBlock(s)!.name }))} />}
       />
 
       <section className="section" id="blocks" aria-labelledby="blocks-title">
         <div className="container">
-          <SectionHead kicker="The blocks" id="blocks-title" title="Eleven blocks. Each one built for you." />
+          <SectionHead id="blocks-title" title="Every part we can build" />
           <BlockFilterGrid
             label="Filter blocks"
             filters={BLOCK_FILTERS}
             items={[
-              ...blocks.map((b) => ({ id: b.slug, filter: b.filter, node: <BlockTile block={b} photo={PHOTO_TILES.has(b.slug)} /> })),
+              ...blocks.map((b) => ({ id: b.slug, filter: b.filter, node: <BlockTile block={b} /> })),
               {
                 id: "integrations",
                 filter: "always",

@@ -1,7 +1,6 @@
 import { Arw } from "@/components/Glyph";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { Img } from "@/components/collage";
 import { ChatFlow, ConnectHub, FilingStamp, InvoiceFan } from "@/components/svg/flows";
 import { MoneyPath } from "@/components/svg/MoneyPath";
 import { MockScreen, OwnerDashboard, PipelineBoard, SearchResultMock, WorkspaceMock } from "@/components/svg/mocks";
@@ -14,11 +13,10 @@ export { BlockFilterGrid } from "./BlockFilterGrid";
 export { RentOwnStepper } from "./RentOwnStepper";
 
 /** BlockTile (content-plan §6.6): icon, name, "Built for you to…", two tailoring chips. */
-export function BlockTile({ block, photo = false, headingLevel = "h3" }: { block: Block; photo?: boolean; headingLevel?: "h2" | "h3" }) {
+export function BlockTile({ block, headingLevel = "h3" }: { block: Block; headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
   return (
-    <Link href={`/systems/${block.slug}`} className={`block-tile${photo ? " has-photo" : ""}`} style={{ ["--accent" as string]: `var(${block.colour})` }}>
-      {photo ? <Img slot={block.photo} mask="none" className="block-tile-photo" width={600} height={400} decorative /> : null}
+    <Link href={`/systems/${block.slug}`} className="block-tile" style={{ ["--accent" as string]: `var(${block.colour})` }}>
       <span className="block-tile-icon">
         <Icon name={block.icon} size={28} />
       </span>

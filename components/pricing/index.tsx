@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { glossify } from "@/components/clarity/glossify";
 import { Icon } from "@/components/Icon";
-import { Img } from "@/components/collage";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { quoteStage } from "@/lib/estimator";
 import { featureRows, limitRows, stages, type FeatureCell, type FeatureGroup, type LimitValue, type Stage } from "@/lib/offers";
@@ -17,8 +16,7 @@ export function StageCard({ stage }: { stage: Stage }) {
   const monthly = stage.monthly.replace(/^from\s+/, "");
   return (
     <article className={`stage-card${stage.popular ? " is-popular" : ""}`} id={`stage-${stage.slug}`}>
-      {stage.popular ? <span className="ribbon-badge">Most chosen</span> : null}
-      <Img slot={stage.photo} mask="none" className="tier-strip" width={600} height={150} decorative />
+      {stage.popular ? <span className="ribbon-badge">Suggested start</span> : null}
       <div className="tier-body">
         <h3>
           <Icon name={stage.icon} size={20} className="stage-ic" /> <Link href={`/pricing/${stage.slug}`}>{stage.name}</Link>

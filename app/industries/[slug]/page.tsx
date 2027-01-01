@@ -4,11 +4,11 @@ import { glossify } from "@/components/clarity/glossify";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Layout from "@/components/Layout";
+import { TradeView } from "@/components/site/Trades";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { LogoChip } from "@/components/LogoChip";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { ArchWindows, Img } from "@/components/collage";
 import { RentOwnStepper } from "@/components/blocks";
 import { DaySlide } from "@/components/industries";
 import { PrototypeTeaser } from "@/components/prototypes/PrototypeTeaser";
@@ -45,10 +45,9 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   const own = publishedPrototypes.filter((p) => p.industry === ind.prototype);
   const protos = own.length ? own : publishedPrototypes.filter((p) => p.industry === "any");
   const accent = { ["--accent" as string]: `var(${ind.colour})` };
-  const polaroids = [ind.photo2, ind.photo3].filter(Boolean) as string[];
 
   return (
-    <Layout cta={{ title: `Tell us how your ${ind.place} runs. We'll build around it.`, message, label: `Talk about my ${ind.place}`, webu: "pointing" }}>
+    <Layout cta={{ title: `Tell us how your ${ind.place} runs. We'll build around it.`, message, label: `Talk about my ${ind.place}` }}>
       <BreadcrumbLd seoKey={`industry:${slug}`} />
       <div className="industry-page" style={accent}>
         <PageHero
@@ -56,19 +55,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           title={`Built around how ${ind.howNoun} actually works.`}
           sub={ind.sub}
           cta={<WhatsAppCTA message={message} context="hero" label={`Talk about my ${ind.place}`} />}
-          visual={
-            <div className="ind-hero-art">
-              <ArchWindows slots={[ind.photo]} priority />
-              <div className="ind-polaroids">
-                {polaroids.map((p, i) => (
-                  <figure key={p} className={`ind-polaroid ind-polaroid-${i + 1}`}>
-                    <span className="washi washi-l" aria-hidden="true" />
-                    <Img slot={p} mask="none" width={360} height={300} />
-                  </figure>
-                ))}
-              </div>
-            </div>
-          }
+          visual={ind.slug === "real-estate" ? undefined : <TradeView slug={ind.slug} />}
         />
 
         <section className="section surface-2" id="day" aria-labelledby="day-title">
@@ -170,7 +157,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
         <section className="section surface-2" id="prototype" aria-labelledby="proto-title">
           <div className="container">
-            <SectionHead kicker="Prototype Room" id="proto-title" title={own.length ? `We've already built for ${ind.label}.` : "Start from something that already works."} sub="Concept views only. Ask on WhatsApp and we'll walk you through it — then rebuild it around you." />
+            <SectionHead kicker="Prototype Room" id="proto-title" title="Start from a prototype, not a blank page." sub="Concept views only. Ask on WhatsApp and we'll walk you through it — then rebuild it around you." />
             <div className="proto-row">
               {protos.map((p) => (
                 <PrototypeTeaser key={p.slug} proto={p} />
@@ -184,7 +171,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
 
         <section className="section" id="faq" aria-labelledby="faq-title">
           <div className="container narrow">
-            <SectionHead kicker="Poochho — ask us" id="faq-title" title={`${ind.name}: questions, answered.`} />
+            <SectionHead kicker="Questions" id="faq-title" title={`${ind.name}: questions, answered.`} />
             <FaqList items={ind.faqs.map((f, i) => ({ key: `${ind.slug}-${i}`, q: f.q, a: f.a, category: "custom" as const }))} />
           </div>
         </section>

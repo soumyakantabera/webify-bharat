@@ -131,7 +131,7 @@ export function ConnectHub({ tools = ["Tally", "Zoho", "Google Sheets", "Shiproc
         <Icon name="SquaresFour" size={24} weight="bold" />
       </g>
       <Label x={cx} y={cy + 6} size={12} anchor="middle" fill="#fff">Your system</Label>
-      <Label x={cx} y={cy + 23} size={11} weight={600} anchor="middle" fill="#D3CDEA">{EXAMPLE.traders.name}</Label>
+      <Label x={cx} y={cy + 23} size={11} weight={600} anchor="middle" fill="#C9D5EC">{EXAMPLE.traders.name}</Label>
       </SvgLink>
     </svg>
   );

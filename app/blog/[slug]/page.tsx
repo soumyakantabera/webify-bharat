@@ -57,7 +57,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   };
 
   return (
-    <Layout cta={{ title: "Have a question about this? Ask us on WhatsApp.", message, label: "Ask about this", webu: "thinking" }}>
+    <Layout cta={{ title: "Have a question about this? Ask us on WhatsApp.", message, label: "Ask about this" }}>
       <ReadingProgress />
       <LdScript data={article} />
       <BreadcrumbLd seoKey={`blog:${post.slug}`} />

@@ -1,8 +1,7 @@
-import { Webu } from "@/components/Webu";
 
 /**
  * Placeholder for an image slot that has no source yet (content-plan §16.3).
- * A tinted block with Webu building and the slot id in `data-img`.
+ * A tinted block with the slot id in `data-img`.
  */
 export function ImageSlot({ id, tint = "indigo", ratio, className }: { id: string; tint?: string; ratio?: string; className?: string }) {
   return (
@@ -12,7 +11,6 @@ export function ImageSlot({ id, tint = "indigo", ratio, className }: { id: strin
       style={ratio ? { aspectRatio: ratio.replace(":", " / ") } : undefined}
       aria-hidden="true"
     >
-      <Webu state="building" size={56} />
     </span>
   );
 }

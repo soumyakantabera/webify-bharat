@@ -5,9 +5,7 @@ import Layout from "@/components/Layout";
 import { Icon } from "@/components/Icon";
 import { FilingMark } from "@/components/FilingMark";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { ArchWindows } from "@/components/collage";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { FilingStamp } from "@/components/svg/flows";
 import { FeeDonut } from "@/components/viz/FeeDonut";
 import { PageHero, SectionHead } from "@/components/tiles";
 import { getStage } from "@/lib/offers";
@@ -52,19 +50,13 @@ function FilingTile({ item }: { item: Registration }) {
 
 export default function RegistrationsPage() {
   return (
-    <Layout cta={{ title: "Not sure which filing you need? Ask us.", message: ASK, label: "Ask which filing I need", webu: "pointing" }}>
+    <Layout cta={{ title: "Not sure which filing you need? Ask us.", message: ASK, label: "Ask which filing I need" }}>
       <BreadcrumbLd seoKey="registrations" />
       <PageHero
         kicker="Registrations · Webify File"
         title="GST, Udyam, IEC — filed for you."
         sub="Our fee and the government fee shown separately. Government fees are paid in your name."
         cta={<WhatsAppCTA message={ASK} context="hero" label="Ask which filing I need" />}
-        visual={
-          <div className="reg-hero-art">
-            <ArchWindows slots={["/images/snapshots/registrations.webp", "IMG-B07"]} priority />
-            <FilingStamp className="reg-hero-stamp" />
-          </div>
-        }
         tone="indigo"
       />
 

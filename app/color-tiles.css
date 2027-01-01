@@ -185,7 +185,7 @@
 }
 .control-card.own .control-kicker { color: var(--saffron); }
 
-.badge { background: #ffe1d2; color: #c2410c; }
+.badge { background: #ffe1d2; color: #8F3722; }
 .badge-hot { background: var(--rose); color: #fff; }
 .price-card.popular .badge { background: var(--leaf); color: #fff; }
 
@@ -217,5 +217,5 @@
   object-fit: contain;
   margin: 0 0 12px;
   background: #fff;
-  border-radius: 16px;
+  border-radius: var(--radius);
 }

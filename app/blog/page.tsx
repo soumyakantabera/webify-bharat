@@ -7,7 +7,6 @@ import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { EmptyState } from "@/components/EmptyState";
 import { BlogCard } from "@/components/blog";
 import { BlogSearch } from "@/components/blog/BlogSearch";
-import { Img } from "@/components/collage";
 import { PageHero, SectionHead } from "@/components/tiles";
 import { blogCategories } from "@/lib/blog-categories";
 import { pageMetadata } from "@/lib/page-seo";
@@ -23,14 +22,13 @@ export default function BlogPage() {
   const series = [...new Set(publishedPosts.map((p) => p.series).filter(Boolean))] as string[];
 
   return (
-    <Layout cta={{ title: "Got a question a guide didn't answer? Ask us.", message: WA_MSG.default, webu: "thinking" }}>
+    <Layout cta={{ title: "Got a question a guide didn't answer? Ask us.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"blog"} />
       <PageHero
         kicker="Blog"
         title="Practical guides for Indian business owners."
         sub="Plain-language guides on getting found, getting paid, WhatsApp, GST and running your business on one system. No jargon, no invented numbers."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" variant="ghost" label="Ask us a question" />}
-        visual={<Img slot="/images/snapshots/blog.webp" mask="arch" width={600} height={800} priority alt="Notebook and study material on a desk" />}
         tone="indigo"
       />
 

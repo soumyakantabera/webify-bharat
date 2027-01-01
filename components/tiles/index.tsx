@@ -2,7 +2,6 @@ import { Arw } from "@/components/Glyph";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { Img } from "@/components/collage";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { getPillar } from "@/lib/pillars";
 import type { Path } from "@/lib/paths";
@@ -13,12 +12,11 @@ import { glossify } from "@/components/clarity/glossify";
 
 export { FlipCard } from "./FlipCard";
 
-/** Section heading: kicker, H2, optional sub and Hinglish accent (§6.3). */
+/** Section heading: kicker, H2, optional sub. */
 export function SectionHead({
   kicker,
   title,
   sub,
-  accent,
   align = "left",
   id,
   children,
@@ -26,7 +24,6 @@ export function SectionHead({
   kicker?: string;
   title: ReactNode;
   sub?: ReactNode;
-  accent?: { phrase: string; meaning: string };
   align?: "left" | "center";
   id?: string;
   children?: ReactNode;
@@ -35,11 +32,6 @@ export function SectionHead({
     <div className={`sec-head${align === "center" ? " is-center" : ""}`}>
       {kicker ? <p className="kicker">{glossify(kicker)}</p> : null}
       <h2 id={id}>{glossify(title)}</h2>
-      {accent ? (
-        <p className="hinglish accent-line">
-          {accent.phrase} <span>— {accent.meaning}</span>
-        </p>
-      ) : null}
       {sub ? <p className="sec-sub">{glossify(sub)}</p> : null}
       {children}
     </div>
@@ -51,7 +43,6 @@ export function PathCard({ path, headingLevel = "h3" }: { path: Path; headingLev
   const H = headingLevel;
   return (
     <article className="path-card" style={{ ["--accent" as string]: `var(${path.colour})` }}>
-      <Img slot={path.photo} mask="none" className="path-card-photo" width={600} height={340} />
       <div className="path-card-body">
         <span className="path-card-icon">
           <Icon name={path.icon} size={26} />
@@ -99,12 +90,11 @@ export function StickerCard({ icon, title, children, tone = "rani" }: { icon?: s
 }
 
 /** TierTicket (§6.6): monthly price large, setup small, key limits, CTA. */
-export function TierTicket({ stage, photo = true }: { stage: Stage; photo?: boolean }) {
+export function TierTicket({ stage }: { stage: Stage }) {
   const gst = gstNote();
   return (
     <article className={`tier-ticket${stage.popular ? " is-popular" : ""}`}>
-      {stage.popular ? <span className="ribbon-badge">Most chosen</span> : null}
-      {photo ? <Img slot={stage.photo} mask="none" className="tier-strip" width={600} height={150} decorative /> : null}
+      {stage.popular ? <span className="ribbon-badge">Suggested start</span> : null}
       <div className="tier-body">
         <h3>
           <Icon name={stage.icon} size={20} className="stage-ic" /> {stage.name}
@@ -157,37 +147,30 @@ export function PageHero({
   kicker,
   title,
   sub,
-  accent,
   cta,
   visual,
   chips,
   tone = "rani",
 }: {
-  kicker: string;
+  kicker?: string;
   title: ReactNode;
   sub: ReactNode;
-  accent?: { phrase: string; meaning: string };
   cta: ReactNode;
-  visual: ReactNode;
+  visual?: ReactNode;
   chips?: ReactNode;
   tone?: string;
 }) {
   return (
     <section className={`page-hero-v2 tone-${tone}`} id="hero" aria-labelledby="page-title">
-      <div className="container phv-grid">
+      <div className={`container phv-grid${visual ? "" : " is-solo"}`}>
         <div className="phv-copy">
-          <p className="kicker">{kicker}</p>
-          <h1 id="page-title">{glossify(title)}</h1>
-          {accent ? (
-            <p className="hinglish accent-line">
-              {accent.phrase} <span>— {accent.meaning}</span>
-            </p>
-          ) : null}
+          {kicker ? <p className="kicker">{kicker}</p> : null}
+          <h1 id="page-title">{title}</h1>
           <p className="hero-sub">{glossify(sub)}</p>
           <div className="hero-actions">{cta}</div>
           {chips}
         </div>
-        <div className="phv-visual">{visual}</div>
+        {visual ? <div className="phv-visual">{visual}</div> : null}
       </div>
     </section>
   );

@@ -1,7 +1,6 @@
 import { Arw } from "@/components/Glyph";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { Img } from "@/components/collage";
 import { getBlock } from "@/lib/blocks";
 import type { DayMoment, IndustryPage } from "@/lib/industries";
 
@@ -10,7 +9,6 @@ export function IndustryTile({ ind, headingLevel = "h3" }: { ind: IndustryPage; 
   const H = headingLevel;
   return (
     <Link href={`/industries/${ind.slug}`} className="industry-tile" style={{ ["--accent" as string]: `var(${ind.colour})` }}>
-      <Img slot={ind.photo} mask="none" className="industry-tile-photo" width={600} height={380} crop={ind.tileCrop?.crop} zoom={ind.tileCrop?.zoom} />
       <span className="industry-tile-band" aria-hidden="true" />
       <span className="industry-tile-body">
         <span className="industry-tile-icon">

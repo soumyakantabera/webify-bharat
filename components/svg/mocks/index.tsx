@@ -47,13 +47,13 @@ export function AiAnswerMock({ question = "Which clinic near me takes WhatsApp b
       <circle cx="34" cy="92" r="14" fill={C.indigoT} />
       <path d="M34 82l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5Z" fill={C.indigo} />
       <rect x="56" y="78" width="288" height="152" rx="14" fill={C.indigoT} />
-      <Bar x={70} y={94} w={210} fill="#D3CDEA" />
+      <Bar x={70} y={94} w={210} fill="#C9D5EC" />
       <Label x={70} y={124} size={11} fill={C.ink2} weight={600}>A good option is</Label>
       <rect x="166" y="111" width="104" height="20" rx="6" fill="#fff" stroke={C.indigo} />
       <Label x={218} y={125} size={11} anchor="middle" fill={C.indigo}>{EXAMPLE.clinic.name}</Label>
-      <Bar x={70} y={142} w={250} fill="#D3CDEA" />
-      <Bar x={70} y={156} w={220} fill="#D3CDEA" />
-      <Bar x={70} y={170} w={160} fill="#D3CDEA" />
+      <Bar x={70} y={142} w={250} fill="#C9D5EC" />
+      <Bar x={70} y={156} w={220} fill="#C9D5EC" />
+      <Bar x={70} y={170} w={160} fill="#C9D5EC" />
       <rect x="70" y="190" width="96" height="22" rx="11" fill="#fff" />
       <Label x={118} y={205} size={9} anchor="middle" fill={C.ink2}>{EXAMPLE.clinic.domain}</Label>
     </svg>
@@ -64,7 +64,7 @@ export function AiAnswerMock({ question = "Which clinic near me takes WhatsApp b
 export function OwnerDashboard({ className }: { className?: string }) {
   const kpis = [
     { label: "Enquiries this week", value: "42", tint: C.raniT, ink: C.rani },
-    { label: "Collected", value: "₹1.8L", tint: C.peacockT, ink: "#007373" },
+    { label: "Collected", value: "₹1.8L", tint: C.peacockT, ink: "#1B6B52" },
     { label: "Stuck orders", value: "3", tint: C.haldiT, ink: "#8A5A00" },
   ];
   return (
@@ -175,7 +175,7 @@ export function WorkspaceMock({ className }: { className?: string }) {
       <rect x="20" y="40" width="190" height="130" rx="14" fill="#fff" stroke={C.ink} strokeWidth="2" />
       <path d="M22 46l93 70 93-70" fill="none" stroke={C.ink} strokeWidth="2" />
       <rect x="40" y="140" width="110" height="18" rx="9" fill={C.marigoldT} />
-      <Label x={95} y={153} size={9} anchor="middle" fill="#B34A00">hello@{EXAMPLE.traders.domain}</Label>
+      <Label x={95} y={153} size={9} anchor="middle" fill="#8F3722">hello@{EXAMPLE.traders.domain}</Label>
       <path d="M150 90h50l12 14h88v96H150Z" fill={C.haldiT} stroke={C.ink} strokeWidth="2" />
       <path d="M150 116h150" stroke={C.ink} strokeWidth="2" />
       {[0, 1, 2].map((i) => (

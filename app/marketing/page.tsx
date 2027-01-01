@@ -5,7 +5,6 @@ import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { Img, PhotoUiLayer } from "@/components/collage";
 import { GlossaryChip } from "@/components/clarity";
 import { FaqList } from "@/components/FaqList";
 import { PageHero, SectionHead } from "@/components/tiles";
@@ -18,15 +17,15 @@ import { WA_MSG } from "@/lib/wa";
 export const metadata: Metadata = pageMetadata("marketing");
 
 const LOOK = [
-  { icon: "MagnifyingGlass", title: "Google search", text: "People search for what you sell, and for your name.", photo: "IMG-P02", href: "/marketing/seo" },
-  { icon: "MapPin", title: "Maps", text: "“Near me” searches show the map before anything else.", photo: "IMG-I-RET-1", href: "/marketing/local" },
-  { icon: "DeviceMobile", title: "Instagram & Facebook", text: "Where people browse, compare and ask friends.", photo: "IMG-B04", href: "/marketing/ads" },
-  { icon: "Sparkle", title: "AI assistants", text: "More customers now ask ChatGPT-style tools to recommend a business.", photo: "IMG-H03", href: "/marketing/ai-visibility" },
+  { icon: "MagnifyingGlass", title: "Google search", text: "People search for what you sell, and for your name.", href: "/marketing/seo" },
+  { icon: "MapPin", title: "Maps", text: "“Near me” searches show the map before anything else.", href: "/marketing/local" },
+  { icon: "DeviceMobile", title: "Instagram & Facebook", text: "Where people browse, compare and ask friends.", href: "/marketing/ads" },
+  { icon: "Sparkle", title: "AI assistants", text: "More customers now ask ChatGPT-style tools to recommend a business.", href: "/marketing/ai-visibility" },
 ];
 
 export default function MarketingHub() {
   return (
-    <Layout cta={{ title: "Tell us where you want to be found.", message: WA_MSG.marketing, label: "Help me get found", webu: "pointing" }}>
+    <Layout cta={{ title: "Tell us where you want to be found.", message: WA_MSG.marketing, label: "Help me get found" }}>
       <BreadcrumbLd seoKey={"marketing"} />
       <PageHero
         kicker="Marketing · Webify Reach"
@@ -35,9 +34,7 @@ export default function MarketingHub() {
         sub="Get found, then keep them: every enquiry lands on your WhatsApp and in your own customer list — not a directory's."
         cta={<WhatsAppCTA message={WA_MSG.marketing} context="hero" label="Help me get found" />}
         visual={
-          <PhotoUiLayer slot="IMG-B01" priority stickers={[{ text: "New enquiry from Maps" }]}>
-            <div className="sig-art"><SearchResultMock /></div>
-          </PhotoUiLayer>
+          <div className="nx-mock"><SearchResultMock /></div>
         }
       />
 
@@ -47,7 +44,6 @@ export default function MarketingHub() {
           <div className="look-grid">
             {LOOK.map((l) => (
               <Link key={l.title} href={l.href} className="look-tile link-card">
-                <Img slot={l.photo} mask="none" className="look-photo" crop="50% 80%" width={500} height={320} decorative />
                 <div>
                   <h3><Icon name={l.icon} size={20} /> {l.title}</h3>
                   <p>{l.text}</p>
@@ -135,7 +131,7 @@ export default function MarketingHub() {
 
       <section className="section surface-2" id="faq" aria-labelledby="faq-title">
         <div className="container narrow">
-          <SectionHead kicker="Poochho — ask us" id="faq-title" title="Marketing questions, answered." />
+          <SectionHead kicker="Questions" id="faq-title" title="Marketing questions, answered." />
           <FaqList items={REACH_HUB_FAQS.map((f) => ({ ...f, category: "process" as const }))} />
         </div>
       </section>

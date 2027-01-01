@@ -4,10 +4,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Layout from "@/components/Layout";
 import { Icon } from "@/components/Icon";
-import { FilingMark } from "@/components/FilingMark";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { FilingStamp } from "@/components/svg/flows";
 import { FeeDonut } from "@/components/viz/FeeDonut";
 import { PageHero, SectionHead } from "@/components/tiles";
 import { getStage } from "@/lib/offers";
@@ -34,19 +32,13 @@ export default async function RegistrationPage({ params }: { params: Promise<{ s
   const hasFees = item.ourFee !== "Quoted";
 
   return (
-    <Layout cta={{ title: `Ready to file ${item.short}? Send us a message.`, message, label, webu: "pointing" }}>
+    <Layout cta={{ title: `Ready to file ${item.short}? Send us a message.`, message, label }}>
       <BreadcrumbLd seoKey={`registration:${item.slug}`} />
       <PageHero
         kicker="Registration"
         title={`${item.name}, filed for you.`}
         sub={item.forWhom}
         cta={<WhatsAppCTA message={message} context="hero" label={label} />}
-        visual={
-          <div className="reg-detail-art">
-            <FilingMark slug={item.slug} mark={item.mark} size={96} />
-            <FilingStamp portal={item.portal} className="reg-detail-stamp" />
-          </div>
-        }
         chips={
           <dl className="reg-fee-strip">
             <div>

@@ -3,12 +3,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Layout from "@/components/Layout";
+import { IndiaDotMap } from "@/components/svg/IndiaDotMap";
 import { BreadcrumbLd, LdScript, SITE_URL } from "@/components/SeoLd";
 import { LogoChip } from "@/components/LogoChip";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { ArchWindows } from "@/components/collage";
 import { RentOwnStepper } from "@/components/blocks";
-import { CitySkyline } from "@/components/cities/CitySkyline";
 import { CityTile } from "@/components/cities/CityTile";
 import { FaqList } from "@/components/FaqList";
 import { WhatsAppChatMock } from "@/components/svg/mocks";
@@ -72,7 +71,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
   ];
 
   return (
-    <Layout cta={{ title: greet ? `${city.greeting}! Let's talk about your business.` : `Let's talk about your ${city.name} business.`, message, label: `I'm in ${city.name}`, webu: "waving" }}>
+    <Layout cta={{ title: greet ? `${city.greeting}! Let's talk about your business.` : `Let's talk about your ${city.name} business.`, message, label: `I'm in ${city.name}` }}>
       <BreadcrumbLd seoKey={`city:${slug}`} />
       <LdScript
         data={{
@@ -95,10 +94,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
         cta={<WhatsAppCTA message={message} context="hero" label={`I'm in ${city.name}`} />}
         chips={greet ? <p className="greet-caption">“{city.greeting}” — hello in {city.greetingLang}</p> : null}
         visual={
-          <div className="city-hero-art">
-            <ArchWindows slots={[zone.banner]} tone="indigo" priority />
-            <CitySkyline className="city-hero-skyline" />
-          </div>
+          <div className="nx-mock"><IndiaDotMap active={city.slug} linkDots={false} /></div>
         }
         tone="indigo"
       />
@@ -106,7 +102,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
 
       <section className="section surface-2" id="industries" aria-labelledby="ind-title">
         <div className="container">
-          <SectionHead kicker={`${city.state}`} id="ind-title" title={`Local industries going digital in ${city.name}.`} sub="A few of the trades we hear from most — we build for any business." />
+          <SectionHead kicker={`${city.state}`} id="ind-title" title={`Local industries going digital in ${city.name}.`} sub="Common trades here. We build for any business." />
           <div className="sticker-grid is-three">
             {city.industries.map((name, i) => (
               <StickerCard key={name} icon={industryIcon(name)} title={name} tone={TONES[i % TONES.length]} />
@@ -186,7 +182,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
 
       <section className="section surface-2" id="faq" aria-labelledby="faq-title">
         <div className="container narrow">
-          <SectionHead kicker="Poochho — ask us" id="faq-title" title={`${city.name}: questions, answered.`} />
+          <SectionHead kicker="Questions" id="faq-title" title={`${city.name}: questions, answered.`} />
           <FaqList items={faqs.map((f, i) => ({ key: `${city.slug}-${i}`, q: f.q, a: f.a, category: "custom" as const }))} />
         </div>
       </section>

@@ -15,7 +15,7 @@ a.industry-tile:focus-visible { outline: 3px solid var(--haldi); outline-offset:
 .industry-tile-photo img { width: 100%; height: 100%; object-fit: cover; }
 .industry-tile-band { height: 6px; background: var(--accent); }
 .industry-tile-body { display: flex; flex-direction: column; gap: 8px; padding: 18px 18px 20px; flex: 1; }
-.industry-tile-icon { width: 44px; height: 44px; margin-top: -40px; border-radius: 14px; display: grid; place-items: center; background: #fff; color: var(--accent); box-shadow: none; position: relative; }
+.industry-tile-icon { width: 44px; height: 44px; margin-top: -40px; border-radius: var(--radius); display: grid; place-items: center; background: #fff; color: var(--accent); box-shadow: none; position: relative; }
 .industry-tile-name { margin: 0; font: 700 20px/1.2 var(--font-display); }
 .industry-tile-line { font-size: 14.5px; color: var(--ink-2); line-height: 1.45; }
 .industry-tile-stack { font-size: 13px; font-weight: 700; color: color-mix(in srgb, var(--accent) 70%, var(--ink)); }
@@ -38,7 +38,7 @@ a.industry-tile:focus-visible { outline: 3px solid var(--haldi); outline-offset:
 .day-slide { height: 100%; display: flex; flex-direction: column; gap: 14px; padding: 26px; border-radius: var(--radius-lg); background: #fff; color: var(--ink); border-top: 6px solid var(--accent); }
 .day-time { margin: 0; font-size: 30px; font-weight: 700; color: var(--accent); }
 .day-scene { margin: 0; font: 600 19px/1.45 var(--font-display); }
-.day-block { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 8px 14px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, #fff); color: var(--ink); font-weight: 800; font-size: 14px; text-decoration: none; }
+.day-block { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 8px 14px; border-radius: var(--radius-pill); background: color-mix(in srgb, var(--accent) 14%, #fff); color: var(--ink); font-weight: 800; font-size: 14px; text-decoration: none; }
 .day-block:hover { background: color-mix(in srgb, var(--accent) 24%, #fff); }
 
 .pain-mark { display: block; padding: 18px 16px 0; font: 700 64px/0.8 var(--font-display); color: var(--accent, var(--rani)); }
@@ -49,7 +49,7 @@ a.industry-tile:focus-visible { outline: 3px solid var(--haldi); outline-offset:
 .ind-stack { display: grid; gap: 28px; align-items: center; }
 @media (min-width: 900px) { .ind-stack { grid-template-columns: 1fr 1fr; } }
 .ind-stack-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.ind-stack-links a { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.45; }
+.ind-stack-links a { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14.5px; line-height: 1.45; }
 .ind-stack-links a:hover { border-color: var(--accent, var(--indigo)); }
 .ind-stack-links svg { flex-shrink: 0; margin-top: 2px; color: var(--accent, var(--indigo)); }
 
@@ -74,14 +74,14 @@ a.industry-tile:focus-visible { outline: 3px solid var(--haldi); outline-offset:
 .city-map .india-map { width: 100%; height: auto; display: block; }
 .india-map a.is-dim { opacity: 0.18; }
 .india-map a { transition: opacity 0.2s ease; }
-.city-preview { margin: 10px auto 0; max-width: 440px; min-height: 48px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; justify-content: center; padding: 12px 16px; border-radius: 14px; background: #fff; border: 1px solid var(--line); font-size: 14.5px; color: var(--ink-2); }
+.city-preview { margin: 10px auto 0; max-width: 440px; min-height: 48px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; justify-content: center; padding: 12px 16px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); font-size: 14.5px; color: var(--ink-2); }
 .city-preview strong { font: 700 17px var(--font-display); color: var(--ink); }
 .city-banner { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 3 / 1; margin-bottom: 12px; }
 .city-banner .wb-img, .city-banner img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .city-count { margin: 0 0 10px; font-size: 13.5px; font-weight: 700; color: var(--ink-2); }
 .city-grid { display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 .city-grid.is-three { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
-.city-tile { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 14px 14px 12px; border-radius: 14px; background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: transform 0.2s ease, border-color 0.2s ease; }
+.city-tile { display: flex; flex-direction: column; gap: 2px; height: 100%; padding: 14px 14px 12px; border-radius: var(--radius); background: #fff; border: 1px solid var(--line); color: var(--ink); text-decoration: none; transition: transform 0.2s ease, border-color 0.2s ease; }
 .city-tile:hover { transform: translateY(-2px); border-color: var(--indigo); }
 .city-tile:focus-visible { outline: 3px solid var(--haldi); outline-offset: 2px; }
 .city-greet { font: italic 700 14px var(--font-display); color: var(--rani-ink); }
@@ -94,11 +94,11 @@ a.industry-tile:focus-visible { outline: 3px solid var(--haldi); outline-offset:
 .city-hero-art { position: relative; max-width: 420px; margin-inline: auto; padding-bottom: 20px; }
 .city-hero-art .arch-windows { max-width: 300px; margin-inline: auto; }
 .city-hero-skyline { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: auto; }
-.city-skyline .sky-sun { fill: #ffb400; opacity: 0.9; }
+.city-skyline .sky-sun { fill: #E2B04A; opacity: 0.9; }
 .city-skyline .sky-back { fill: #b9b0e0; }
-.city-skyline .sky-front { fill: #2b1e6b; }
-.city-skyline .sky-windows { fill: #ffb400; }
-.city-skyline .sky-ground { fill: #2b1e6b; }
+.city-skyline .sky-front { fill: #0F1C3F; }
+.city-skyline .sky-windows { fill: #E2B04A; }
+.city-skyline .sky-ground { fill: #0F1C3F; }
 
 /* ---------- Prototype Room ---------- */
 .proto-hero { position: relative; overflow: hidden; padding: 56px 0 72px; background: var(--indigo); color: #fff; }

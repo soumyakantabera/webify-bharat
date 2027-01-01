@@ -94,7 +94,7 @@
 .hero-shot-chips li {
   margin: 0;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: #e7f5f1;
   color: #0b5d56;
   font-family: var(--font-display);

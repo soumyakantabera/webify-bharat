@@ -17,6 +17,7 @@ export const FAQ_CATEGORIES: { id: FaqCategory; label: string; tone: string }[] 
 ];
 
 export const CORE_FAQS: CoreFaq[] = [
+  { key: "clients", category: "custom", q: "Have you done this for other businesses?", a: "We're new, so you won't find client stories here yet. Try the samples on our prototypes page, then ask us for a walkthrough closer to your trade before you decide." },
   { key: "templates", category: "custom", q: "Do you use templates?", a: "No. Every design and build is made for your business." },
   { key: "examples", category: "custom", q: "Can I see examples first?", a: "Yes. Message us on WhatsApp and we'll walk you through prototypes close to your business." },
   { key: "own", category: "ownership", q: "What do I own?", a: "Your domain, brand, content, data and business accounts (payment gateway, WhatsApp number, Google/Microsoft/Zoho). The software code stays with us — we deploy, host and maintain it for you, which is why a monthly plan applies." },

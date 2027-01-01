@@ -48,12 +48,12 @@ function Gst({ id }: { id: string }) {
 function Udyam({ id }: { id: string }) {
   return (
     <svg viewBox="0 0 64 64" width="100%" height="100%">
-      <defs>{plate(id, "#ffb15a", "#c2410c")}</defs>
+      <defs>{plate(id, "#ffb15a", "#8F3722")}</defs>
       <rect width="64" height="64" rx="18" fill={`url(#${id})`} />
       <path d="M12 42V30l20-12 20 12v12H12z" fill="#fff" />
-      <rect x="28" y="32" width="8" height="10" rx="1.2" fill="#c2410c" />
-      <rect x="18" y="30" width="6" height="5" rx="1" fill="#c2410c" />
-      <rect x="40" y="30" width="6" height="5" rx="1" fill="#c2410c" />
+      <rect x="28" y="32" width="8" height="10" rx="1.2" fill="#8F3722" />
+      <rect x="18" y="30" width="6" height="5" rx="1" fill="#8F3722" />
+      <rect x="40" y="30" width="6" height="5" rx="1" fill="#8F3722" />
     </svg>
   );
 }

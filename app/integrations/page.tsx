@@ -6,10 +6,10 @@ import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { LogoChip } from "@/components/LogoChip";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { Img, PhotoUiLayer } from "@/components/collage";
 import { GlossaryChip } from "@/components/clarity";
+import { OrderPath } from "@/components/site/OrderPath";
 import { PageHero, SectionHead } from "@/components/tiles";
-import { AccessLayers, FiveRoutes, WhiteLabelSwap } from "@/components/svg/positioning";
+import { AccessLayers, WhiteLabelSwap } from "@/components/svg/positioning";
 import { BUILD_ROUTES, WHITE_LABEL_LINE } from "@/lib/build-routes";
 import { getLogo, type Logo } from "@/lib/logos";
 import { pageMetadata } from "@/lib/page-seo";
@@ -28,24 +28,28 @@ const BY_JOB: { job: string; icon: string; ids: string[]; extra?: string[] }[] =
 
 export default function Integrations() {
   return (
-    <Layout cta={{ title: "Tell us what you use today.", message: waTool("Zoho / Tally / Odoo / Google / Microsoft"), label: "Ask about my tools", webu: "pointing" }}>
+    <Layout cta={{ title: "Tell us what you use today.", message: waTool("Zoho / Tally / Odoo / Google / Microsoft"), label: "Ask about my tools" }}>
       <BreadcrumbLd seoKey={"integrations"} />
       <PageHero
         kicker="Integrations"
         title="Keep Tally, Zoho or Google. We join them into one system."
         sub="No starting over: we connect what you already use — Zoho, Odoo, Tally, Google Workspace, Microsoft 365 — or build only for you."
         cta={<WhatsAppCTA message={waTool("Zoho / Tally / Odoo / Google / Microsoft")} context="hero" label="Ask about my tools" />}
-        visual={<PhotoUiLayer slot="IMG-N01" priority stickers={[{ text: "Tally and Zoho synced" }, { text: "Order → invoice → books" }]} />}
       />
+
+      <section className="section" id="path" aria-labelledby="path-title">
+        <div className="container">
+          <SectionHead id="path-title" title="One order, from WhatsApp to your Tally" />
+          <OrderPath />
+        </div>
+      </section>
 
       <section className="burst burst-peacock" id="five-ways" aria-labelledby="five-title">
         <div className="container">
           <SectionHead id="five-title" title="Five ways we build — one system at the end." sub="The route changes where we start, and the setup cost. Not who it's for." align="center" />
-          <div className="routes-card"><FiveRoutes /></div>
           <div className="route-grid">
             {BUILD_ROUTES.map((r) => (
               <Link key={r.slug} href={r.href} className="route-tile link-card">
-                <Img slot={r.photo} mask="none" className="route-thumb" width={400} height={200} decorative />
                 <div className="route-body">
                   <span className="route-icon"><Icon name={r.icon} size={22} /></span>
                   <h3>{r.name}</h3>

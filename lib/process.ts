@@ -12,7 +12,7 @@ export type ProcessStop = {
 
 export const PROCESS_STOPS: ProcessStop[] = [
   { name: "Hello on WhatsApp", what: "You message us.", get: "A real person replies.", colour: "--wa", icon: "ChatCircleDots", photo: "IMG-R01" },
-  { name: "Chai-pe-charcha", what: "A free discovery chat or call.", get: "Clarity on the real problem.", colour: "--rani", icon: "custom:chai" },
+  { name: "First chat", what: "A free discovery chat or call.", get: "Clarity on the real problem.", colour: "--rani", icon: "ChatCircleDots" },
   { name: "Prototype walkthrough", what: "We show prototypes close to your business.", get: "See before you commit.", colour: "--indigo", icon: "Flask", photo: "IMG-R03" },
   { name: "Measure", what: "We map your workflow.", get: "A one-page workflow map.", colour: "--haldi", icon: "Ruler", photo: "IMG-B09" },
   { name: "Scope & price", what: "Blocks, timeline, setup and monthly price.", get: "A written scope on WhatsApp.", colour: "--marigold", icon: "FileText" },

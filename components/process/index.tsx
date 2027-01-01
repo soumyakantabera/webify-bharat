@@ -1,5 +1,4 @@
 import { Icon } from "@/components/Icon";
-import { Img } from "@/components/collage";
 import { PROCESS_STOPS, TYPICAL_TIMELINES, type ProcessStop } from "@/lib/process";
 
 /**
@@ -22,7 +21,6 @@ export function ProcessRoadmap({ stops = PROCESS_STOPS }: { stops?: ProcessStop[
             <p className="roadmap-get">
               <strong>You get:</strong> {s.get}
             </p>
-            {s.photo ? <Img slot={s.photo} mask="circle" className="roadmap-thumb" width={120} height={120} decorative /> : null}
           </div>
         </li>
       ))}

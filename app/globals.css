@@ -1,35 +1,38 @@
 :root {
-  /* ---- Rangoli Pro (content-plan §6.2) ---- */
+  /* ---- Navy theme: five colours ----
+     navy (ground), blue (action), green (paid, done), ochre (waiting), brick (cost, loss).
+     The accent names below are kept from the previous theme so every page picks up the palette. */
+  --navy: #0F1C3F; --blue: #1F45C9; --green: #1B6B52; --ochre: #B87A12; --brick: #B5482F; --periwinkle: #9DB4FF;
   /* Base (professional canvas) */
-  --surface: #FBFAF7;
-  --surface-2: #F4F1EA;
+  --surface: #FFFFFF;
+  --surface-2: #F3F5F9;
   --card: #FFFFFF;
-  --ink: #1B1030;
-  --ink-2: #4A4458;
-  --muted: #6F6A7A;
-  --line: #E7E2DA;
+  --ink: #0E1628;
+  --ink-2: #46536A;
+  --muted: #5A667C;
+  --line: #D3DAE6;
 
   /* Rangoli accents */
-  --rani: #E6007E;
-  --haldi: #FFB400;
-  --peacock: #00A6A6;
-  --indigo: #2B1E6B;
-  --marigold: #FF6B00;
-  --mehendi: #4F8A10;
-  --blush: #FFF0F6;
+  --rani: #1F45C9;
+  --haldi: #E2B04A;
+  --peacock: #1B6B52;
+  --indigo: #0F1C3F;
+  --marigold: #B5482F;
+  --mehendi: #1B6B52;
+  --blush: #EEF2FC;
   --wa: #25D366;
-  --dusk: #6A1E8C;
+  --dusk: #0F1C3F;
 
   /* Text-safe accent shades (≥4.5:1 on white) for small text and icons */
-  --rani-ink: #B8005F;
-  --peacock-ink: #007373;
-  --marigold-ink: #B34A00;
-  --mehendi-ink: #3D6B0C;
+  --rani-ink: #1F45C9;
+  --peacock-ink: #1B6B52;
+  --marigold-ink: #8F3722;
+  --mehendi-ink: #1B6B52;
 
   /* Tints for tile backgrounds */
-  --rani-tint: #FDE6F2;  --haldi-tint: #FFF4D6;  --peacock-tint: #DDF5F5;
-  --indigo-tint: #ECE9F6; --marigold-tint: #FFEBDD; --mehendi-tint: #E9F2DE;
-  --dusk-tint: #F1E6F6;
+  --rani-tint: #E8EDFB;  --haldi-tint: #FBF3E0;  --peacock-tint: #E4F0EB;
+  --indigo-tint: #E9ECF4; --marigold-tint: #F7EAE6; --mehendi-tint: #E4F0EB;
+  --dusk-tint: #E9ECF4;
 
   /* Paths */
   --path-organise: var(--rani);
@@ -37,19 +40,19 @@
   --path-grow: var(--mehendi);
 
   /* Gradients (burst sections only) */
-  --g-holi: linear-gradient(120deg, #E6007E 0%, #FF6B00 55%, #FFB400 100%);
-  --g-peacock: linear-gradient(135deg, #00A6A6 0%, #2B1E6B 100%);
-  --g-mehendi: linear-gradient(135deg, #4F8A10 0%, #00A6A6 100%);
-  --g-dusk: linear-gradient(135deg, #2B1E6B 0%, #E6007E 100%);
+  --g-holi: linear-gradient(#1F45C9, #1F45C9);
+  --g-peacock: linear-gradient(#1B6B52, #1B6B52);
+  --g-mehendi: linear-gradient(#1B6B52, #1B6B52);
+  --g-dusk: linear-gradient(#0F1C3F, #0F1C3F);
 
   /* Shape */
-  --radius-sm: 12px; --radius: 20px; --radius-lg: 28px;
+  --radius-sm: 3px; --radius: 4px; --radius-lg: 6px; --radius-pill: 4px;
   --shadow-soft: none;
   --shadow-sticker: none;
 
   /* Type (repo fonts) */
-  --font-display: var(--font-baloo), Arial, Helvetica, sans-serif;
-  --font-body: var(--font-manrope), Arial, Helvetica, sans-serif;
+  --font-display: var(--font-archivo-rupee), var(--font-archivo), Arial, Helvetica, sans-serif;
+  --font-body: var(--font-plex-rupee), var(--font-plex), Arial, Helvetica, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
   /* Layout */
@@ -62,7 +65,7 @@
      Pro palette so every page picks up the new look. Remove each alias once
      no page uses it (Phases 2–5). */
   --teal: var(--peacock-ink);
-  --teal-dark: #005A5A;
+  --teal-dark: #124A39;
   --papaya: var(--marigold);
   --gold: var(--haldi);
   --mint: var(--peacock-tint);
@@ -101,7 +104,7 @@ img {
   border-radius: 6px;
 }
 .btn:focus-visible {
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
 }
 button:not(:disabled),
 [role="button"]:not(:disabled) {
@@ -202,7 +205,7 @@ button:not(:disabled),
   align-items: center;
   justify-content: center;
   gap: 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 13px 21px;
   font-size: 14px;
   font-weight: 800;
@@ -303,7 +306,7 @@ h2 span {
   gap: 18px;
 }
 .control-card {
-  border-radius: 28px;
+  border-radius: var(--radius);
   padding: 28px 28px 22px;
   border: 1px solid var(--line);
 }
@@ -462,7 +465,7 @@ h2 span {
 .trust-item {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius);
   padding: 10px 14px 10px 10px;
   display: flex;
   gap: 10px;
@@ -635,13 +638,13 @@ h2 span {
   text-align: center;
   min-width: 0;
   padding: 12px 10px 14px;
-  border-radius: 20px;
+  border-radius: var(--radius);
 }
 .pv-num {
   width: 28px;
   height: 28px;
   margin: 0 auto 2px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   display: grid;
   place-items: center;
   color: #fff;
@@ -703,7 +706,7 @@ h2 span {
 .step-num {
   width: 42px;
   height: 42px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--teal);
   color: white;
   display: grid;
@@ -775,7 +778,7 @@ h2 span {
   background: #fff;
   border: 1px solid var(--line);
   padding: 16px;
-  border-radius: 18px;
+  border-radius: var(--radius);
   font-weight: 800;
   font-size: 14px;
   display: flex;
@@ -815,7 +818,7 @@ h2 span {
 .cta-band .image-wrap img {
   width: 100%;
   height: auto;
-  border-radius: 20px;
+  border-radius: var(--radius);
   object-fit: cover;
 }
 .page-hero {
@@ -859,7 +862,7 @@ h2 span {
   height: auto;
   object-fit: contain;
   margin: 0;
-  border-radius: 24px;
+  border-radius: var(--radius);
 }
 .feature-grid {
   display: grid;
@@ -869,7 +872,7 @@ h2 span {
 .feature {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--radius);
   padding: 24px;
 }
 .feature .icon {
@@ -877,7 +880,7 @@ h2 span {
   height: 42px;
   background: var(--mint);
   color: var(--teal);
-  border-radius: 14px;
+  border-radius: var(--radius);
   display: grid;
   place-items: center;
   font-weight: 900;
@@ -896,7 +899,7 @@ h2 span {
 .price-card {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 28px;
+  border-radius: var(--radius);
   padding: 30px;
   position: relative;
   display: flex;
@@ -911,7 +914,7 @@ h2 span {
   background: var(--mint);
   color: var(--teal);
   padding: 7px 10px;
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   font-size: 11px;
   font-weight: 900;
   text-transform: uppercase;
@@ -966,7 +969,7 @@ h2 span {
 .blog-card {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--radius);
   overflow: hidden;
 }
 .blog-card img {
@@ -994,14 +997,14 @@ h2 span {
   gap: 14px;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 28px;
+  border-radius: var(--radius);
   padding: 28px;
 }
 .input {
   width: 100%;
   padding: 15px 16px;
   border: 1px solid #d9e1de;
-  border-radius: 15px;
+  border-radius: var(--radius);
   background: #fff;
   font: inherit;
   font-size: 16px;
@@ -1019,7 +1022,7 @@ textarea.input {
   padding: 16px;
   background: #fff7e1;
   border: 1px solid #f5df98;
-  border-radius: 16px;
+  border-radius: var(--radius);
   font-size: 13px;
   color: #6a5824;
 }
@@ -1114,7 +1117,7 @@ textarea.input {
 .biz > div {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius);
   padding: 14px 16px;
 }
 .biz-wide {
@@ -1182,7 +1185,7 @@ textarea.input {
   border: 0;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: var(--radius);
   padding: 0;
   font-family: inherit;
   place-items: center;
@@ -1218,7 +1221,7 @@ textarea.input {
 .photo-card {
   position: relative;
   min-height: 330px;
-  border-radius: 28px;
+  border-radius: var(--radius);
   overflow: hidden;
   background: #17221f;
   box-shadow: none;
@@ -1252,7 +1255,7 @@ textarea.input {
   display: inline-flex;
   background: rgba(0, 115, 115, 0.92);
   padding: 6px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 0.1em;
@@ -1311,7 +1314,7 @@ textarea.input {
 .system-pair > div {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 26px;
+  border-radius: var(--radius);
   overflow: hidden;
 }
 .system-pair img {
@@ -1355,7 +1358,7 @@ textarea.input {
 .story-photo-card {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 28px;
+  border-radius: var(--radius);
   overflow: hidden;
   box-shadow: none;
 }
@@ -1378,7 +1381,7 @@ textarea.input {
 .contact-story {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 28px;
+  border-radius: var(--radius);
   overflow: hidden;
   box-shadow: none;
 }
@@ -1402,7 +1405,7 @@ textarea.input {
 .cta-real-photo {
   height: 100%;
   min-height: 260px;
-  border-radius: 28px;
+  border-radius: var(--radius);
   overflow: hidden;
 }
 .cta-photo img,
@@ -1430,7 +1433,7 @@ textarea.input {
 .faq-item {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 20px;
+  border-radius: var(--radius);
   padding: 0;
 }
 .faq-item summary {
@@ -1513,7 +1516,7 @@ textarea.input {
   .drawer-icon {
     width: 36px;
     height: 36px;
-    border-radius: 10px;
+    border-radius: var(--radius);
     background: var(--mint);
     color: var(--teal);
     display: grid;
@@ -1667,7 +1670,7 @@ textarea.input {
     min-height: 52px;
     padding: 12px 14px 12px 12px;
     font-size: 13px;
-    border-radius: 16px;
+    border-radius: var(--radius);
     gap: 10px;
   }
   .section {
@@ -1708,7 +1711,7 @@ textarea.input {
   }
   .cta-band {
     padding: 28px 24px;
-    border-radius: 24px;
+    border-radius: var(--radius);
     margin: 16px 0 40px;
   }
   .footer {
@@ -1765,7 +1768,7 @@ textarea.input {
   }
   .control-card {
     padding: 24px 20px 20px;
-    border-radius: 24px;
+    border-radius: var(--radius);
   }
   .control-card h3 {
     font-size: 24px;
@@ -1784,7 +1787,7 @@ textarea.input {
   }
   .form {
     padding: 24px;
-    border-radius: 24px;
+    border-radius: var(--radius);
   }
   .price-card {
     padding: 26px 22px;
@@ -1813,7 +1816,7 @@ textarea.input {
   max-width: none;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--radius);
   padding: 28px 28px 20px;
 }
 .article-block h2 {
@@ -1843,7 +1846,7 @@ textarea.input {
 .article-block li {
   padding: 10px 14px;
   background: var(--mint);
-  border-radius: 12px;
+  border-radius: var(--radius);
   font-size: 14px;
   font-weight: 700;
   color: var(--ink);
@@ -1854,7 +1857,7 @@ textarea.input {
   margin: 8px auto 0;
   padding: 16px 20px;
   background: var(--mint);
-  border-radius: 16px;
+  border-radius: var(--radius);
   font-size: 16px;
   font-weight: 700;
   line-height: 1.55;
@@ -1876,7 +1879,7 @@ textarea.input {
 .key-facts > div {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius);
   padding: 16px 18px;
 }
 .key-facts dt {

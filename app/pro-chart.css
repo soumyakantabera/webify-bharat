@@ -1,7 +1,7 @@
 .pro-chart {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--radius);
   padding: 18px 18px 14px;
   box-shadow: none;
 }
@@ -36,7 +36,7 @@
   gap: 6px;
   border: 1px solid var(--line);
   background: #fff;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 6px 10px;
   font: inherit;
   font-size: 12px;
@@ -47,7 +47,7 @@
 .pro-legend button i {
   width: 8px;
   height: 8px;
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   background: #d5ddd9;
 }
 .pro-legend button.is-on.rent {
@@ -96,7 +96,7 @@
   gap: 3px;
   margin-top: 8px;
   padding: 10px 12px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--ink);
   color: #fff;
 }
@@ -111,7 +111,7 @@
   display: inline-block;
   width: 7px;
   height: 7px;
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   margin-right: 4px;
 }
 .pro-tip i.rent { background: var(--papaya); }

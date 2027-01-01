@@ -7,7 +7,6 @@ import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { PhotoUiLayer } from "@/components/collage";
 import { BlockTile, Honeycomb } from "@/components/blocks";
 import { GlossaryChip } from "@/components/clarity";
 import { FaqList } from "@/components/FaqList";
@@ -53,7 +52,7 @@ export default async function ReachPage({ params }: { params: Promise<{ slug: st
   const term = GLOSS_TERM[r.slug];
   const others = reachServices.filter((o) => o.slug !== r.slug);
   return (
-    <Layout cta={{ title: r.promise, message: r.waMessage, webu: "pointing" }}>
+    <Layout cta={{ title: r.promise, message: r.waMessage }}>
       <BreadcrumbLd seoKey={`reach:${slug}`} />
       <PageHero
         kicker={r.name}
@@ -66,9 +65,7 @@ export default async function ReachPage({ params }: { params: Promise<{ slug: st
         }
         cta={<WhatsAppCTA message={r.waMessage} context="hero" label={`Talk about ${r.short}`} />}
         visual={
-          <PhotoUiLayer slot={r.photo} priority stickers={[]}>
-            <div className="sig-art"><Mock slug={r.slug} /></div>
-          </PhotoUiLayer>
+          <div className="nx-mock"><Mock slug={r.slug} /></div>
         }
       />
 
@@ -134,7 +131,7 @@ export default async function ReachPage({ params }: { params: Promise<{ slug: st
 
       <section className="section" id="faq" aria-labelledby="faq-title">
         <div className="container narrow">
-          <SectionHead kicker="Poochho — ask us" id="faq-title" title={`${r.short}: questions, answered.`} />
+          <SectionHead kicker="Questions" id="faq-title" title={`${r.short}: questions, answered.`} />
           <FaqList items={r.faqs.map((f, i) => ({ key: `${r.slug}-${i}`, q: f.q, a: f.a, category: "process" as const }))} />
         </div>
       </section>

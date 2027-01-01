@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { glossify } from "@/components/clarity/glossify";
 import Layout from "@/components/Layout";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { Webu } from "@/components/Webu";
 import { FaqExplorer } from "@/components/faq/FaqExplorer";
 import { BreadcrumbLd, LdScript } from "@/components/SeoLd";
 import { PageHero } from "@/components/tiles";
@@ -16,7 +15,7 @@ const ASK = "Hi! I have a question that isn't on your FAQ.";
 
 export default function FaqPage() {
   return (
-    <Layout cta={{ title: "Didn't find your answer? Ask us directly.", message: ASK, webu: "thinking" }}>
+    <Layout cta={{ title: "Didn't find your answer? Ask us directly.", message: ASK }}>
       <BreadcrumbLd seoKey="faq" />
       <LdScript
         data={{
@@ -26,11 +25,10 @@ export default function FaqPage() {
         }}
       />
       <PageHero
-        kicker="Poochho — ask us"
+        kicker="Questions"
         title="Questions, answered."
         sub="Straight answers on custom work, pricing, what you own, registrations and support. Search, or pick a topic."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" variant="ghost" label="Ask on WhatsApp" />}
-        visual={<Webu state="thinking" size={220} className="faq-webu" />}
       />
       <section className="section surface-2" id="questions" aria-label="Questions">
         <div className="container narrow">

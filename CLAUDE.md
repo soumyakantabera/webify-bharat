@@ -1,13 +1,18 @@
 # Project rules
-- Source of truth: content-plan.md. Follow §0 instructions and §1 decisions exactly.
+- Source of truth for copy, prices and business decisions: content-plan.md. Its design sections (§6 theme, §6.12 mascot, §7–8 header/footer, §17 brand assets) are replaced by the "Navy theme" rules below.
 - Never invent numbers, stats, testimonials or client names. Placeholders stay hidden (published:false).
-- Use existing images in /public/images only (photo-only mode, §17.2a). No new raster images, no illustration scenes for now.
+- Navy theme, five colours with fixed jobs: navy (ground), blue (action, main series), green (paid, done), ochre (waiting, second series), brick (cost, loss). White and mist sections between. Tokens are in `app/globals.css`; `app/theme.css` loads last. Square corners (4px), hairline rules, no gradients.
+- Graphics are working views or charts that carry information (see `components/site/Trades.tsx`, `CostChart.tsx`, `OrderPath.tsx`). Text stays HTML so it is readable on phones. No decorative illustration.
+- Lead with four services (`lib/services.ts`): website, online orders and payments, business system, marketing. Prices come from `lib/offers.ts`.
+- New pages are built from `components/site/*` and `nx-*` classes. Older pages still use the previous markup and should move over.
+- No mascot, no Hinglish lines, no staged photos on new pages. Show working prototypes (`components/site/Prototypes.tsx`) and label sample data as sample.
 - Every CTA uses waLink() with the page-specific message (§4.2). Messages live in `lib/wa.ts`.
-- Fonts: Baloo Da 2 (display) / Manrope / JetBrains Mono (already in app/fonts.ts).
-- No drop shadows (box-shadow, drop-shadow, text-shadow) — flat surfaces with hairline borders; `app/flat.css` loads last. Use icons (`<Icon>`, `<Arw>`) instead of text symbols or emoji.
+- Fonts: Archivo (headings) / IBM Plex Sans (text) / JetBrains Mono (older pages only), in `app/fonts.ts`. ₹ comes from small companion files.
+- No drop shadows (box-shadow, drop-shadow, text-shadow) — flat surfaces with hairline borders. Use icons (`<Icon>`, `<Arw>`) instead of text symbols or emoji.
 - Diagrams and sample screens use example business names from `lib/examples.ts`, never "YOUR SHOP".
 - Run `npm run build` and `npm run lint` before finishing any task. Fix all errors.
 - Commit at the end of each phase with message "Phase N: <summary>".
 - The site is hosted only on GitHub Pages: `npm run build` always writes a static export to `out/` under the `/webify-bharat` base path (no Vercel). Redirects are static stub pages (see `lib/redirects.ts`); always wrap public-file paths in `asset()`; absolute URLs come from `SITE_URL` in `lib/site-url.ts`.
+- The off-site kit (`public/brand/kit/`) still shows the old logo and needs regenerating.
 - Brand assets are generated, not hand-edited: `python3 scripts/brand/build_logos.py` (needs `pip install fonttools brotli`) then `node scripts/brand/rasterize_icons.mjs`. The off-site kit (`public/brand/kit/`) is `python3 scripts/brand/build_kit.py` then `node scripts/brand/rasterize_kit.mjs`. Review everything on `/brand`.
 - SVG text must not rely on `var()` in attributes; give the root `<svg>` the `wb-svg` class so CSS sets the fonts.

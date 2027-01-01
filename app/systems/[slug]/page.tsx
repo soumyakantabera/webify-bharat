@@ -7,8 +7,7 @@ import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { Img, PhotoUiLayer } from "@/components/collage";
-import { BlockSignature, BlockTile, blockPricingNote, businessPhoto, Honeycomb, RentOwnStepper } from "@/components/blocks";
+import { BlockSignature, BlockTile, blockPricingNote, Honeycomb, RentOwnStepper } from "@/components/blocks";
 import { FaqList } from "@/components/FaqList";
 import { FlipCard, PageHero, SectionHead } from "@/components/tiles";
 import { blocks, getBlock } from "@/lib/blocks";
@@ -59,7 +58,7 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
   };
 
   return (
-    <Layout cta={{ title: `Tell us how you work. We'll tailor ${block.name} around it.`, message: block.waMessage, webu: "pointing" }}>
+    <Layout cta={{ title: `Tell us how you work. We'll tailor ${block.name} around it.`, message: block.waMessage }}>
       <BreadcrumbLd seoKey={`block:${slug}`} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <PageHero
@@ -72,11 +71,7 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
         }
         cta={<WhatsAppCTA message={block.waMessage} context="hero" label={`Talk about ${block.name}`} />}
         visual={
-          <PhotoUiLayer slot={block.photo} priority stickers={[{ text: STICKER[block.slug] }]}>
-            <div className="sig-art">
-              <BlockSignature slug={block.slug} />
-            </div>
-          </PhotoUiLayer>
+          <div className="nx-mock"><BlockSignature slug={block.slug} /></div>
         }
       />
 
@@ -85,7 +80,6 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
           <SectionHead kicker="Tailored for" id="tailored-title" title={`${block.short}, built differently for every business.`} sub="Flip a card to see how we'd shape it." />
           <div className="flip-grid">
             {block.tailoredFor.map((t) => {
-              const photo = businessPhoto(t.business);
               return (
                 <FlipCard
                   key={t.business}
@@ -94,7 +88,6 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
                   flipLabel="How we'd build it"
                   front={
                     <>
-                      {photo ? <Img slot={photo} mask="none" className="flip-photo" crop="50% 85%" width={400} height={260} decorative /> : null}
                       <span className="flip-title">
                         <Icon name={block.icon} size={22} /> {t.business}
                       </span>
@@ -153,7 +146,7 @@ export default async function BlockPage({ params }: { params: Promise<{ slug: st
 
       <section className="section surface-2" id="faq" aria-labelledby="faq-title">
         <div className="container narrow">
-          <SectionHead kicker="Poochho — ask us" id="faq-title" title={`${block.name}: questions, answered.`} />
+          <SectionHead kicker="Questions" id="faq-title" title={`${block.name}: questions, answered.`} />
           <FaqList items={block.faqs.map((f, i) => ({ key: `${block.slug}-${i}`, q: f.q, a: f.a, category: "custom" as const }))} />
         </div>
       </section>

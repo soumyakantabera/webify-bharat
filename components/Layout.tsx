@@ -16,7 +16,7 @@ async function waQr() {
     type: "svg",
     margin: 1,
     errorCorrectionLevel: "M",
-    color: { dark: "#1B1030", light: "#ffffff" },
+    color: { dark: "#0E1628", light: "#ffffff" },
   });
   return qrCache;
 }

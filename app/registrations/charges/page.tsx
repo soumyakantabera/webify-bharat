@@ -22,7 +22,7 @@ const ROWS: [string, string, string][] = [
 
 export default function ChargesPage() {
   return (
-    <Layout cta={{ title: "Want a full list for your case? Ask us.", message: "Hi! Can you list every charge for my registration?", webu: "thinking" }}>
+    <Layout cta={{ title: "Want a full list for your case? Ask us.", message: "Hi! Can you list every charge for my registration?" }}>
       <BreadcrumbLd seoKey="registrations-charges" />
       <section className="section" aria-labelledby="page-title">
         <div className="container">

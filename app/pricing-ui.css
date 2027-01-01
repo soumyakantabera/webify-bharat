@@ -18,7 +18,7 @@
 .price-card {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 28px;
+  border-radius: var(--radius);
   padding: 28px 26px 24px;
   position: relative;
   display: flex;
@@ -68,7 +68,7 @@
 .price-icon {
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--mint);
   color: var(--teal);
   display: grid;
@@ -110,7 +110,7 @@
   background: var(--mint);
   color: var(--teal);
   padding: 6px 10px;
-  border-radius: 99px;
+  border-radius: var(--radius-pill);
   font-size: 11px;
   font-weight: 900;
   text-transform: uppercase;
@@ -278,7 +278,7 @@
 
   .price-card {
     padding: 22px 18px 20px;
-    border-radius: 22px;
+    border-radius: var(--radius);
   }
 
   .price-card h2 {
@@ -293,7 +293,7 @@
   .price-icon {
     width: 40px;
     height: 40px;
-    border-radius: 12px;
+    border-radius: var(--radius);
   }
 
   .badge-row-spacer {
@@ -400,7 +400,7 @@
 .mark {
   display: block;
   flex-shrink: 0;
-  border-radius: 16px;
+  border-radius: var(--radius);
   overflow: hidden;
   line-height: 0;
   box-shadow: none;
@@ -483,7 +483,7 @@
   text-transform: uppercase;
 }
 .pair-page header p { color: #0d6b45; }
-.pair-shop header p { color: #c2410c; }
+.pair-shop header p { color: #8F3722; }
 .pair-card h3 {
   margin: 4px 0 0;
   font-size: clamp(32px, 3vw, 44px);
@@ -510,7 +510,7 @@
   gap: 12px;
   min-height: 52px;
   padding: 8px 12px 8px 8px;
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: #f7f8f7;
   font-size: 15px;
   font-weight: 750;
@@ -525,7 +525,7 @@
 .tile {
   width: 40px;
   height: 40px;
-  border-radius: 13px;
+  border-radius: var(--radius);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -537,7 +537,7 @@
 }
 .tile-mango {
   background: #fff1e6;
-  color: #c2410c;
+  color: #8F3722;
   box-shadow: none;
 }
 .pair-orb {

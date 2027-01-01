@@ -18,10 +18,10 @@ export function FeeDonut({ slugs = ["gst", "udyam", "iec"] }: { slugs?: string[]
   return (
     <div className="fee-donut">
       <svg viewBox="0 0 200 200" className="wb-svg fee-donut-svg" role="img" aria-label={`Our fee ₹${ours.toLocaleString("en-IN")}, government fees ₹${govt.toLocaleString("en-IN")}`}>
-        <circle cx="100" cy="100" r={r} fill="none" stroke="#2B1E6B" strokeWidth="28" />
-        <circle cx="100" cy="100" r={r} fill="none" stroke="#FFB400" strokeWidth="28" strokeDasharray={`${Math.max(govtLen, 3)} ${c}`} transform="rotate(-90 100 100)" />
-        <text x="100" y="96" textAnchor="middle" fontSize="12" fill="#4A4458">Filings shown</text>
-        <text x="100" y="116" textAnchor="middle" fontSize={items.length > 2 ? 11 : 15} fontWeight="700" fill="#1B1030">{items.map((i) => i.short).join(" · ")}</text>
+        <circle cx="100" cy="100" r={r} fill="none" stroke="#0F1C3F" strokeWidth="28" />
+        <circle cx="100" cy="100" r={r} fill="none" stroke="#E2B04A" strokeWidth="28" strokeDasharray={`${Math.max(govtLen, 3)} ${c}`} transform="rotate(-90 100 100)" />
+        <text x="100" y="96" textAnchor="middle" fontSize="12" fill="#46536A">Filings shown</text>
+        <text x="100" y="116" textAnchor="middle" fontSize={items.length > 2 ? 11 : 15} fontWeight="700" fill="#0E1628">{items.map((i) => i.short).join(" · ")}</text>
       </svg>
       <dl className="fee-legend">
         <div>

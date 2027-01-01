@@ -7,7 +7,6 @@ import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { Img } from "@/components/collage";
 import { RedirectStub, redirectMetadata } from "@/components/RedirectStub";
 import { PageHero, SectionHead } from "@/components/tiles";
 import { addons, featureRows, getStage, limitRows, stages } from "@/lib/offers";
@@ -52,7 +51,7 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
   const monthly = stage.monthly.replace(/^from\s+/, "");
 
   return (
-    <Layout cta={{ title: `Interested in ${stage.name}? We'll scope it for you.`, message: waTier(stage.name), label: "Get my quote", webu: "pointing" }}>
+    <Layout cta={{ title: `Interested in ${stage.name}? We'll scope it for you.`, message: waTier(stage.name), label: "Get my quote" }}>
       <BreadcrumbLd seoKey={`stage:${slug}`} />
       <PageHero
         kicker={`Pricing · ${stage.name}`}
@@ -67,7 +66,6 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
           </>
         }
         cta={<WhatsAppCTA message={waTier(stage.name)} context="hero" label="Get my quote" />}
-        visual={<Img slot={stage.photo} mask="arch" priority width={700} height={800} className="stage-hero-photo" />}
       />
 
       <section className="section" id="included" aria-labelledby="inc-title">
@@ -107,7 +105,7 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
       {stage.slug !== "custom" ? (
         <section className="section surface-2" id="addons" aria-labelledby="addons-title">
           <div className="container">
-            <SectionHead kicker="Popular add-ons" id="addons-title" title={`Add-ons that work with ${stage.name}.`} />
+            <SectionHead id="addons-title" title={`Add-ons that work with ${stage.name}.`} />
             <ul className="addon-chips">
               {popular.map((a) => (
                 <li key={a.slug}>
@@ -121,8 +119,7 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
       ) : null}
 
       <section className="section" id="next" aria-labelledby="next-title">
-        <div className="container split">
-          <Img slot={stage.slug === "custom" ? "IMG-B09" : "IMG-B11"} mask="rounded" width={800} height={600} />
+        <div className="container">
           <div>
             {next ? (
               <>

@@ -24,10 +24,11 @@ import "./pillars.css";
 import "./places.css";
 import "./rest.css";
 import "./flat.css";
-import { baloo, jetbrains, manrope } from "./fonts";
+import "./theme.css";
+import { fontVariables } from "./fonts";
 
 export const viewport: Viewport = {
-  themeColor: "#2B1E6B",
+  themeColor: "#0E1628",
   width: "device-width",
   initialScale: 1,
 };
@@ -49,8 +50,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${baloo.variable} ${manrope.variable} ${jetbrains.variable}`}>
-      <body className={manrope.className}>
+    <html lang="en" className={fontVariables}>
+      <body>
         {children}
       </body>
     </html>

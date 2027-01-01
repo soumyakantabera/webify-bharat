@@ -3,43 +3,16 @@
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { IconWhatsApp } from "@/components/icons";
-import { Webu } from "@/components/Webu";
 import { pathFromUrl, track } from "@/lib/analytics";
-
-const GULAL = ["#E6007E", "#FF6B00", "#FFB400", "#00A6A6", "#4F8A10", "#2B1E6B"];
-
-function reducedMotion() {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 function desktopPointer() {
   return window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 1024px)").matches;
 }
 
-function gulalBurst(x: number, y: number) {
-  if (reducedMotion()) return;
-  const layer = document.createElement("div");
-  layer.className = "gulal-layer";
-  layer.setAttribute("aria-hidden", "true");
-  for (let i = 0; i < 24; i++) {
-    const p = document.createElement("span");
-    const angle = (Math.PI * 2 * i) / 24 + Math.random() * 0.3;
-    const dist = 40 + Math.random() * 50;
-    p.style.left = `${x}px`;
-    p.style.top = `${y}px`;
-    p.style.background = GULAL[i % GULAL.length];
-    p.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
-    p.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
-    layer.appendChild(p);
-  }
-  document.body.appendChild(layer);
-  window.setTimeout(() => layer.remove(), 760);
-}
-
 /**
  * Site-wide WhatsApp behaviour (content-plan §4.1, §6.8, §13):
  * - `wa_click {page, section, path}` for every wa.me link
- * - gulal burst + "Opening WhatsApp…" toast on primary CTAs
+ * - "Opening WhatsApp…" toast on primary CTAs
  * - desktop QR popover on hover of primary CTAs
  * - desktop float bubble after 30% scroll, hidden while an in-page primary CTA is in view
  */
@@ -64,7 +37,6 @@ export function WaEnhancer({ qrSvg, href }: { qrSvg: string; href: string }) {
       track("wa_click", { page: window.location.pathname, section, path: a.dataset.waPath || pathFromUrl(window.location.pathname) });
       if (section.startsWith("prototype-")) track("prototype_request", { slug: section.slice("prototype-".length) });
       if (a.classList.contains("wa-cta--primary") || a.classList.contains("wa-cta--dock")) {
-        gulalBurst(e.clientX || a.getBoundingClientRect().left + 20, e.clientY || a.getBoundingClientRect().top + 10);
         setToast(true);
         window.clearTimeout(toastTimer.current);
         toastTimer.current = window.setTimeout(() => setToast(false), 2600);
@@ -157,7 +129,6 @@ export function WaEnhancer({ qrSvg, href }: { qrSvg: string; href: string }) {
       <div className="wa-toast-region" aria-live="polite">
         {toast ? (
           <div className="wa-toast">
-            <Webu state="celebrating" size={40} />
             <span>Opening WhatsApp…</span>
           </div>
         ) : null}

@@ -31,7 +31,7 @@
 .offer-meter {
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--radius);
   padding: 22px;
 }
 .offer-meter h3 {
@@ -56,7 +56,7 @@
 }
 .meter-fill {
   height: 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   transform-origin: left center;
   animation: meter-grow 0.9s var(--ease-out) both;
 }
@@ -86,7 +86,7 @@
   border-spacing: 0;
   background: #fff;
   border: 1px solid var(--line);
-  border-radius: 24px;
+  border-radius: var(--radius);
   overflow: hidden;
 }
 .offer-matrix th,
@@ -139,7 +139,7 @@
   min-height: 44px;
   border: 1px solid var(--line);
   background: #fff;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 8px 10px;
   font-size: 13px;
   font-weight: 800;
@@ -175,7 +175,7 @@
 .ix-legend button {
   border: 1px solid var(--line);
   background: #fff;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 6px 10px;
   font: inherit;
   font-size: 12px;
@@ -185,7 +185,7 @@
 }
 .ix-legend button.is-on.rent {
   background: #fff1ea;
-  color: #c2410c;
+  color: #8F3722;
   border-color: #ffd0c2;
 }
 .ix-legend button.is-on.own {
@@ -206,7 +206,7 @@
   text-align: left;
   border: 1px solid transparent;
   background: var(--surface);
-  border-radius: 14px;
+  border-radius: var(--radius);
   padding: 10px 12px;
   font: inherit;
   color: inherit;
@@ -233,7 +233,7 @@
   justify-content: flex-end;
   min-width: 36px;
   height: 18px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: #fff;
   font-size: 11px;
   font-weight: 800;
@@ -280,7 +280,7 @@
 }
 .reg-prices div {
   background: #f6f8f7;
-  border-radius: 16px;
+  border-radius: var(--radius);
   padding: 12px 14px;
 }
 .reg-prices span,
@@ -312,7 +312,7 @@
   grid-template-columns: 1.1fr 1fr 1fr 1.4fr;
   gap: 12px;
   background: #fff;
-  border-radius: 16px;
+  border-radius: var(--radius);
   padding: 14px 16px;
   box-shadow: none;
   font-size: 14px;
@@ -343,7 +343,7 @@
 }
 .stack-grid article {
   background: #fff;
-  border-radius: 18px;
+  border-radius: var(--radius);
   padding: 16px 18px;
   box-shadow: none;
 }
@@ -378,7 +378,7 @@
   margin-top: 12px;
 }
 .filing-chip {
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 6px 10px;
   font-size: 12px;
   font-weight: 800;
@@ -405,7 +405,7 @@
 .gift-band {
   margin-top: 16px;
   padding: 14px 16px;
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: #16182a;
   color: #fff;
   max-width: 640px;

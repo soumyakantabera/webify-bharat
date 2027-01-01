@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata("privacy");
 
 export default function Page() {
   return (
-    <Layout cta={{ title: "Questions about this policy? Ask us.", message: "Hi! I have a question about your privacy policy.", webu: "thinking" }}>
+    <Layout cta={{ title: "Questions about this policy? Ask us.", message: "Hi! I have a question about your privacy policy." }}>
       <BreadcrumbLd seoKey="privacy" />
       <LegalDoc kicker="Privacy" title="Your data, handled with care." lede="What we collect, why, who sees it and your rights under India's Digital Personal Data Protection Act." doc={privacy} />
     </Layout>

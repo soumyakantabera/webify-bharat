@@ -12,7 +12,7 @@ const slugOf = (href: string) => href.match(/\/cities\/([^/?#]+)\/?$/)?.[1];
  * banner and dim map dots outside the region; hovering or focusing a dot
  * previews that city.
  */
-export function CityExplorer({ zones, items, banners, map }: { zones: Zone[]; items: Item[]; banners: Record<string, ReactNode>; map: ReactNode }) {
+export function CityExplorer({ zones, items, map }: { zones: Zone[]; items: Item[]; map: ReactNode }) {
   const [zone, setZone] = useState("all");
   const [preview, setPreview] = useState<string | null>(null);
   const mapRef = useRef<HTMLDivElement>(null);
@@ -58,7 +58,6 @@ export function CityExplorer({ zones, items, banners, map }: { zones: Zone[]; it
             </button>
           ))}
         </div>
-        <div className="city-banner">{banners[zone]}</div>
         <p className="city-count" aria-live="polite">
           {shown.length} {shown.length === 1 ? "city" : "cities"}
         </p>

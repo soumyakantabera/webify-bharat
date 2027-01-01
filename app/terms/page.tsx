@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata("terms");
 
 export default function Page() {
   return (
-    <Layout cta={{ title: "Questions about this policy? Ask us.", message: "Hi! I have a question about your terms.", webu: "thinking" }}>
+    <Layout cta={{ title: "Questions about this policy? Ask us.", message: "Hi! I have a question about your terms." }}>
       <BreadcrumbLd seoKey="terms" />
       <LegalDoc kicker="Terms" title="Terms of service, in plain language." lede="How our plans, payments, ownership and responsibilities work." doc={terms} />
     </Layout>

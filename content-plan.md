@@ -26,6 +26,8 @@ Your own software and marketing — planned, built, run and grown for you · The
 
 ## 1. Decisions log (confirmed by owner)
 
+> **January 2027 redesign.** The owner replaced the Rangoli Pro theme, logo, fonts, mascot and Hinglish lines (decisions 18, 19, 20, 21 and the sprinkles in 17) with the navy theme described in `CLAUDE.md`, and asked to lead with four services at the same prices. Where the two disagree on design, `CLAUDE.md` wins.
+
 | # | Topic | Decision |
 |---|---|---|
 | 1 | Business model | **One-stop custom solutions company.** Every build is business-specific. No templates, no boxed products. Product names are *building blocks* we tailor and combine. |
