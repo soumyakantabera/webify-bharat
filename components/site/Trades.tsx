@@ -169,6 +169,21 @@ export function TradeView({ slug }: { slug: string }) {
   );
 }
 
+/** The screen an owner opens every morning, on the trade's colour, for the industry pages. */
+export function TradePanel({ slug }: { slug: string }) {
+  const t = TRADES[BY_INDUSTRY[slug]];
+  return (
+    <div className={`mp hue-${t.hue}`}>
+      <div>
+        <h3>{t.pain}</h3>
+        <ul>{t.does.map((d) => <li key={d}><Check size={20} strokeWidth={2.6} aria-hidden="true" />{d}</li>)}</ul>
+        <Link href="#prototype" className="hue-btn">Use it yourself<ArrowRight size={18} strokeWidth={2} aria-hidden="true" /></Link>
+      </div>
+      <TradeView slug={slug} />
+    </div>
+  );
+}
+
 const SLIDES: Slide[] = TRADES.map((t) => ({
   name: t.name,
   short: t.name.split(" and ")[0],

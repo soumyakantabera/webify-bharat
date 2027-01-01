@@ -129,6 +129,10 @@ A section has one idea and one graphic. If two sections look the same, one of th
 
 **Price lists and groups of facts.** Tabs (`Tabs.tsx`) instead of folded rows, coloured tiles (`.tl`, `.ow`, `.hw` in `app/pages.css`) for two or three parts of one idea. On a phone the plan table shows one plan at a time.
 
+**Industry pages.** Same order on every trade: photo in the header, the morning screen with its chart on the trade's colour (`TradePanel`), the working system on navy, headaches as an open list with a big icon, the day on navy, the parts it starts with, what you keep (`KeepOrder` for apps that take a cut, `KeepEnquiry` for listings that charge per lead), the map and the AI answer side by side, questions. In those two charts blue is what stays with the owner, steel is new people, brick is what the other side takes, bronze is the payment fee. The visitor puts in their own rates; the starting numbers are called examples.
+
+**City pages.** The map in the header, a shop photo beside coloured trade tiles, then the same chart and samples. Only Kolkata's photo has a place in its caption; no other photo is given a city's name. The hub lists cities as plain links by region with a search box, never as cards.
+
 **Working samples.** A sample screen is never still. It has one hint line (`<Try>`), and every button changes something. Trade pages carry their full system right under the header. Inside the systems three parts stay white; the fourth is one deep colour per page (title band, menu button), solid figure tiles and initials. Bronze is waiting, brick is late.
 
 **Logos of the sample businesses.** Every sample business has a logo drawn from its trade (`components/proto/ShopMark.tsx`): plate and cutlery, basket, tooth, book, valve, weave, flats. Icon rules apply: big, thick lines, one plain colour, no box. It sits in the customer app's header and at the top of the owner's menu. A new sample business needs one.

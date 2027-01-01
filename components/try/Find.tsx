@@ -2,12 +2,12 @@
 
 import { ShopMark } from "@/components/proto/ShopMark";
 import { ArrowUp, FileText, MapPin, MessageCircle, Navigation, Phone, Search, Send, Sparkles } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ADS, adOrders, adTotals, AUDIENCES, ME, results, walk, walkMins } from "@/components/proto/logic/tools";
 import { inr } from "@/components/proto/logic/shared";
 import { Stepper } from "@/components/proto/ui";
 import { EXAMPLE } from "@/lib/examples";
-import { asTrade, TRADES, type Ask } from "@/lib/places";
+import { asksIn, asTrade, TRADES, type Ask } from "@/lib/places";
 import { View } from "./View";
 import { Pick, Try, useTyped } from "./ui";
 
@@ -138,8 +138,8 @@ export function LocalView({ trade = "restaurant" }: { trade?: string }) {
 }
 
 /* ---------- AI assistant ---------- */
-export function AiView({ trade = "healthcare" }: { trade?: string }) {
-  const t = TRADES[asTrade(trade)];
+export function AiView({ trade = "healthcare", city }: { trade?: string; city?: string }) {
+  const t = useMemo(() => { const set = TRADES[asTrade(trade)]; return { ...set, asks: asksIn(set.asks, city) }; }, [trade, city]);
   const [clear, setClear] = useState<"yes" | "no">("yes");
   const [q, setQ] = useState(t.asks[0].q);
   const [hit, setHit] = useState<Ask | null>(t.asks[0]);

@@ -62,7 +62,7 @@ export const industryPages: IndustryPage[] = [
     photo: "IMG-I-RET-1",
     photo2: "IMG-I-RET-2",
     photo3: "IMG-P01",
-    oneLine: "Regulars, repeat orders, UPI and stock — on one system.",
+    oneLine: "Regulars, repeat orders, UPI and stock, all on one system.",
     sub: "From a single kirana to a few outlets: a catalogue your regulars reorder from, payments into the business account, and orders in one list instead of five chats.",
     day: [
       { time: "9am", scene: "Overnight WhatsApp orders are already in one list, packed in order.", block: "chat", helps: "Webify Chat" },
@@ -87,7 +87,7 @@ export const industryPages: IndustryPage[] = [
     faqs: [
       { q: "Do I have to stop selling on marketplaces?", a: "No. Keep them for new buyers if they work for you. We build your own channel for regulars alongside them." },
       { q: "Can it handle a few hundred products?", a: "Yes. The Business stage includes a full store; the product limit and over-limit pricing are on the pricing page." },
-      { q: "Will it work with Tally?", a: "Yes — invoices can flow into Tally through Webify Connect. We confirm your exact setup before quoting." },
+      { q: "Will it work with Tally?", a: "Yes. Invoices can flow into Tally through Webify Connect. We confirm your exact setup before quoting." },
     ],
   },
   {
@@ -102,7 +102,7 @@ export const industryPages: IndustryPage[] = [
     photo: "IMG-I-RES-1",
     photo2: "IMG-I-RES-2",
     oneLine: "Direct orders from regulars, alongside the delivery apps.",
-    sub: "A menu your regulars order from directly, table bookings and order updates on WhatsApp, and payments matched to orders — while the apps keep bringing new customers.",
+    sub: "A menu your regulars order from directly, table bookings and order updates on WhatsApp, and payments matched to orders. The apps keep bringing new customers.",
     day: [
       { time: "9am", scene: "Today's menu goes live on your site and WhatsApp in one update.", block: "site", helps: "Webify Site" },
       { time: "1pm", scene: "Lunch rush: direct orders and app orders sit on one board.", block: "store", helps: "Webify Store" },
@@ -121,7 +121,7 @@ export const industryPages: IndustryPage[] = [
     nearMe: "restaurant near me",
     prototype: "restaurant",
     seoTitle: "Restaurants & cloud kitchens: direct ordering, bookings and payments",
-    seoDescription: "Direct ordering for Indian restaurants and cloud kitchens: a menu regulars order from, WhatsApp bookings and order updates, and payments matched to orders — alongside the delivery apps.",
+    seoDescription: "Direct ordering for Indian restaurants and cloud kitchens: a menu regulars order from, WhatsApp bookings and order updates, and payments matched to orders, alongside the delivery apps.",
     keywords: ["restaurant direct ordering India", "cloud kitchen website", "WhatsApp table booking", "restaurant online menu"],
     faqs: [
       { q: "Should I leave the delivery apps?", a: "No. They're good for reaching new customers. Your own ordering is for regulars who already know you." },
@@ -141,7 +141,7 @@ export const industryPages: IndustryPage[] = [
     photo: "IMG-I-CLI-1",
     tileCrop: { crop: "72% 62%", zoom: 1.45 },
     photo2: "IMG-I-CLI-2",
-    oneLine: "Online slots, reminders and fees at booking — not a hospital system.",
+    oneLine: "Online slots, reminders and fees at booking. Not a hospital system.",
     sub: "Patients find you, pick a slot, get reminded on WhatsApp and pay the consultation fee at booking. We build the public and front-desk layer; your clinical records stay where they are.",
     day: [
       { time: "9am", scene: "The day's appointments are confirmed; reminders went out last night.", block: "chat", helps: "Webify Chat" },
@@ -161,11 +161,11 @@ export const industryPages: IndustryPage[] = [
     nearMe: "clinic near me",
     prototype: "healthcare",
     seoTitle: "Clinics: online appointments, WhatsApp reminders and fees at booking",
-    seoDescription: "For Indian clinics: online appointment slots, WhatsApp reminders, consultation fees at booking and follow-ups in one place. The public and front-desk layer — not a hospital EMR.",
+    seoDescription: "For Indian clinics: online appointment slots, WhatsApp reminders, consultation fees at booking and follow-ups in one place. The public and front-desk layer, not a hospital EMR.",
     keywords: ["clinic appointment booking India", "WhatsApp appointment reminders", "doctor website", "clinic near me"],
     faqs: [
       { q: "Is this an EMR or hospital system?", a: "No. We build the public and front-desk layer: website, bookings, reminders, payments and follow-ups. Clinical records stay in the system you use." },
-      { q: "Can each doctor have their own schedule?", a: "Yes — slots per doctor and per branch, with staff logins that see only what they need." },
+      { q: "Can each doctor have their own schedule?", a: "Yes. Slots per doctor and per branch, with staff logins that see only what they need." },
       { q: "What about patient data?", a: "We collect only what booking needs, keep it in your accounts, and you can export or delete it any time." },
     ],
   },
@@ -204,7 +204,7 @@ export const industryPages: IndustryPage[] = [
     keywords: ["coaching institute software India", "fee reminder WhatsApp", "admissions CRM", "coaching classes website"],
     faqs: [
       { q: "Is this a full school ERP?", a: "It can grow into one. Most institutes start with admissions, fees and parent updates, then add what they need." },
-      { q: "Can fees be paid in instalments?", a: "Yes — instalment plans with reminders before each due date and a receipt for every payment." },
+      { q: "Can fees be paid in instalments?", a: "Yes. Instalment plans with reminders before each due date and a receipt for every payment." },
       { q: "Can we run several batches or centres?", a: "Yes. Batches and centres sit on one system, with staff logins per centre." },
     ],
   },
@@ -219,7 +219,7 @@ export const industryPages: IndustryPage[] = [
     colour: "--mehendi",
     photo: "IMG-I-MFG-1",
     photo2: "IMG-I-MFG-2",
-    oneLine: "Dealer orders, dispatch and invoices — without the phone calls.",
+    oneLine: "Dealer orders, dispatch and invoices, without the phone calls.",
     sub: "A dealer portal with each dealer's prices, orders that move from production to dispatch on one board, and invoices that flow into Tally.",
     day: [
       { time: "9am", scene: "Dealers placed orders overnight on the portal, at their own price tier.", block: "store", helps: "Webify Store" },
@@ -244,7 +244,7 @@ export const industryPages: IndustryPage[] = [
     faqs: [
       { q: "Can each dealer see different prices?", a: "Yes. Each dealer logs in and sees their own price tier, credit and order history." },
       { q: "Do we have to replace Tally?", a: "No. We connect to Tally so invoices and payments flow in, and your CA keeps working as before." },
-      { q: "Can it track production?", a: "Yes, at the level you need — from a simple board to a full ERP on the Command stage." },
+      { q: "Can it track production?", a: "Yes, at the level you need, from a simple board to a full ERP on the Command stage." },
     ],
   },
   {
@@ -259,7 +259,7 @@ export const industryPages: IndustryPage[] = [
     photo: "IMG-I-EXP-1",
     photo2: "IMG-I-EXP-2",
     oneLine: "A catalogue buyers abroad can read, and card payments they trust.",
-    sub: "A site and catalogue for international buyers, card payments through Stripe, enquiries that reach you across time zones — and IEC sorted if you're starting out.",
+    sub: "A site and catalogue for international buyers, card payments through Stripe, enquiries that reach you across time zones. We get your IEC too if you're starting out.",
     day: [
       { time: "9am", scene: "Overnight enquiries from abroad are waiting, each with the product they asked about.", block: "chat", helps: "Webify Chat" },
       { time: "1pm", scene: "A buyer pays a sample order by card, in their own currency.", block: "pay", helps: "Webify Pay" },
@@ -299,7 +299,7 @@ export const industryPages: IndustryPage[] = [
     tileCrop: { crop: "75% 75%", zoom: 1.45 },
     photo2: "IMG-I-RE-2",
     oneLine: "Project pages, site visits and follow-ups that don't slip.",
-    sub: "Project pages buyers can share, site visits booked on WhatsApp, and every buyer's follow-ups in one tracker — per project and per agent.",
+    sub: "Project pages buyers can share, site visits booked on WhatsApp, and every buyer's follow-ups in one tracker, per project and per agent.",
     day: [
       { time: "9am", scene: "Weekend enquiries are assigned to agents, by project.", block: "desk", helps: "Webify Desk" },
       { time: "1pm", scene: "A buyer books a site visit on WhatsApp and gets the location pin.", block: "chat", helps: "Webify Chat" },
@@ -322,7 +322,7 @@ export const industryPages: IndustryPage[] = [
     keywords: ["real estate CRM India", "project landing page", "site visit booking WhatsApp", "property lead management"],
     faqs: [
       { q: "Can we keep using property portals?", a: "Yes. Portals are useful for discovery. Your own pages and tracker keep each buyer's follow-ups with you." },
-      { q: "Can agents see only their own leads?", a: "Yes — role-based access, so each agent sees their leads and you see everything." },
+      { q: "Can agents see only their own leads?", a: "Yes. Role-based access, so each agent sees their leads and you see everything." },
       { q: "Can each project have its own page?", a: "Yes, with its own enquiry flow, location and documents buyers can share." },
     ],
   },

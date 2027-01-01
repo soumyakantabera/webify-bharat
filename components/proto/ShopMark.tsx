@@ -17,6 +17,8 @@ const MARKS: Record<string, ReactNode> = {
   "Gupta Traders": <path d="M12 7h24M24 7v13M5 27v16M43 27v16M5 35h8M35 35h8M13 35a11 11 0 1 0 22 0 11 11 0 0 0-22 0zM24 20v4M19 35h10" />,
   // threads over and under each other
   "Neel Handlooms": <path d="M15 5v5M15 19v10M15 38v5M33 5v5M33 19v10M33 38v5M24 5v14M24 29v14M5 15h14M29 15h14M5 33h14M29 33h14M5 24h5M19 24h10M38 24h5" />,
+  // a bed under a roof
+  "Deodar House": <path d="M4 20 24 5l20 15M9 43V25M9 37h30M39 43v-8a5 5 0 0 0-5-5H9M15 30v-4h8v4" />,
   // two blocks of flats with a shared court
   "Banyan Court Homes": <path d="M7 43V12L23 5v38M23 19h18v24M3 43h42M12.500 18.500h5M12.500 26.500h5M12.500 34.500h5M29 27h6M32 43v-8" />,
 };

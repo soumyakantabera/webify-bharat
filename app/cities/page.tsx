@@ -1,56 +1,42 @@
+import { KeyRound, MessageCircle, MonitorSmartphone } from "lucide-react";
 import type { Metadata } from "next";
+import { CityExplorer } from "@/components/cities/CityExplorer";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { CityExplorer } from "@/components/cities/CityExplorer";
-import { CityTile } from "@/components/cities/CityTile";
+import { Section } from "@/components/site/sections";
 import { IndiaDotMap } from "@/components/svg/IndiaDotMap";
-import { PageHero, SectionHead, StickerCard } from "@/components/tiles";
-import { cities, cityGreeting, CITY_ZONES } from "@/lib/cities";
+import { PageHero } from "@/components/tiles";
+import { WhatsAppCTA } from "@/components/WhatsAppCTA";
+import { cities, CITY_ZONES } from "@/lib/cities";
 import { pageMetadata } from "@/lib/page-seo";
 import { WA_MSG } from "@/lib/wa";
 
 export const metadata: Metadata = pageMetadata("cities");
+const ic = { size: 54, strokeWidth: 2.1, "aria-hidden": true } as const;
 
 export default function CitiesPage() {
+  const list = [...cities].sort((a, b) => a.name.localeCompare(b.name));
   return (
     <Layout cta={{ title: "Wherever you are, we're one WhatsApp away.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"cities"} />
       <PageHero
         photo="IMG-BL04"
         title="From Leh to Port Blair, same team and same prices."
-        sub="We work fully remote over WhatsApp — wherever you are. Same team, same process, same prices in every city."
+        sub="We work over WhatsApp, wherever you are. The steps and the prices are the same in every city."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Talk about my business" />}
-        tone="indigo"
       />
 
-      <section className="section surface-2" id="find-city" aria-labelledby="find-title">
-        <div className="container">
-          <SectionHead id="find-title" title="Find your city." sub="Pick a region, or hover the map." />
-          <CityExplorer
-            zones={CITY_ZONES.map((z) => ({ id: z.id, label: z.label }))}
-            map={<IndiaDotMap />}
-            items={cities.map((c) => ({ slug: c.slug, zone: c.zone, name: c.name, state: c.state, greeting: cityGreeting(c), node: <CityTile city={c} /> }))}
-          />
-        </div>
-      </section>
+      <Section id="find-city" title="Find your city" tone="mist">
+        <CityExplorer zones={CITY_ZONES.map(({ id, label }) => ({ id, label }))} map={<IndiaDotMap />} items={list.map(({ slug, zone, name, state, hub }) => ({ slug, zone, name, state: state.split(" (")[0], hub }))} />
+      </Section>
 
-      <section className="section" id="remote" aria-labelledby="remote-title">
-        <div className="container">
-          <SectionHead id="remote-title" title="No office visit needed. Ever." align="center" />
-          <div className="sticker-grid is-three">
-            <StickerCard icon="ChatCircleDots" title="WhatsApp first" tone="mehendi">
-              Questions, updates and approvals happen in one chat with the team building your system.
-            </StickerCard>
-            <StickerCard icon="DeviceMobile" title="Screen-share walkthroughs" tone="peacock">
-              We show progress on a short call or video — you don't need a laptop to follow along.
-            </StickerCard>
-            <StickerCard icon="Key" title="Everything in your name" tone="haldi">
-              Domain, accounts and data are yours, wherever you're based.
-            </StickerCard>
-          </div>
+      <Section id="remote" title="No office visit needed">
+        <div className="tl">
+          <article className="hue-teal"><MessageCircle {...ic} /><h3>WhatsApp first</h3><p>Questions, updates and approvals happen in one chat with the team building your system.</p></article>
+          <article className="hue-indigo"><MonitorSmartphone {...ic} /><h3>We show you on a call</h3><p>We show progress on a short call or video. You don&apos;t need a laptop to follow along.</p></article>
+          <article className="hue-steel"><KeyRound {...ic} /><h3>Everything in your name</h3><p>The domain, accounts and data are yours, wherever you are.</p></article>
         </div>
-      </section>
+      </Section>
     </Layout>
   );
 }

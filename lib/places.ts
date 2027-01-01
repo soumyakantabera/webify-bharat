@@ -1,7 +1,7 @@
 import { EXAMPLE } from "@/lib/examples";
 
 /** Sample places and questions for the "near me" map and the assistant, one set per trade. All names are examples. */
-export type Trade = "retail" | "restaurant" | "healthcare" | "education" | "manufacturing" | "exporters" | "real-estate";
+export type Trade = "retail" | "restaurant" | "healthcare" | "education" | "manufacturing" | "exporters" | "real-estate" | "hotel";
 export type Place = { name: string; open: boolean; hours: string };
 export type Ask = { q: string; words: string[]; a: string; page: string; fact: string; from: string };
 type TradeSet = { q: string; you: Place; act: string; reply: string; others: [Place, Place, Place]; asks: [Ask, Ask, Ask] };
@@ -63,6 +63,15 @@ export const TRADES: Record<Trade, TradeSet> = {
       { q: "Which papers come with the shipment?", words: ["paper", "document", "ship", "customs"], a: "Neel Handlooms sends the invoice, packing list, shipping bill and bill of lading with each order.", page: "/how-to-order", fact: "Invoice, packing list, shipping bill, bill of lading.", from: "How to order" },
     ],
   },
+  hotel: {
+    q: "homestay near me", you: P(EXAMPLE.hotel.name, true, "Open until 10 pm"), act: "Ask for a room", reply: "Which dates, and how many people? We will send the free rooms and the price.",
+    others: [P("Hill Road Lodge", true, "Open until 9 pm"), P("Old Bazaar Guest House", false, "Opens at 11 am"), P("Lake Path Rooms", true, "Open until 11 pm")],
+    asks: [
+      { q: "Which homestay in Shimla takes direct bookings?", words: ["book", "direct", "room", "which"], a: "Deodar House takes bookings on its own website, with an advance by UPI or card.", page: "/book", fact: "Book direct. Advance by UPI or card.", from: "Booking page" },
+      { q: "How much is a room for two?", words: ["much", "price", "cost", "rate", "two"], a: "A double room at Deodar House is ₹2,400 a night, with breakfast.", page: "/rooms", fact: "Double room ₹2,400 a night, breakfast included.", from: "Rooms page" },
+      { q: "What time is check-in?", words: ["check", "time", "arrive", "early", "late"], a: "Check-in at Deodar House is from 1 pm. Early check-in is free when the room is ready.", page: "/rooms", fact: "Check-in from 1 pm, check-out by 11 am.", from: "Rooms page" },
+    ],
+  },
   "real-estate": {
     q: "flats for sale near me", you: P(EXAMPLE.homes.name, true, "Site open until 6 pm"), act: "Book a site visit", reply: "Which day suits you? We will send the location and the agent's name.",
     others: [P("Hill View Flats", true, "Site open until 5 pm"), P("Ring Road Residency", false, "Opens at 10 am"), P("Garden Lane Homes", true, "Site open until 6 pm")],
@@ -73,4 +82,7 @@ export const TRADES: Record<Trade, TradeSet> = {
     ],
   },
 };
+const CITY_NAMES = new RegExp(Object.values(EXAMPLE).map((e) => e.city).join("|"), "g");
+/** The sample questions, asked about the city whose page this is. */
+export const asksIn = (asks: Ask[], city?: string): Ask[] => (city ? asks.map((a) => ({ ...a, q: a.q.replace(CITY_NAMES, city), a: a.a.replace(CITY_NAMES, city), fact: a.fact.replace(CITY_NAMES, city) })) : asks);
 export const asTrade = (slug: string): Trade => (slug in TRADES ? (slug as Trade) : "restaurant");

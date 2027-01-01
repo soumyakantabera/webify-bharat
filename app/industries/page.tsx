@@ -6,7 +6,7 @@ import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { IndustryTile } from "@/components/industries";
 import { KindFinder } from "@/components/site/KindFinder";
 import { Section } from "@/components/site/sections";
-import { PageHero, SectionHead } from "@/components/tiles";
+import { PageHero } from "@/components/tiles";
 import { industryPages } from "@/lib/industries";
 import { pageMetadata } from "@/lib/page-seo";
 import { WA_MSG } from "@/lib/wa";
@@ -20,33 +20,26 @@ export default function IndustriesPage() {
       <PageHero
         photo="market-textile"
         title="Every trade works differently. So does every build."
-        sub="A kirana, a clinic and a dealer network each need different things. Pick yours to see a typical day, the usual headaches and how we'd build around them."
+        sub="A hotel, a clinic and a factory each need different things. Pick yours to see what we would build first."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Talk about my business" />}
       />
 
       <Section id="kinds" title="Find your business" lead="Every kind counts the same here. If yours isn't in the list, type it and send it to us.">
         <KindFinder />
       </Section>
-      <section className="section surface-2" id="industries" aria-labelledby="ind-title">
-        <div className="container">
-          <SectionHead id="ind-title" title="Seven trades in full detail" />
-          <div className="industry-grid-v2">
-            {industryPages.map((ind) => (
-              <IndustryTile key={ind.slug} ind={ind} />
-            ))}
-            <div className="industry-tile is-other hue-slate">
-              <span className="industry-tile-body">
-                <span className="industry-tile-icon">
-                  <Icon name="Sparkle" size={22} />
-                </span>
-                <h3 className="industry-tile-name">Not listed? We build for any business.</h3>
-                <span className="industry-tile-line">Salons, gyms, travel, logistics, services — tell us how your day runs and we'll tailor from there.</span>
-                <WhatsAppCTA message={WA_MSG.default} context="industries-other" label="Tell us about yours" />
-              </span>
-            </div>
+      <Section id="industries" title="Seven trades in full detail" tone="mist" lead="A working system, the usual headaches and a typical day for each.">
+        <div className="industry-grid-v2">
+          {[...industryPages].sort((x, y) => x.name.localeCompare(y.name)).map((ind) => <IndustryTile key={ind.slug} ind={ind} />)}
+          <div className="industry-tile is-other hue-slate">
+            <span className="industry-tile-body">
+              <span className="industry-tile-icon"><Icon name="Sparkle" size={22} /></span>
+              <h3 className="industry-tile-name">Something else? We build for it too.</h3>
+              <span className="industry-tile-line">Salons, gyms, travel, transport, services. Tell us how your day runs and we start from there.</span>
+              <WhatsAppCTA message={WA_MSG.default} context="industries-other" label="Tell us about yours" />
+            </span>
           </div>
         </div>
-      </section>
+      </Section>
     </Layout>
   );
 }

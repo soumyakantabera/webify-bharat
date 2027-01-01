@@ -4,8 +4,8 @@ import { Icon } from "@/components/Icon";
 import { getBlock } from "@/lib/blocks";
 import type { DayMoment, IndustryPage } from "@/lib/industries";
 
-/** Same colours as the trade slides on the home page; neighbours differ. */
-const TRADE_HUE: Record<string, string> = { retail: "hue-teal", restaurant: "hue-indigo", healthcare: "hue-steel", education: "hue-blue", manufacturing: "hue-slate", exporters: "hue-teal", "real-estate": "hue-indigo" };
+/** Neighbours differ when the tiles are in alphabetical order. */
+const TRADE_HUE: Record<string, string> = { retail: "hue-teal", restaurant: "hue-indigo", healthcare: "hue-steel", education: "hue-blue", manufacturing: "hue-indigo", exporters: "hue-teal", "real-estate": "hue-steel" };
 
 /** Industry hub tile (§9.8): photo card with the industry colour band. */
 export function IndustryTile({ ind, headingLevel = "h3" }: { ind: IndustryPage; headingLevel?: "h2" | "h3" }) {
@@ -19,7 +19,6 @@ export function IndustryTile({ ind, headingLevel = "h3" }: { ind: IndustryPage; 
         </span>
         <H className="industry-tile-name">{ind.name}</H>
         <span className="industry-tile-line">{ind.oneLine}</span>
-        <span className="industry-tile-stack">{ind.stack.map((b) => getBlock(b)?.short).join(", ")}</span>
         <span className="industry-tile-more">See how we'd build it <Arw /></span>
       </span>
     </Link>

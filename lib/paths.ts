@@ -68,7 +68,7 @@ export const paths: Path[] = [
     icon: "TrendUp",
     href: "/solutions/grow",
     oneLine: "Build up and scale what already sells.",
-    forYouIf: "You're already online and selling, and want more — with less leaking out.",
+    forYouIf: "You're already online and selling, and want more, with less leaking out.",
     outcomes: [
       "Direct ordering, dealer portals and international payments",
       "Automation, dashboards and integrations",
