@@ -127,3 +127,4 @@ a.wa-cta.wa-cta--ghost.wa-cta--ghost:hover, .nx-plans article:not(.is-pick) a.wa
 .nx-path li:nth-child(1) { --n: #24527A; } .nx-path li:nth-child(2) { --c: #24527A; --n: #3C3A85; } .nx-path li:nth-child(3) { --c: #3C3A85; --n: #2A7377; } .nx-path li:nth-child(4) { --c: #2A7377; --n: #1D5F63; } .nx-path li:nth-child(5) { --c: #1D5F63; }
 .sc-card ol i:nth-child(1), .sc-card .sc-key span:nth-child(3)::before { background: #CDB07A !important; } .sc-card ol i:nth-child(2), .sc-card .sc-key span:nth-child(2)::before { background: #7FBFC1 !important; } .sc-card ol i:nth-child(3), .sc-card .sc-key span:nth-child(1)::before { background: #8FA5F5 !important; }
 .tr .vz-fees i { height: 46px; } .tr .vz-board :is(th, td) { padding-block: 17px; } .hs-photo .hs-book { z-index: 3; }
+@media (min-width: 760px) { .pt-line .is-at { flex: 1.5; } }
