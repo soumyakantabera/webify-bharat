@@ -5,6 +5,7 @@ import { useReducer, useState } from "react";
 import { dayFigures, DAYS, DOCTORS, doctor, holds, initial, isFree, PATIENTS, reducer, reminders, service, SERVICES, SITTINGS, STATUS, STEP, TIMES, whoCan, YOU, type Doctor, type Rules, type ServiceId, type State, type Status, type Visit } from "./logic/clinic";
 import { clock, inr } from "./logic/shared";
 import { Back, Chat, Choice, Desk, Figures, Phone, Stage, Switch, Table, Tag, Upi } from "./ui";
+import { ShopMark } from "./ShopMark";
 
 type PhoneTab = "book" | "visits" | "messages";
 type DeskTab = "calendar" | "patients" | "reminders" | "fees";
@@ -80,7 +81,7 @@ export function Clinic() {
           : tab === "visits" ? <Visits list={mine} onMove={(v) => { setMoving(v); setSv(v.service); setWant(v.doctor); setDay(v.day); setAt(null); setStep("when"); setTab("book"); }} onCancel={(id) => act({ type: "cancel", id })} onBook={() => setTab("book")} />
           : step === "what" ? (
             <div className="pt-page">
-              <header className="pt-shop"><h4>Sunrise Dental</h4><p>Pune. Open 10 to 1 and 4 to 7, Tuesday to Saturday.</p></header>
+              <header className="pt-shop"><ShopMark name="Sunrise Dental" size={50} /><h4>Sunrise Dental</h4><p>Pune. Open 10 to 1 and 4 to 7, Tuesday to Saturday.</p></header>
               <h5>What do you need?</h5>
               <ul className="pt-picks">{SERVICES.map((x) => <li key={x.id}><button type="button" onClick={() => { setSv(x.id); setAt(null); setStep("when"); }}><strong>{x.name}</strong><span>{x.note}</span><b>{inr(x.fee)}<small>{mins(x.len)}</small></b></button></li>)}</ul>
             </div>

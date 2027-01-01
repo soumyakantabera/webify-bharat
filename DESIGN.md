@@ -125,6 +125,8 @@ A section has one idea and one graphic. If two sections look the same, one of th
 
 **Working samples.** A sample screen is never still. It has one hint line (`<Try>`), and every button changes something. Trade pages carry their full system right under the header. Inside the systems three parts stay white; the fourth is one deep colour per page (title band, menu button), solid figure tiles and initials. Bronze is waiting, brick is late.
 
+**Logos of the sample businesses.** Every sample business has a logo drawn from its trade (`components/proto/ShopMark.tsx`): plate and cutlery, basket, tooth, book, valve, weave, flats. Icon rules apply: big, thick lines, one plain colour, no box. It sits in the customer app's header and at the top of the owner's menu. A new sample business needs one.
+
 **Phone header.** The WhatsApp button shows its logo. Under 390px wide only the logo stays, with the label kept for screen readers.
 
 **Sizes the smoke test holds us to.** Text 12.5px or larger, buttons and menu links 40px or taller on phones, nothing wider than the screen at 360px.

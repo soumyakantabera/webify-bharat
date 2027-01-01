@@ -3,6 +3,7 @@
 import NumberFlow from "@number-flow/react";
 import { Check, ChevronLeft, MessageCircle, Minus, Plus, RotateCcw, X } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ShopMark } from "./ShopMark";
 import { inr, type Message, type Notice } from "./logic/shared";
 
 export type LucideIcon = typeof Check;
@@ -94,6 +95,7 @@ export function Desk<T extends string>({ shop, role, nav, at, onNav, notice, tit
   return (
     <section className={`pt-desk at-${nav.findIndex((n) => n.id === at)}`} aria-label={`${shop}, ${role}`}>
       <nav className="pt-rail" aria-label={`${shop} office`}>
+        <p className="pt-brand"><ShopMark name={shop} /><span>{shop}</span></p>
         {nav.map((n) => <button key={n.id} type="button" aria-current={n.id === at ? "page" : undefined} onClick={() => onNav(n.id)}><n.icon size={25} strokeWidth={1.6} aria-hidden="true" />{n.label}{n.count ? <b>{n.count}</b> : null}</button>)}
       </nav>
       <div className="pt-work">
@@ -101,6 +103,7 @@ export function Desk<T extends string>({ shop, role, nav, at, onNav, notice, tit
           <div><h3>{title}</h3><p>{sub}</p></div>
           {actions}
           <em>Sample data</em>
+          <ShopMark name={shop} size={42} />
         </header>
         <div className="pt-body" key={at}>{children}</div>
       </div>

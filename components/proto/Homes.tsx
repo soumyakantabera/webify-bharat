@@ -5,6 +5,7 @@ import { useReducer, useState } from "react";
 import { AGENTS, busy, DAYS, emi, initial, KINDS, lakh, open as isOpen, price, reducer, sources, TIMES, TOKEN, when, YOU, type Agent, type Flat, type Kind, type State } from "./logic/homes";
 import { inr } from "./logic/shared";
 import { Back, Chat, Choice, Desk, Face, Figures, Phone, Stage, Stepper, Tag, Upi } from "./ui";
+import { ShopMark } from "./ShopMark";
 
 const FLOOR = ["steel", "teal", "blue", "indigo", "slate"];
 type PhoneTab = "flats" | "mine" | "messages";
@@ -76,7 +77,7 @@ export function Homes() {
             </div>
           ) : (
             <div className="pt-page">
-              <header className="pt-shop"><h4>Banyan Court Homes</h4><p>Bhubaneswar. Sample flat open every day.</p></header>
+              <header className="pt-shop"><ShopMark name="Banyan Court Homes" size={50} /><h4>Banyan Court Homes</h4><p>Bhubaneswar. Sample flat open every day.</p></header>
               <Choice label="Flat size" value={kind} onChange={setKind} options={[["2 BHK", "2 BHK", KINDS["2 BHK"].size], ["3 BHK", "3 BHK", KINDS["3 BHK"].size]]} />
               <ul className="pt-picks">{s.flats.filter((x) => x.kind === kind && x.status === "free").map((x) => <li key={x.id}><button type="button" className={`has-no hue-${FLOOR[x.floor - 1]}`} onClick={() => setFlat(x.id)}><i aria-hidden="true">{x.floor}</i><strong>Flat {x.id}</strong><span>Floor {x.floor}</span><b>{lakh(price(x))}</b></button></li>)}</ul>
             </div>

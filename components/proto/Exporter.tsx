@@ -5,6 +5,7 @@ import { useReducer, useState } from "react";
 import { bank, initial, money, PAPERS, product, PRODUCTS, quote, RATE, reducer, STAGES, unit, YOU, type Cur, type Deal, type State } from "./logic/exporter";
 import { inr } from "./logic/shared";
 import { Back, Chat, Choice, Desk, Figures, Phone, Stage, Stepper, Table, Tag, Upi } from "./ui";
+import { ShopMark } from "./ShopMark";
 
 const ICON = [Bed, Grid2x2, Utensils, Sofa].map((I, k) => <I key={k} size={38} strokeWidth={2} />);
 type PhoneTab = "shop" | "orders" | "messages";
@@ -65,7 +66,7 @@ export function Exporter() {
             </div>
           ) : (
             <div className="pt-page">
-              <header className="pt-shop"><h4>Neel Handlooms</h4><p>Handwoven in Panipat, shipped worldwide.</p></header>
+              <header className="pt-shop"><ShopMark name="Neel Handlooms" size={50} /><h4>Neel Handlooms</h4><p>Handwoven in Panipat, shipped worldwide.</p></header>
               <Choice label="Currency" value={cur} onChange={setCur} options={[["EUR", "€ EUR"], ["USD", "$ USD"], ["GBP", "£ GBP"]]} />
               <ul className="pt-picks">{PRODUCTS.map((x, k) => <li key={x.id}><button type="button" className="has-no has-icon" onClick={() => { setPick(x.id); setQty(x.min * 2); }}><i aria-hidden="true">{ICON[k]}</i><strong>{x.name}</strong><span>{x.note}</span><b>{money(unit(x.id, cur), cur)}<small>from {x.min}</small></b></button></li>)}</ul>
             </div>

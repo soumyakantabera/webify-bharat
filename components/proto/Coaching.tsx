@@ -5,6 +5,7 @@ import { useReducer, useState } from "react";
 import { batch, BATCHES, course, COURSES, date, DEMO_DAYS, initial, mark, month, nextPart, reducer, seatsLeft, split, STAGES, YOU, type BatchId, type CourseId, type Mark, type State, type Student } from "./logic/coaching";
 import { inr } from "./logic/shared";
 import { Back, Chat, Desk, Face, Figures, Phone, Stage, Table, Tag, Upi } from "./ui";
+import { ShopMark } from "./ShopMark";
 
 const HUE: Record<CourseId, string> = { c9: "teal", c10: "blue", c12: "indigo" };
 type PhoneTab = "join" | "fees" | "class" | "messages";
@@ -89,7 +90,7 @@ export function Coaching() {
             </div>
           ) : (
             <div className="pt-page">
-              <header className="pt-shop"><h4>Bright Path Classes</h4><p>Lucknow. One free demo class before you decide.</p></header>
+              <header className="pt-shop"><ShopMark name="Bright Path Classes" size={50} /><h4>Bright Path Classes</h4><p>Lucknow. One free demo class before you decide.</p></header>
               <h5>Which class?</h5>
               <ul className="pt-picks">{COURSES.map((c) => <li key={c.id}><button type="button" className={`has-no hue-${HUE[c.id]}`} onClick={() => setPick(c.id)}><i aria-hidden="true">{c.name.replace("Class ", "")}</i><strong>{c.name}</strong><span>{c.note}</span><b>{inr(c.fee)}<small>in {c.parts} parts</small></b></button></li>)}</ul>
             </div>

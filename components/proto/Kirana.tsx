@@ -5,6 +5,7 @@ import { useReducer, useState } from "react";
 import { basketTotal, DUE, gap, given, GROUPS, gst, initial, isDue, item, ITEMS, LAST, lineTotal, onAccount, orderTotal, owes, ready, reducer, STAGES, toBuy, YOU, type Basket, type Group, type Order, type State } from "./logic/kirana";
 import { clock, inr, inr2, sum } from "./logic/shared";
 import { Back, Chat, Choice, Desk, Face, Figures, Phone, Stage, Stepper, Table, Tag, Upi } from "./ui";
+import { ShopMark } from "./ShopMark";
 
 type PhoneTab = "list" | "orders" | "messages";
 type DeskTab = "orders" | "regulars" | "accounts" | "stock" | "gst";
@@ -74,7 +75,7 @@ export function Kirana() {
             </div>
           ) : (
             <div className="pt-page">
-              <header className="pt-shop"><h4>Sharma Kirana</h4><p>Jaipur. Welcome back, Meena.</p></header>
+              <header className="pt-shop"><ShopMark name="Sharma Kirana" size={50} /><h4>Sharma Kirana</h4><p>Jaipur. Welcome back, Meena.</p></header>
               <h5>{mine.length ? "New list" : "Same as last month"}</h5>
               <ul className="pt-lines">{Object.entries(basket).map(([id, q]) => <li key={id}><div><strong>{item(id).name}</strong><span>{item(id).size}, {inr(item(id).price)}</span></div><Stepper name={item(id).name} qty={q} max={Math.min(9, s.stock[id])} onChange={(n) => put(id, n)} /><b>{inr(item(id).price * q)}</b></li>)}</ul>
               {total ? null : <p className="pt-empty">Nothing on the list yet.<button type="button" className="pt-second" onClick={() => setBasket(Object.fromEntries(Object.entries(LAST).filter(([id, q]) => s.stock[id] >= q)))}>Use last month&apos;s list</button></p>}

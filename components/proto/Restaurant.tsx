@@ -5,6 +5,7 @@ import { useReducer, useState } from "react";
 import { bill, CATS, customers, dayEntry, dish, DISHES, FREE_FROM, hours, initial, isOpen, lineText, nextStage, OFFER, OFFER_FROM, orderTotal, priceOf, reducer, sold, today, YOU, type Cat, type Line, type Mode, type Order, type Portion, type Spice } from "./logic/restaurant";
 import { clock, inr, inr2, sum } from "./logic/shared";
 import { Back, Chat, Choice, Desk, Figures, Phone, Sheet, Stage, Stepper, Switch, Table, Tag, Upi } from "./ui";
+import { ShopMark } from "./ShopMark";
 
 function Mark({ veg }: { veg: boolean }) {
   const c = veg ? "#1B7A3D" : "#8A3B1E";
@@ -93,7 +94,7 @@ export function Restaurant() {
             </div>
           ) : (
             <div className="pt-page">
-              <header className="pt-shop"><h4>Annapurna Rasoi</h4><p>{s.closed ? "Closed for today. Opens at 12 tomorrow." : "Salt Lake, Kolkata. Open until 11 pm."}</p></header>
+              <header className="pt-shop"><ShopMark name="Annapurna Rasoi" size={50} /><h4>Annapurna Rasoi</h4><p>{s.closed ? "Closed for today. Opens at 12 tomorrow." : "Salt Lake, Kolkata. Open until 11 pm."}</p></header>
               {offer ? <p className="pt-offer"><strong>{inr(OFFER)} off for you</strong>On an order of {inr(OFFER_FROM)} or more</p> : null}
               <div className="pt-chips" role="group" aria-label="Menu section">{(["All", ...CATS] as const).map((c) => <button key={c} type="button" aria-pressed={c === cat} onClick={() => setCat(c)}>{c}</button>)}</div>
               {CATS.filter((c) => cat === "All" || c === cat).map((c) => (

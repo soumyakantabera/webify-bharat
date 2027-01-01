@@ -5,6 +5,7 @@ import { useReducer, useState } from "react";
 import { account, balance, bill, cartLines, free, GST, HOME_STATE, initial, ME, orderTotal, rateFor, reducer, reserved, room, short, sku, SKUS, SLAB, STAGES, TIERS, used, type Action, type DealerId, type Order, type State, type Tier } from "./logic/dealer";
 import { inr, inr2, sum } from "./logic/shared";
 import { Back, Chat, Choice, Desk, Figures, Phone, Sheet, Stage, Stepper, Table, Tag, Upi } from "./ui";
+import { ShopMark } from "./ShopMark";
 
 type PhoneTab = "shop" | "orders" | "money" | "messages";
 type DeskTab = "orders" | "stock" | "dealers" | "books";
@@ -104,7 +105,7 @@ export function Dealer() {
             </div>
           ) : (
             <div className="pt-page">
-              <header className="pt-shop"><h4>Gupta Traders</h4><p>{me.name}, {me.city}. Price tier {me.tier}, {TIERS[me.tier]}% below list.</p></header>
+              <header className="pt-shop"><ShopMark name="Gupta Traders" size={50} /><h4>Gupta Traders</h4><p>{me.name}, {me.city}. Price tier {me.tier}, {TIERS[me.tier]}% below list.</p></header>
               <label className="pt-find"><Search size={19} strokeWidth={2} aria-hidden="true" /><span className="sr-only">Search the price list</span><input type="search" value={find} placeholder="Search valves, taps, codes" onChange={(e) => setFind(e.target.value)} /></label>
               {list.length ? (["Valves", "Taps", "Fittings"] as const).filter((g) => list.some((k) => k.group === g)).map((g) => (
                 <section key={g} aria-label={g}>

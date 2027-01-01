@@ -1,5 +1,6 @@
 "use client";
 
+import { ShopMark } from "@/components/proto/ShopMark";
 import { ArrowUp, FileText, MapPin, MessageCircle, Navigation, Phone, Search, Send, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { ADS, adOrders, adTotals, AUDIENCES, ME, results, walk, walkMins } from "@/components/proto/logic/tools";
@@ -115,7 +116,7 @@ export function LocalView({ trade = "restaurant" }: { trade?: string }) {
         </g>
       </svg>
       <div className="vl-you">
-        <p><strong>{here.name}{you ? <em>Your business</em> : null}</strong><span className={bare || !here.open ? "is-shut" : undefined}>{here.far} m, {bare ? "no hours listed" : here.hours.replace(/^Open/, "open").replace(/^Site/, "site").replace(/^Opens/, "opens")}</span></p>
+        <p><strong>{you ? <ShopMark name={here.name} size={30} /> : null}{here.name}{you ? <em>Your business</em> : null}</strong><span className={bare || !here.open ? "is-shut" : undefined}>{here.far} m, {bare ? "no hours listed" : here.hours.replace(/^Open/, "open").replace(/^Site/, "site").replace(/^Opens/, "opens")}</span></p>
         {bare ? null : (
           <div className="ty-acts">
             <button type="button" aria-pressed={did === "way"} onClick={() => setDid("way")}><Navigation {...I} />Directions</button>
