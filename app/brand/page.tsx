@@ -33,8 +33,8 @@ export default function Brand() {
           ))}
         </ul>
       </Section>
-      <Section id="type" title="Archivo for headings, IBM Plex Sans for text">
-        <p>Headings use Archivo 600 with tight spacing. Everything else is IBM Plex Sans at 400, 500 or 600. Body text is 17px.</p>
+      <Section id="type" title="Sora for everything">
+        <p>Headings are Sora 600 with tight spacing. Text is 400, labels 500 or 600. Body text is 16px. The ₹ is drawn to match.</p>
       </Section>
     </Layout>
   );
