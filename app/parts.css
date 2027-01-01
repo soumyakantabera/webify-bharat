@@ -1,0 +1,93 @@
+/*
+ * Shared parts of the inner pages. Loads before colour.css. Rules in DESIGN.md sections 1 and 6.
+ * One tile rule: no border, mist on a white section, white on a mist one. Lists are open rows.
+ * #main-content is in each selector so it wins over the !important rules in the older files.
+ */
+#main-content { --tile: #F1F4FA; }
+#main-content :is(.surface-2, .tone-mist, .tone-navy, .burst, .post-inline-cta) { --tile: #fff; }
+
+/* ---------- Page header: words left, one photo or one view right ---------- */
+.page-hero-v2.page-hero-v2 h1 { font-size: clamp(33px, 4.4vw, 62px); line-height: 1.08; letter-spacing: -0.03em; max-width: 17em; }
+.page-hero-v2 .phv-copy > p.kicker { margin: 0 0 14px; font: 500 16px/1.4 var(--font-body) !important; letter-spacing: -0.01em; color: #CFD9F0 !important; }
+.phv-photo { overflow: hidden; border-radius: 12px; aspect-ratio: 4 / 3; max-width: none; } .phv-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (min-width: 960px) { .phv-grid:has(.phv-photo) { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } } @media (max-width: 767px) { .phv-photo { aspect-ratio: 16 / 10; } }
+#main-content .page-hero-v2 .pillar-chips li > * { border: 0 !important; background: #24345F !important; }
+#main-content .reg-fee-strip { gap: 12px 38px; margin-top: 26px; } #main-content .reg-fee-strip > div { padding: 0; border: 0; background: none; } #main-content .reg-fee-strip dt { font-size: 14px; color: #CFD9F0; } #main-content .reg-fee-strip dd { font: 600 24px/1.3 var(--font-display); color: #fff; }
+/* second text on navy, readable on the lightest part of the glow */
+:is(.page-hero-v2, .tone-navy, .burst, .surface-dark) :is(.vw, .vp-wrap, .nx-view, .nx-glass, .v-two) { --v-soft: #DCE4F7; --v-bg: #1A2B5E; --v-solid: #24345F; }
+:is(.page-hero-v2, .tone-navy, .burst) :is(.vw, .nx-view, .nx-glass) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--v-bg); }
+.page-hero-v2 .im-credit { color: #DCE4F7 !important; }
+
+/* ---------- Tiles ---------- */
+#main-content :is(.sticker-card, .block-tile, .reach-tile, .industry-tile, .path-card, .filing-tile, .look-tile, .route-tile, .job-card, .city-tile, .blog-card-v2, .stage-card, .tier-ticket, .contact-tile, .contact-main, .series-card, .launch-banner, .readiness, .rvo, .info-card, .not-included, .gb-cell, .bt-fees, .tabbed-panel, .biz > div, .mini-road li, .bt-climb > div, .ind-stack-links a, .two-cards > *) { border: 0 !important; border-radius: 12px !important; background: var(--tile) !important; box-shadow: none; }
+#main-content a:is(.block-tile, .filing-tile, .look-tile, .route-tile, .city-tile, .blog-card-v2, .ind-stack-links a):hover { background: #E3E9F6 !important; }
+#main-content :is(.sticker-card, .block-tile, .filing-tile, .look-tile, .job-card, .info-card) { padding: 24px; } #main-content .blog-card-v2 { overflow: hidden; } #main-content .blog-card-cover { border-radius: 0; }
+#main-content :is(.sticker-card, .look-tile, .job-card, .info-card) h3 { font: 600 20px/1.3 var(--font-display); letter-spacing: -0.02em; } #main-content :is(.block-tile-name, .industry-tile-name) { font: 600 21px/1.25 var(--font-display); letter-spacing: -0.02em; }
+#main-content .tabbed-panel :is(.bt-parts, .showcase-panel) { background: none !important; } #main-content .stage-card.is-popular, #main-content .tier-ticket.is-popular { transform: none; }
+/* deep colour: trades, goals, marketing. White words and icons. */
+#main-content :is(.industry-tile, .path-card, .reach-tile):is([class*="hue-"]) { background: radial-gradient(380px 300px at 100% 0%, var(--hue-light), transparent 75%), var(--hue) !important; color: var(--hue-on); transition: filter 0.16s ease; } #main-content a:is(.industry-tile, .reach-tile)[class*="hue-"]:hover { filter: brightness(1.12); }
+#main-content :is(.industry-tile, .path-card, .reach-tile)[class*="hue-"] :is(h2, h3, h2 a, h3 a, p, li, strong, .gloss, .industry-tile-name, .industry-tile-line, .reach-tile-title, .reach-tile-kicker, .industry-tile-stack, .industry-tile-more, .block-tile-more, .text-link) { color: #fff !important; }
+#main-content :is(.industry-tile, .path-card, .reach-tile)[class*="hue-"] :is(.industry-tile-icon, .path-card-icon, .reach-tile-icon) { color: #fff !important; } #main-content :is(.industry-tile, .path-card, .reach-tile)[class*="hue-"] :is(.industry-tile-icon, .path-card-icon, .reach-tile-icon) svg { width: 54px; height: 54px; color: #fff; }
+#main-content :is(.industry-tile, .path-card, .reach-tile)[class*="hue-"] svg { color: #fff !important; } #main-content .path-card .ticks li::before { filter: brightness(0) invert(1); background-color: transparent; } #main-content .path-card .mini-chips li { background: none !important; padding: 0 !important; }
+#main-content .path-card-body { padding: 28px 26px; } #main-content .reach-tile { padding: 26px; } #main-content .industry-tile-body { padding: 26px 24px; }
+
+/* ---------- Chips: plain words ---------- */
+#main-content :is(.block-tile-chips span, .mini-chips li, .block-chip, .cost-chip, .reach-chips a) { border: 0 !important; padding: 0 !important; background: none !important; border-radius: 0 !important; font-size: 14.5px; color: var(--ink-2) !important; } #main-content :is(.block-tile-chips, .mini-chips) { gap: 2px 0; flex-wrap: wrap; } #main-content :is(.block-tile-chips span, .mini-chips li):not(:last-child)::after { content: ","; margin-right: 6px; }
+#main-content :is(.filter-chips button, .faq-tab) { border: 0; border-radius: 8px; min-height: 44px; background: #E6EBF6; color: var(--ink); font-weight: 500; } #main-content :is(.filter-chips button, .faq-tab):hover { background: #D9E1F1; } #main-content :is(.filter-chips button, .faq-tab).is-on { background: #1F45C9; color: #fff; }
+
+/* ---------- Questions and lists: open rows ---------- */
+#main-content .faq-list { display: block; border-bottom: 1px solid #D5DCEA; } #main-content .faq-row { padding: 0; border: 0; border-top: 1px solid #D5DCEA; border-radius: 0; background: none; }
+#main-content .faq-row summary { min-height: 60px; padding: 18px 46px 18px 0; font: 600 17px/1.4 var(--font-body); letter-spacing: -0.015em; } #main-content .faq-row summary::after { content: ""; top: 23px; right: 8px; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 2px 2px 0; transform: rotate(45deg); background: none; transition: transform 0.16s ease; } #main-content .faq-row[open] summary::after { top: 28px; transform: rotate(225deg); } #main-content .faq-row p { max-width: 68ch; margin: 0 0 22px; }
+#main-content :is(.limit-list, .addon-chips, .start-steps, .who-chips, .doc-checklist) { gap: 0 clamp(24px, 4vw, 60px); } #main-content :is(.limit-list > div, .addon-chips li, .start-steps li, .who-chips li, .doc-checklist li) { align-items: center; padding: 15px 0; border: 0; border-top: 1px solid #D5DCEA; border-radius: 0; background: none; font-weight: 500; animation: none; }
+#main-content .readiness-list { gap: 0; } #main-content .readiness-list label { padding: 13px 0; border: 0; border-top: 1px solid #D5DCEA; border-radius: 0; } #main-content .who-chips svg { width: 30px; height: 30px; color: #0F1C3F !important; }
+#main-content .readiness-meter { background: #DCE4F3; } #main-content .readiness-fill { background: #1F45C9; } #main-content .readiness-pct { mix-blend-mode: normal; }
+
+/* ---------- Notes: one quiet fill ---------- */
+#main-content :is(.caveat-box, .price-note-box) { align-items: center; padding: 20px 24px; border: 0 !important; border-radius: 12px !important; background: var(--tile) !important; } #main-content :is(.caveat-box, .price-note-box) svg.lucide { color: #0F1C3F !important; width: 34px; height: 34px; }
+#main-content .city-preview { border: 0; background: var(--tile); }
+
+/* ---------- Tables: lines only ---------- */
+#main-content :is(.bt-pair, .bt-hours, .addon-table, .compare, .nx-compare, .compare-wrap, .table-scroll) { border: 0 !important; border-radius: 0; background: none; }
+#main-content :is(.bt-pair, .bt-hours, .addon-table, .compare, .nx-compare) :is(th, td) { background: none; border: 0; border-top: 1px solid #D5DCEA; } #main-content :is(.bt-pair, .bt-hours, .addon-table, .compare, .nx-compare) :is(th, td):first-child { padding-left: 0; }
+#main-content :is(.bt-pair, .bt-hours, .addon-table, .compare, .nx-compare) thead th { background: none; border: 0; color: var(--ink); font-weight: 600; text-transform: none; letter-spacing: -0.01em; } #main-content .bt-pair tbody td { font-weight: 500; } #main-content .bt-hours tbody td:nth-child(3) { color: #1A3BAE; }
+#main-content .compare :is(thead th, tbody th[scope="row"]) { background: #fff; } #main-content :is(.nx-compare, .compare) :is(td, th):is(.is-pick, .is-popular) { background: #E9EEFB; } #main-content .compare .group-row th { background: #fff; text-transform: none; letter-spacing: 0; font: 600 16px/1.4 var(--font-display); color: var(--ink); }
+
+/* ---------- Estimator and calculators ---------- */
+#main-content .est-form fieldset { background: none; padding: 0 0 20px; } #main-content .est-step { background: #0F1C3F; }
+#main-content :is(.est-chips, .est-checks) label { border: 0; border-radius: 8px; background: #E6EBF6; min-height: 46px; } #main-content :is(.est-chips label.is-on, .est-checks label:has(:checked)) { background: #1F45C9; color: #fff; } #main-content .est-checks label:has(:checked) small { color: #fff; } #main-content :is(.est-chips, .est-checks) input { accent-color: #fff; } #main-content :is(.est-needs, .rvo-form) :is(input, select) { border: 1px solid #8894AA; background: #fff; }
+#main-content .est-result { background: #0F1C3F; color: #fff; padding: 28px 26px; } #main-content .est-result :is(h3, p, dt, dd, li, small, svg.lucide, .est-kicker, .est-note) { color: #fff; text-transform: none; letter-spacing: -0.01em; } #main-content .est-result :is(small, dt, .est-note) { color: #CFD9F0; }
+#main-content .est-compare { gap: 0; } #main-content .est-compare li { padding: 11px 0; border: 0; border-top: 1px solid rgba(255, 255, 255, 0.18); border-radius: 0; background: none; } #main-content .est-compare li.is-best { padding-inline: 14px; border-radius: 8px; border-color: transparent; background: #1F45C9; } #main-content .est-compare li.is-best small { color: #fff; } #main-content .est-compare li.is-off { opacity: 0.75; } #main-content .est-totals div { background: #1C2D5F; }
+#main-content .rvo-fill.is-rent { background: #97392B; } #main-content .rvo-fill.is-own { background: #1F45C9; } #main-content .rvo-track { background: #DCE4F3; } #main-content .billing-switch { border: 0; background: #E6EBF6; border-radius: 8px; } #main-content .billing-switch button { border-radius: 8px; } #main-content .billing-switch button[aria-pressed="true"] { background: #1F45C9; }
+
+/* ---------- Coloured bands become navy; green and red panels become theme colours ---------- */
+#main-content .burst { background: radial-gradient(900px 560px at 96% 110%, rgba(47, 91, 236, 0.5), transparent 70%), #0F1C3F; } #main-content .burst .sec-sub { color: #CFD9F0; }
+#main-content .launch-countdown li { border: 0; border-radius: 12px; background: #1C2D5F; -webkit-backdrop-filter: none; backdrop-filter: none; } #main-content .launch-countdown li.is-launch { background: #1F45C9; } #main-content .launch-countdown li.is-launch :is(.lc-step, strong) { color: #fff !important; }
+#main-content .bt-climb .is-own { background: radial-gradient(380px 300px at 100% 0%, #2A7377, transparent 75%), #1D5F63 !important; } #main-content .bt-climb .is-own svg { color: #fff; } #main-content .bt-climb i { background: #E4D9D9; color: #5E2A22; } #main-content .bt-climb i.is-new { background: #97392B; color: #fff; }
+#main-content .nx-trades .tone-green { background: #1D5F63; } #main-content .nx-trades .tone-blue { background: #1F45C9; } #main-content .nx-trades .tone-navy { background: #3C3A85; } #main-content .nx-trades article :is(p, li) { color: #fff; } #main-content .one-card { border-radius: 12px; background: #0F1C3F; } #main-content .one-card svg { width: 46px; height: 46px; color: #fff; }
+
+/* ---------- Small parts inside them ---------- */
+#main-content .bt-parts a { border: 0; background: var(--tile); } #main-content .bt-parts .is-on a { border: 0; background: #1F45C9; } #main-content .tabbed-panel .bt-parts a { background: #E6EBF6; } #main-content .tabbed-panel .bt-parts .is-on a { background: #1F45C9; } #main-content .surface-2 .tabbed-panel .bt-parts a, #main-content .burst .bt-parts a { --tile: #F1F4FA; }
+#main-content .bt-day a { border: 0; background: #24345F; } #main-content .bt-routes li { border: 0; border-radius: 12px; background: var(--tile); } #main-content .bt-routes a { border: 0; } #main-content .tabbed-tab { border: 0; border-radius: 8px; } #main-content .tabbed-tab.is-active svg { color: #fff; }
+#main-content .fm { min-width: 0; height: auto; padding: 0; border: 0; background: none; font-size: 26px; color: #0F1C3F; } #main-content .nx-mock { border: 0; padding: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; } #main-content .mini-road-dot { width: auto; height: auto; justify-self: start; background: none; color: #0F1C3F; } #main-content .mini-road .mono { text-transform: none; font-size: 14px; color: var(--ink-2); }
+#main-content .gb-body svg { width: 42px; height: 42px; padding: 0; border: 0; background: none; color: #0F1C3F; } #main-content .price-note { background: none; padding: 0; }
+#main-content :is(.vs-q, .vs-hit, .vc-msg, .vk, .vp, .vm .them, .vs-hit li) { border: 0; } #main-content .vs-q.is-title { background: none; } #main-content :is(.page-hero-v2, .tone-navy, .burst) :is(.vs-q, .vs-hit) { background: #263A78; } #main-content .vk { background: none; gap: 2px; } #main-content .contact-qr-code { border: 0; }
+#main-content .faq-row summary::after { top: 50%; margin-top: -8px; } #main-content .faq-row[open] summary::after { top: 50%; margin-top: -3px; }
+/* labels: plain words, never a gold chip */
+#main-content :is(.ribbon-badge, .sample-chip-inline, .billing-switch small, .billing-switch span) { border: 0; background: none; color: inherit; box-shadow: none; transform: none; font-weight: 500; }
+#main-content .ribbon-badge { background: #1F45C9; color: #fff; border-radius: 0 12px 0 8px; } #main-content .sample-roadmap > li { border: 0; border-radius: 12px; background: var(--tile); } #main-content .sample-roadmap > li::before { display: none; }
+#main-content .faq-not-here { background: #fff; border: 0; border-radius: 12px; } #main-content .v-brand { border: 0; background: var(--tile); }
+#main-content :is(.nx-sec, .section) ul > li:has(> .photo-ui-layer) { border: 0; }
+#main-content .ro-logos { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-bottom: 22px; } #main-content .ro-logos > span:first-child { color: var(--ink-2); font-weight: 500; }
+#main-content .va-src li, #main-content ol:is(.va-cites, .va-refs) li { border: 0; }
+#main-content .save-chip { background: none; color: inherit; border: 0; padding: 0; font-weight: 500; } #main-content .nx-logos a { border: 0; }
+#main-content .va-a li { border: 0; } #main-content .va-a > svg { box-sizing: border-box; width: 34px; height: 34px; padding: 0; border: 0; background: none; } #main-content .burst .va-a li, #main-content .page-hero-v2 .va-a li { background: #263A78; } #main-content .vn li i { border: 0; } #main-content .vt .some { border: 0; } #main-content :not(.page-hero-v2) > .container .vt .some { background: #E6EBF6; } #main-content .page-hero-v2 .vt .some { background: #2D4288; color: #fff; } #main-content .nx-swatches li { border: 0; }
+#main-content .faq-row summary::after { border-radius: 0; } #main-content .look-tile > div { padding: 0; }
+@media (max-width: 559px) { #main-content .sticker-grid.is-pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); } #main-content .is-pairs .sticker-card { padding: 18px; } #main-content .is-pairs .sticker-card h3 { font-size: 17px; } }
+/* a table or list straight on navy */
+#main-content :is(.burst, .tone-navy) :is(.bt-pair, .bt-hours, .addon-table) :is(th, td) { color: #fff; border-color: rgba(255, 255, 255, 0.2); } #main-content :is(.burst, .tone-navy) :is(.bt-pair, .bt-hours, .addon-table) :is(small, span, p) { color: #CFD9F0; } #main-content :is(.burst, .tone-navy) :is(.bt-pair, .bt-hours) a { color: #AFC0F7; } #main-content :is(.burst, .tone-navy) .bt-hours tbody td:nth-child(3) { color: #fff; } #main-content :is(.burst, .tone-navy) .bt-hours svg { color: #fff; }
+#main-content .nx-glass-card:has(.nx-cost) { padding: 0; background: none; } #main-content .burst .nx-cost { background: #fff; }
+#main-content :is(.caveat-box, .price-note-box) svg.ic-arw { width: 1em; height: 1em; color: inherit !important; } #main-content :is(h1, h2, h3) .gloss { color: inherit; } #main-content .vl-you li { border: 0; }
+#main-content .va-a mark { background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+#main-content .tldr { border: 0; background: #F1F4FA; }
+#main-content .pillar-chips small { color: inherit; font-size: 13px; }
+#main-content .filing-fees > span { padding: 0; border: 0; background: none; }

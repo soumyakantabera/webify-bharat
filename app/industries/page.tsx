@@ -16,6 +16,7 @@ export default function IndustriesPage() {
     <Layout cta={{ title: "Tell us about your trade. We'll show you how we'd build for it.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"industries"} />
       <PageHero
+        photo="market-textile"
         title="Every trade works differently. So does every build."
         sub="A kirana, a clinic and a dealer network each need different things. Pick yours to see a typical day, the usual headaches and how we'd build around them."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Talk about my business" />}
@@ -28,7 +29,7 @@ export default function IndustriesPage() {
             {industryPages.map((ind) => (
               <IndustryTile key={ind.slug} ind={ind} />
             ))}
-            <div className="industry-tile is-other">
+            <div className="industry-tile is-other hue-slate">
               <span className="industry-tile-body">
                 <span className="industry-tile-icon">
                   <Icon name="Sparkle" size={22} />

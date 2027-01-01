@@ -1,3 +1,4 @@
+import { PLAN_PHOTO } from "@/lib/photos";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import { glossify } from "@/components/clarity/glossify";
@@ -54,10 +55,11 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
     <Layout cta={{ title: `Interested in ${stage.name}? We'll scope it for you.`, message: waTier(stage.name), label: "Get my quote" }}>
       <BreadcrumbLd seoKey={`stage:${slug}`} />
       <PageHero
-        kicker={`Pricing · ${stage.name}`}
+        photo={PLAN_PHOTO[stage.slug]}
+        kicker={`${stage.name} plan`}
         title={
           <>
-            <Icon name={stage.icon} size={22} className="stage-ic" /> {stage.name}: {stage.tagline}
+            {stage.name}: {stage.tagline}
           </>
         }
         sub={

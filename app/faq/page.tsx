@@ -25,6 +25,7 @@ export default function FaqPage() {
         }}
       />
       <PageHero
+        photo="IMG-R05"
         title="Questions, answered."
         sub="Straight answers on custom work, pricing, what you own, registrations and support. Search, or pick a topic."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" variant="ghost" label="Ask on WhatsApp" />}

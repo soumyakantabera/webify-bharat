@@ -22,6 +22,8 @@ const LOOK = [
   { icon: "Sparkle", title: "AI assistants", text: "More customers now ask ChatGPT-style tools to recommend a business.", href: "/marketing/ai-visibility" },
 ];
 
+const REACH_HUE: Record<string, string> = { seo: "hue-blue", ads: "hue-steel", local: "hue-teal", "ai-visibility": "hue-indigo", campaigns: "hue-slate" };
+
 export default function MarketingHub() {
   return (
     <Layout cta={{ title: "Tell us where you want to be found.", message: WA_MSG.marketing, label: "Help me get found" }}>
@@ -57,7 +59,7 @@ export default function MarketingHub() {
           <SectionHead id="services-title" title="Pick one, or combine them." sub="Search (SEO), ads (SEM), local maps, AI visibility and WhatsApp campaigns — run for you, reported monthly." />
           <div className="reach-bento">
             {reachServices.map((r) => (
-              <Link key={r.slug} href={`/marketing/${r.slug}`} className={`reach-tile${r.slug === "ai-visibility" ? " is-featured" : ""}`} style={{ ["--accent" as string]: `var(${r.colour})` }}>
+              <Link key={r.slug} href={`/marketing/${r.slug}`} className={`reach-tile ${REACH_HUE[r.slug]}${r.slug === "ai-visibility" ? " is-featured" : ""}`}>
                 {r.slug === "ai-visibility" ? <span className="new-badge">New</span> : null}
                 <span className="reach-tile-icon"><Icon name={r.icon} size={26} /></span>
                 <span className="reach-tile-kicker">{r.short}</span>

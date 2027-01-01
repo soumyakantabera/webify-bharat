@@ -22,6 +22,7 @@ export default async function ContactPage() {
     <Layout cta={{ title: "One message is all it takes.", message: MESSAGE }}>
       <BreadcrumbLd seoKey="contact" />
       <PageHero
+        photo="contact"
         title="The fastest way to reach us is WhatsApp."
         sub="Tell us your business, your city and what you need. A real person replies."
         cta={<WhatsAppCTA message={MESSAGE} context="hero" label="WhatsApp us" />}

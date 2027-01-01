@@ -1,3 +1,4 @@
+import { TRADE_PHOTO } from "@/lib/photos";
 import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import { glossify } from "@/components/clarity/glossify";
@@ -54,6 +55,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           title={`Built around how ${ind.howNoun} actually works.`}
           sub={ind.sub}
           cta={<WhatsAppCTA message={message} context="hero" label={`Talk about my ${ind.place}`} />}
+          photo={TRADE_PHOTO[ind.slug]}
           visual={ind.slug === "real-estate" ? undefined : <TradeView slug={ind.slug} />}
         />
 

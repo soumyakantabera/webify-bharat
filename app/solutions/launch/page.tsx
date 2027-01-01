@@ -33,6 +33,7 @@ export default function Launch() {
     <Layout cta={{ title: "Tell us your idea.", message: path.waMessage, label: path.cta, path: "launch" }}>
       <BreadcrumbLd seoKey={"launch"} />
       <PageHero
+        photo="IMG-R04"
         tone="marigold"
         title="From idea to open-for-business. We set up all of it."
         sub="Registrations, brand, website, payments, WhatsApp and books — ready on launch day, with every customer yours from the first sale."

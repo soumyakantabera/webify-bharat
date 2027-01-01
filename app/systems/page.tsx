@@ -24,6 +24,7 @@ export default function SystemsHub() {
     <Layout tools={false} cta={{ title: "Not sure which parts you need? We'll tell you.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"systems"} />
       <PageHero
+        photo="IMG-B05"
         tone="rani"
         title="Start with the parts you need. Add the rest later."
         sub={

@@ -3,12 +3,15 @@
  * files, sideways scroll, broken links, borders around tiles, and pale text.
  *   npm run build && npm run check            every page
  *   npm run check -- /pricing/ /about/        only these pages
+ *   PART=1/3 npm run check                    a third of the pages; run the three parts side by side
  */
 import { readdirSync } from "node:fs";
 import { fileFor, open, OUT, settle } from "./serve.mjs";
 
 const only = process.argv.slice(2).filter((a) => a.startsWith("/"));
-const pages = only.length ? only : readdirSync(OUT, { recursive: true }).map((f) => `/${String(f).replaceAll("\\", "/")}`).filter((f) => f.endsWith("/index.html") && !f.startsWith("/_next")).map((f) => f.slice(0, -10)).sort();
+const all = only.length ? only : readdirSync(OUT, { recursive: true }).map((f) => `/${String(f).replaceAll("\\", "/")}`).filter((f) => f.endsWith("/index.html") && !f.startsWith("/_next")).map((f) => f.slice(0, -10)).sort();
+const [part, parts] = (process.env.PART ?? "1/1").split("/").map(Number);
+const pages = all.filter((_, i) => i % parts === part - 1);
 const { browser, url, close } = await open();
 const found = { errors: [], failed: [], overflow: [], links: new Set(), borders: new Map(), contrast: [] };
 const note = (map, key, page) => map.set(key, [...new Set([...(map.get(key) ?? []), page])]);
@@ -65,13 +68,15 @@ const measure = async ({ shot, texts }) => {
 };
 
 const lab = await browser.newPage();
-for (const width of [1440, 390]) {
+/* Four browser tabs for each width share the pages, so a full run takes about a minute. */
+const TABS = 4;
+await Promise.all([1440, 390].flatMap((width) => Array.from({ length: Math.min(TABS, pages.length) }, async (_, tab) => {
   const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
   let at = "";
   page.on("pageerror", (e) => found.errors.push(`${at} ${e.message}`));
   page.on("console", (m) => m.type() === "error" && found.errors.push(`${at} ${m.text()}`));
   page.on("response", (r) => r.status() >= 400 && found.failed.push(`${at} ${r.status()} ${r.url()}`));
-  for (const path of pages) {
+  for (const path of pages.filter((_, i) => i % TABS === tab)) {
     at = `${path} at ${width}`;
     await page.goto(url + path);
     await page.evaluate(() => document.querySelectorAll("details").forEach((d) => { d.open = true; }));
@@ -87,7 +92,7 @@ for (const width of [1440, 390]) {
       }).map((e) => `${e.tagName.toLowerCase()}.${[...e.classList].join(".")}`));
       for (const k of boxed) note(found.borders, k, path);
     }
-    if (only.length || ["/", "/prototypes/", "/pricing/", "/what-we-do/", "/industries/restaurant/", "/contact/", "/about/", "/marketing/", "/integrations/", "/blog/"].includes(path)) {
+    {
       await page.addStyleTag({ content: ".wa-cta--float { display: none !important; }" });
       const texts = await page.evaluate(readTexts);
       await page.addStyleTag({ content: "*, *::before, *::after { -webkit-text-fill-color: transparent !important; text-decoration-color: transparent !important; }" });
@@ -96,10 +101,11 @@ for (const width of [1440, 390]) {
     }
   }
   await page.close();
-}
+})));
+for (const list of [found.errors, found.failed, found.overflow, found.contrast]) list.sort();
 await close();
 
-const show = (name, list, max = 40) => { console.log(`\n${name}: ${list.length || "none"}`); list.slice(0, max).forEach((l) => console.log(`  ${l}`)); if (list.length > max) console.log(`  and ${list.length - max} more`); };
+const show = (name, list, max = 40) => { console.log(`\n${name}: ${list.length || "none"}`); list.slice(0, process.env.ALL ? 999 : max).forEach((l) => console.log(`  ${l}`)); if (list.length > max) console.log(`  and ${list.length - max} more`); };
 console.log(`${pages.length} pages at 1440 and 390`);
 show("Errors", found.errors); show("Failed files", found.failed); show("Sideways scroll", found.overflow); show("Broken links", [...found.links]);
 show("Boxes with a border or shadow", [...found.borders].map(([k, v]) => `${k} on ${v.length} (${v.slice(0, 2).join(", ")})`));

@@ -25,6 +25,7 @@ export default function BlogPage() {
     <Layout cta={{ title: "Got a question a guide didn't answer? Ask us.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"blog"} />
       <PageHero
+        photo="blog"
         title="Practical guides for Indian business owners."
         sub="Plain-language guides on getting found, getting paid, WhatsApp, GST and running your business on one system. No jargon, no invented numbers."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" variant="ghost" label="Ask us a question" />}

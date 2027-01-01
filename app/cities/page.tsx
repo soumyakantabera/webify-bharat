@@ -17,6 +17,7 @@ export default function CitiesPage() {
     <Layout cta={{ title: "Wherever you are, we're one WhatsApp away.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"cities"} />
       <PageHero
+        photo="IMG-BL04"
         title="From Leh to Port Blair, same team and same prices."
         sub="We work fully remote over WhatsApp — wherever you are. Same team, same process, same prices in every city."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Talk about my business" />}

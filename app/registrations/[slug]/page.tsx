@@ -35,6 +35,7 @@ export default async function RegistrationPage({ params }: { params: Promise<{ s
     <Layout cta={{ title: `Ready to file ${item.short}? Send us a message.`, message, label }}>
       <BreadcrumbLd seoKey={`registration:${item.slug}`} />
       <PageHero
+        photo="IMG-B06"
         title={`${item.name}, filed for you.`}
         sub={item.forWhom}
         cta={<WhatsAppCTA message={message} context="hero" label={label} />}

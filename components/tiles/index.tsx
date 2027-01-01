@@ -4,7 +4,9 @@ import Link from "next/link";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { getPillar } from "@/lib/pillars";
+import { Photo } from "@/components/site/Photo";
 import type { Path } from "@/lib/paths";
+import type { PhotoId } from "@/lib/photos";
 import type { Stage } from "@/lib/offers";
 import { gstNote } from "@/lib/site";
 import { waTier } from "@/lib/wa";
@@ -34,11 +36,13 @@ export function SectionHead({
   );
 }
 
-/** PathCard (§6.6): colour band, photo, icon, "for you if…", outcomes, pillar chips, CTA. */
+const PATH_HUE: Record<string, string> = { launch: "hue-steel", organise: "hue-indigo", grow: "hue-teal" };
+
+/** PathCard: its own deep colour, icon, "for you if…", outcomes, pillar chips, CTA. */
 export function PathCard({ path, headingLevel = "h3" }: { path: Path; headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
   return (
-    <article className="path-card" style={{ ["--accent" as string]: `var(${path.colour})` }}>
+    <article className={`path-card ${PATH_HUE[path.slug]}`}>
       <div className="path-card-body">
         <span className="path-card-icon">
           <Icon name={path.icon} size={26} />
@@ -136,8 +140,8 @@ export const FOUR_PROMISES = [
 ];
 
 /**
- * Page hero that passes the five-second test (§2.0.6): page purpose in one
- * line, one visual, one WhatsApp CTA — nothing else competing above the fold.
+ * Page header: what the page is for, one line, one WhatsApp button, and on the
+ * right one photo or one working view, never both.
  */
 export function PageHero({
   kicker,
@@ -145,6 +149,7 @@ export function PageHero({
   sub,
   cta,
   visual,
+  photo,
   chips,
   tone = "rani",
 }: {
@@ -153,12 +158,14 @@ export function PageHero({
   sub: ReactNode;
   cta: ReactNode;
   visual?: ReactNode;
+  /** An id from lib/photos.ts. Ignored when there is a visual. */
+  photo?: PhotoId;
   chips?: ReactNode;
   tone?: string;
 }) {
   return (
     <section className={`page-hero-v2 tone-${tone}`} id="hero" aria-labelledby="page-title">
-      <div className={`container phv-grid${visual ? "" : " is-solo"}`}>
+      <div className={`container phv-grid${visual || photo ? "" : " is-solo"}`}>
         <div className="phv-copy">
           {kicker ? <p className="kicker">{kicker}</p> : null}
           <h1 id="page-title">{title}</h1>
@@ -166,7 +173,7 @@ export function PageHero({
           <div className="hero-actions">{cta}</div>
           {chips}
         </div>
-        {visual ? <div className="phv-visual">{visual}</div> : null}
+        {visual ? <div className="phv-visual">{visual}</div> : photo ? <div className="phv-visual phv-photo"><Photo id={photo} eager sizes="(min-width: 960px) 540px, 100vw" /></div> : null}
       </div>
     </section>
   );

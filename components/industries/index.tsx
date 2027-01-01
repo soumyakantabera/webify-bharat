@@ -4,11 +4,14 @@ import { Icon } from "@/components/Icon";
 import { getBlock } from "@/lib/blocks";
 import type { DayMoment, IndustryPage } from "@/lib/industries";
 
+/** Same colours as the trade slides on the home page; neighbours differ. */
+const TRADE_HUE: Record<string, string> = { retail: "hue-teal", restaurant: "hue-indigo", healthcare: "hue-steel", education: "hue-blue", manufacturing: "hue-slate", exporters: "hue-teal", "real-estate": "hue-indigo" };
+
 /** Industry hub tile (§9.8): photo card with the industry colour band. */
 export function IndustryTile({ ind, headingLevel = "h3" }: { ind: IndustryPage; headingLevel?: "h2" | "h3" }) {
   const H = headingLevel;
   return (
-    <Link href={`/industries/${ind.slug}`} className="industry-tile" style={{ ["--accent" as string]: `var(${ind.colour})` }}>
+    <Link href={`/industries/${ind.slug}`} className={`industry-tile ${TRADE_HUE[ind.slug] ?? "hue-slate"}`}>
       <span className="industry-tile-band" aria-hidden="true" />
       <span className="industry-tile-body">
         <span className="industry-tile-icon">
@@ -16,7 +19,7 @@ export function IndustryTile({ ind, headingLevel = "h3" }: { ind: IndustryPage; 
         </span>
         <H className="industry-tile-name">{ind.name}</H>
         <span className="industry-tile-line">{ind.oneLine}</span>
-        <span className="industry-tile-stack">{ind.stack.map((b) => getBlock(b)?.short).join(" · ")}</span>
+        <span className="industry-tile-stack">{ind.stack.map((b) => getBlock(b)?.short).join(", ")}</span>
         <span className="industry-tile-more">See how we'd build it <Arw /></span>
       </span>
     </Link>

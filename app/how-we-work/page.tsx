@@ -15,6 +15,7 @@ export default function HowWeWork() {
     <Layout cta={{ title: "It starts with one WhatsApp message." }}>
       <BreadcrumbLd seoKey="how-we-work" />
       <PageHero
+        photo="IMG-B11"
         title="You always know what happens next, and what it costs."
         sub="We listen first and put the price in writing. Then we build, launch and keep it running."
         cta={<WhatsAppCTA context="hero" label="Say hello" />}

@@ -104,6 +104,9 @@ A section has one idea and one graphic. If two sections look the same, one of th
 | Sheet (slab) | One chart or screen on one sheet. White on mist, mist on white. Padding 20 to 34px. Title left, "Sample data" right | `.vw`, `.nx-view` |
 | Slides | One coloured slide at a time, arrows, and tabs or dots. Swipe on a phone. Never move by themselves | `Slides.tsx` |
 | Service tile or slide | Its colour, 64px white icon, name, one line, price, then the real screen | `Scenes.tsx` |
+| Tile on an inner page | No border. Mist on a white section, white on a mist one, set once by `--tile`. Navy 42px icon | `parts.css` |
+| Trade, goal and marketing tiles | Their own deep colour with a 54px white icon and white words | `parts.css`, `hue-*` |
+| Header photo | `photo="IMG-…"` on `PageHero`, 4:3, 12px radius. Ignored when the header has a working view | `tiles/index.tsx` |
 | Advise and build | Two coloured tiles, a short ticked list, one white button | `Advise.tsx` |
 | Glass card | Navy at 80% with blur, white text, overlapping a screen or photo | `.sc-card`, `.pt-toast` |
 | Trade slide | Its colour, photo, problem and three answers, chart on a white sheet | `Trades.tsx` |
@@ -180,6 +183,7 @@ And these mark a page as machine-made: three equal cards with an icon, title and
 | What | File |
 |---|---|
 | Colour, buttons, slides: loaded last | `app/colour.css` |
+| Inner page tiles, rows, tables, header photo | `app/parts.css` |
 | The layer before it | `app/clear.css` |
 | Prototypes | `app/proto.css`, `components/proto/` |
 | Older layers being retired | every other file in `app/*.css` |

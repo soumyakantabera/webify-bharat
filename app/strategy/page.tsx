@@ -71,6 +71,7 @@ export default function Strategy() {
     <Layout cta={{ title: "One session. A clear plan.", message: WA_MSG.strategy, label: "Book a strategy session" }}>
       <BreadcrumbLd seoKey={"strategy"} />
       <PageHero
+        photo="IMG-R03"
         title="Know what to build before you spend a rupee on it."
         sub="A practical plan for your website, payments, software and marketing — including whether Zoho, Odoo, Google, Microsoft or a custom build fits you best. Then, if you want it, ongoing help with your numbers, profit and marketing."
         cta={<WhatsAppCTA message={WA_MSG.strategy} context="hero" label="Book a strategy session" />}

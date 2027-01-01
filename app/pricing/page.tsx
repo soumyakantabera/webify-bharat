@@ -49,6 +49,7 @@ export default function Pricing() {
     <Layout cta={{ title: "Tell us roughly what you need. We'll send an exact quote." }}>
       <BreadcrumbLd seoKey="pricing" />
       <PageHero
+        photo="IMG-BL06"
         tone="navy"
         title="One flat monthly fee. Not a cut of every order."
         sub={`A small setup fee to start, then one plan that runs everything. ${COMMITMENT_RULE}${gst ? ` Prices ${gst}.` : ""}`}

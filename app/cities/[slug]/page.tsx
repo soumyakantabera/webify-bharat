@@ -88,7 +88,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       />
       <div className="city-page">
       <PageHero
-        kicker={greet ?? `${city.name} · ${city.state}`}
+        kicker={greet ?? `${city.name}, ${city.state}`}
         title={`Custom digital systems for ${city.name} businesses.`}
         sub={`Websites, stores, payments, WhatsApp systems and CRM/ERP — built for how ${city.name} businesses actually work. We work fully remote over WhatsApp.`}
         cta={<WhatsAppCTA message={message} context="hero" label={`I'm in ${city.name}`} />}
@@ -103,7 +103,7 @@ export default async function CityPage({ params }: { params: Promise<{ slug: str
       <section className="section surface-2" id="industries" aria-labelledby="ind-title">
         <div className="container">
           <SectionHead id="ind-title" title={`Local industries going digital in ${city.name}.`} sub="Common trades here. We build for any business." />
-          <div className="sticker-grid is-three">
+          <div className="sticker-grid is-three is-pairs">
             {city.industries.map((name, i) => (
               <StickerCard key={name} icon={industryIcon(name)} title={name} tone={TONES[i % TONES.length]} />
             ))}

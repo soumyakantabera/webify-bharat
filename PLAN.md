@@ -10,7 +10,7 @@ Branch `redesign/clear`. It starts from the version the owner preferred (`21416f
 4. Say clearly that we do both consulting and implementation, customised, with a smooth rollout.
 5. Home page and prototypes first, then a yes from the owner, then the other pages.
 
-**Done:** colour system, buttons, home page, prototype screens. **Next:** phase 2. Where a phase below says "navy or blue", the tile colours in `DESIGN.md` section 2 are allowed too.
+**Done:** colour system, buttons, home page, prototype screens. Phase 2 shared parts. **Next:** phase 3. Where a phase below says "navy or blue", the tile colours in `DESIGN.md` section 2 are allowed too.
 
 ## Where things stand
 
@@ -23,7 +23,7 @@ Branch `redesign/clear`. It starts from the version the owner preferred (`21416f
 | Checks: `npm run check`, `check:prototypes`, `shots` | Done |
 | Inner pages | Working and already in the new colours and fonts, but with older parts |
 
-What `npm run check` finds today on 123 pages: 0 errors, 0 failed files, 0 sideways scroll, 0 broken links, **60 kinds of box with a border or shadow**, **31 pale texts** on the ten pages it measures. The phases below bring both to zero.
+What `npm run check` finds after phase 2 on 123 pages: 0 errors, 0 failed files, 0 sideways scroll, 0 broken links, 5 kinds of box with a border (phone frames and keys inside sample views), no pale text on any page.
 
 ## How every phase works
 
@@ -58,7 +58,7 @@ Start a new session for each phase. It keeps the work focused and costs less.
 
 1. `PageHero`: add an optional `photo` (an id from `lib/photos.ts`) on the right, 12px radius, and keep the view option. Never both. Move the breadcrumb off the headline: on `/pricing/business/` they collide.
 2. Headline sizes from `DESIGN.md` section 3.
-3. Tiles (`.sticker-card`, `.path-card`, `.block-tile`, `.job-card`): no border, quiet fill, one fact each. Remove the pale boxed icons: a tile on white or mist has no icon.
+3. Tiles (`.sticker-card`, `.path-card`, `.block-tile`, `.job-card`): no border, quiet fill, one fact each. Icons big, navy and unboxed (owner, January 2027).
 4. Accordions (`.faq-row`): open rows with lines, same as the home page's questions.
 5. Chips and pills (`.logo-chip`, `.cost-chip`): plain text or a logo, no outline.
 6. Notes (`.caveat-box`, `.price-note-box`, `.rvo`): quiet fill, no border, no side stripe.
@@ -84,8 +84,9 @@ Start a new session for each phase. It keeps the work focused and costs less.
 
 1. Each industry page: its photo in the header, its chart from `Trades.tsx` on a white sheet, headaches as an open list, the day as a timeline on navy.
 2. The app commission steps are red boxes and the own-store panel is solid green. Redraw as one chart: what the app keeps against what you keep, from the same sample order.
-3. Link each trade to its prototype: restaurants, healthcare and manufacturing have one.
-4. Cities: the map, a plain list by region, and shop photos. Only Kolkata has its own street photo; never label a shop photo with another city's name.
+3. The "near me" map lists two restaurants as the neighbours on every trade page, even real estate and factories. Give each trade fitting names.
+4. Link each trade to its prototype: restaurants, healthcare and manufacturing have one.
+5. Cities: the map, a plain list by region, and shop photos. Only Kolkata has its own street photo; never label a shop photo with another city's name.
 
 **Done when** every industry page has one photo, one chart and one link to something that works.
 

@@ -53,6 +53,7 @@ export default function RegistrationsPage() {
     <Layout cta={{ title: "Not sure which filing you need? Ask us.", message: ASK, label: "Ask which filing I need" }}>
       <BreadcrumbLd seoKey="registrations" />
       <PageHero
+        photo="IMG-B07"
         title="GST, Udyam and IEC, filed for you."
         sub="Our fee and the government fee shown separately. Government fees are paid in your name."
         cta={<WhatsAppCTA message={ASK} context="hero" label="Ask which filing I need" />}

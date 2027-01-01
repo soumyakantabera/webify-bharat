@@ -25,6 +25,7 @@ export default function AboutPage() {
     <Layout cta={{ title: "Tell us how your business works. We'll build around it.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey="about" />
       <PageHero
+        photo="IMG-B08"
         title="We build and run software for small Indian businesses."
         sub="Your website, orders, payments and records in one system, with every customer in your own list. We work remotely over WhatsApp, from Kolkata."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Talk to us" />}
