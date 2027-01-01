@@ -127,7 +127,7 @@ export const stages: Stage[] = [
       "Quoted after a Compass session",
     ],
     keyLimits: ["Users: agreed", "Products: agreed", "Locations: agreed", "Unlimited orders & customers"],
-    terms: "40% start · 40% preview · 20% before launch on the setup fee; monthly from launch.",
+    terms: "40% at the start, 40% at the preview and 20% before launch on the setup fee; monthly from launch.",
     photo: "IMG-B09",
   },
 ];
@@ -208,7 +208,7 @@ export const overLimits: { key: LimitKey; label: string; unitSize: number; cells
 ];
 
 export const OVER_LIMIT_RULE =
-  "At 80% of any limit we message you on WhatsApp with both options — a small add-on or the next stage — and tell you which is cheaper. Nothing is charged without your OK.";
+  "At 80% of any limit we message you on WhatsApp with both options, a small add-on or the next stage, and tell you which is cheaper. Nothing is charged without your OK.";
 
 export const OVER_LIMIT_EXAMPLE =
   "A Business client with 6 users and 250 products would pay ₹7,500 + ₹1,800 + ₹1,500 = ₹10,800/month. Command at ₹18,000 adds a full CRM, staff portal, invoicing and integrations — we'll tell you when moving up makes sense.";
@@ -239,7 +239,7 @@ export const addons: Addon[] = [
   { slug: "catalogue", name: "Catalogue management (we update products)", kind: "monthly", availableOn: "Business, Command", price: "₹3,000 / ₹6,000" },
   { slug: "priority", name: "Priority support", kind: "monthly", availableOn: "Starter, Business", price: "₹1,000", amount: 1000 },
   { slug: "brand", name: "Logo & brand basics", kind: "one-time", availableOn: "All", price: "₹10,000", amount: 10000 },
-  { slug: "content", name: "Content writing", kind: "one-time", availableOn: "All", price: "₹1,500 per page · ₹2,500 per article" },
+  { slug: "content", name: "Content writing", kind: "one-time", availableOn: "All", price: "₹1,500 per page, ₹2,500 per article" },
   { slug: "migration", name: "Data migration (Excel or Tally into your system)", kind: "one-time", availableOn: "All", price: "from ₹10,000", amount: 10000 },
   { slug: "custom-dev", name: "Custom feature development", kind: "one-time", availableOn: "All", price: "₹2,500/hour or quoted" },
   { slug: "partner-custom", name: "Partner product customisation (Zoho/Odoo)", kind: "one-time", availableOn: "All", price: "from ₹25,000", amount: 25000 },
@@ -263,7 +263,7 @@ export const OWNERSHIP_LINE =
 
 export const PAYMENT_TERMS = [
   "Starter / Business / Command: setup + first month paid upfront via WhatsApp payment link, then the build starts. Monthly billing starts at launch.",
-  "Custom: 40% start · 40% preview · 20% before launch on the setup fee; monthly from launch.",
+  "Custom: 40% at the start, 40% at the preview and 20% before launch on the setup fee; monthly from launch.",
   "Downgrade: any time; features above the new stage switch off, data kept 30 days.",
   "Cancel: 30 days' notice; full data & content export; system switched off.",
 ];

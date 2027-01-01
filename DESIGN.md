@@ -123,6 +123,12 @@ A section has one idea and one graphic. If two sections look the same, one of th
 
 **Status.** A dot and a word: filled green for done, open ochre ring for waiting, brick square for a problem.
 
+**Forms.** Every form is built from `components/form` (look in `app/form.css`): big choice tiles with a 34px icon and a tick, a stepper with minus and plus for numbers, 58px fields with the unit or icon inside, and a searchable picker for the kind of business that also accepts anything typed. Questions on the left on white, one navy answer on the right that changes while the visitor answers and ends in the WhatsApp button. A long form is split into short numbered steps. Never a bare checkbox list, never a native dropdown.
+
+**Every kind of business.** No trade comes first. `lib/kinds.ts` lists them in alphabetical order, each with its problem, three things we would build, a plan and the closest working system. `KindFinder` shows them on the home page, services and industries. New kinds go there.
+
+**Price lists and groups of facts.** Tabs (`Tabs.tsx`) instead of folded rows, coloured tiles (`.tl`, `.ow`, `.hw` in `app/pages.css`) for two or three parts of one idea. On a phone the plan table shows one plan at a time.
+
 **Working samples.** A sample screen is never still. It has one hint line (`<Try>`), and every button changes something. Trade pages carry their full system right under the header. Inside the systems three parts stay white; the fourth is one deep colour per page (title band, menu button), solid figure tiles and initials. Bronze is waiting, brick is late.
 
 **Logos of the sample businesses.** Every sample business has a logo drawn from its trade (`components/proto/ShopMark.tsx`): plate and cutlery, basket, tooth, book, valve, weave, flats. Icon rules apply: big, thick lines, one plain colour, no box. It sits in the customer app's header and at the top of the owner's menu. A new sample business needs one.

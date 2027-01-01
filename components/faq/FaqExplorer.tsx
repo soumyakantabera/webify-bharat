@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import { SearchField } from "@/components/form";
 
 type Item = { key: string; q: string; a: string; category: string; qNode?: ReactNode; aNode?: ReactNode };
 type Cat = { id: string; label: string; tone: string };
@@ -17,10 +18,7 @@ export function FaqExplorer({ categories, items, notHere }: { categories: Cat[];
 
   return (
     <div className="faq-explorer">
-      <label className="blog-search-box">
-        <span className="sr-only">Search questions</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search — e.g. lock-in, GST, source code" />
-      </label>
+      <SearchField label="Search questions" value={q} onChange={setQ} placeholder="Search questions: Lock-in, GST, source code" />
       <div className="faq-tabs" role="tablist" aria-label="Question categories">
         {tabs.map((t) => (
           <button

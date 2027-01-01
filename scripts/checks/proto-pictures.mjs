@@ -1,5 +1,5 @@
 /**
- * Pictures of the three working systems for the slides on the home page.
+ * Pictures of the seven working systems for the slides on the home page.
  *   npm run build && npm run pictures      then build again, so out/ has them
  * Run it after any visible change in components/proto or app/proto.css.
  */
@@ -11,7 +11,7 @@ const TO = "public/images/proto";
 mkdirSync(TO, { recursive: true });
 const { browser, url, close } = await open();
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 2 });
-for (const id of ["restaurant", "clinic", "dealer"]) {
+for (const id of ["restaurant", "clinic", "dealer", "kirana", "coaching", "exporter", "homes"]) {
   await page.goto("about:blank");
   await page.goto(`${url}/prototypes/#${id}`);
   await page.waitForTimeout(900);

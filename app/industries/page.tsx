@@ -4,6 +4,8 @@ import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { IndustryTile } from "@/components/industries";
+import { KindFinder } from "@/components/site/KindFinder";
+import { Section } from "@/components/site/sections";
 import { PageHero, SectionHead } from "@/components/tiles";
 import { industryPages } from "@/lib/industries";
 import { pageMetadata } from "@/lib/page-seo";
@@ -22,9 +24,12 @@ export default function IndustriesPage() {
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Talk about my business" />}
       />
 
+      <Section id="kinds" title="Find your business" lead="Every kind counts the same here. If yours isn't in the list, type it and send it to us.">
+        <KindFinder />
+      </Section>
       <section className="section surface-2" id="industries" aria-labelledby="ind-title">
         <div className="container">
-          <SectionHead id="ind-title" title="Pick the one closest to yours" />
+          <SectionHead id="ind-title" title="Seven trades in full detail" />
           <div className="industry-grid-v2">
             {industryPages.map((ind) => (
               <IndustryTile key={ind.slug} ind={ind} />

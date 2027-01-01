@@ -24,6 +24,13 @@ export const PROCESS_STOPS: ProcessStop[] = [
   { name: "Care & grow", what: "Your monthly plan: hosting, backups, fixes, change hours, improvements. Move up a stage as you grow.", get: "A partner, not a handover PDF.", colour: "--peacock", icon: "Lifebuoy", photo: "IMG-R05" },
 ];
 
+/** The stops in three parts, as the page shows them. */
+export const PROCESS_PARTS = [
+  { name: "Talk and plan", line: "Nothing to pay yet.", hue: "steel", from: 0, to: 5 },
+  { name: "Build and go live", line: "You see every step before it's public.", hue: "indigo", from: 5, to: 10 },
+  { name: "Every month after", line: "We stay and keep improving it.", hue: "teal", from: 10, to: 11 },
+] as const;
+
 /**
  * Typical durations per path (§9.5 #3, §14 #3). Owner to fill week ranges.
  * MiniGantt stays hidden until `published` is true — never show placeholders.

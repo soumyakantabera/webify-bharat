@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { SearchField } from "@/components/form";
 
 type Item = { slug: string; category: string; text: string; node: ReactNode };
 
@@ -26,10 +27,7 @@ export function BlogSearch({ categories, items, empty }: { categories: { slug: s
 
   return (
     <div className="blog-search">
-      <label className="blog-search-box">
-        <span className="sr-only">Search guides</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search guides — e.g. UPI, WhatsApp, GST" />
-      </label>
+      <SearchField label="Search guides" value={q} onChange={setQ} placeholder="Search guides: UPI, WhatsApp, GST" />
       <div className="filter-chips" role="group" aria-label="Filter by topic">
         {[{ slug: "all", name: "All" }, ...categories].map((c) => (
           <button key={c.slug} type="button" className={cat === c.slug ? "is-on" : undefined} aria-pressed={cat === c.slug} onClick={() => setCat(c.slug)}>

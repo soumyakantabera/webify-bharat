@@ -4,6 +4,7 @@ import Layout from "@/components/Layout";
 import { Advise } from "@/components/site/Advise";
 import { CostChart } from "@/components/site/CostChart";
 import { HeroScreens } from "@/components/site/HeroScreens";
+import { KindFinder } from "@/components/site/KindFinder";
 import { OrderPath } from "@/components/site/OrderPath";
 import { ProtoSlides } from "@/components/site/ProtoSlides";
 import { Faq, GapList, Owns, Plans, Section, Steps } from "@/components/site/sections";
@@ -39,6 +40,9 @@ export default function Home() {
         </div>
       </section>
       <ToolBand />
+      <Section id="kinds" title="Whatever you run, we build around it." lead="Pick your business, or type it. You see what we would build first, and a working system close to it.">
+        <KindFinder />
+      </Section>
       <Section id="advise" title="One team to advise you, and to make it work." tone="mist" lead="We learn how your business runs, plan the change with you, then build it and move your staff across step by step.">
         <Advise />
       </Section>
@@ -58,7 +62,6 @@ export default function Home() {
       </Section>
       <Section id="try" title="Don't take our word for it. Use one." lead="Working systems with sample data. Be the customer on the phone, then the owner at the desk.">
         <ProtoSlides />
-        <p className="nx-after"><Link href="/prototypes#try">Four more: kirana store, coaching, exporter and real estate</Link></p>
       </Section>
       <Section id="how" title="You see the price in writing before you pay anything." tone="navy">
         <div className="nx-scope"><Steps /><ScopeView plan={business.name} setup={business.setup} monthly={business.monthly} /></div>

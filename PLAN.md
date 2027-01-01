@@ -10,7 +10,7 @@ Branch `redesign/clear`. It starts from the version the owner preferred (`21416f
 4. Say clearly that we do both consulting and implementation, customised, with a smooth rollout.
 5. Home page and prototypes first, then a yes from the owner, then the other pages.
 
-**Done:** colour system, buttons, home page, prototype screens. Phase 2 shared parts. **Next:** phase 3. Where a phase below says "navy or blue", the tile colours in `DESIGN.md` section 2 are allowed too.
+**Done:** colour system, buttons, home page, prototype screens. Phase 2 shared parts. Phase 3, services and pricing. **Next:** phase 4. Where a phase below says "navy or blue", the tile colours in `DESIGN.md` section 2 are allowed too.
 
 ## Where things stand
 
@@ -71,7 +71,9 @@ Start a new session for each phase. It keeps the work focused and costs less.
 
 Every still sample became a working one, the contact page writes the first message, each of the seven trade pages carries its own system, and city and marketing pages got the map and AI samples. `npm run smoke` was added.
 
-## Phase 3: Services and pricing
+## Phase 3: Services and pricing (built 1 January 2027, waiting for the owner's yes)
+
+Added at the owner's request: every kind of business on equal footing (`KindFinder`, 35 kinds), one set of form parts, and fuller layouts for `/pricing/`, the plan pages and `/how-we-work/`. `/how-we-build/`, `/work/`, `/services/*` and five old plan names are redirects, so they have no design.
 
 **Pages.** `/what-we-do/`, `/how-we-work/`, `/how-we-build/`, `/work/`, `/pricing/` and 9 pages under it, 7 under `/services/`.
 

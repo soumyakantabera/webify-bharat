@@ -1,12 +1,12 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { featureRows, getStage, limitRows, stages, type FeatureCell, type StageSlug } from "@/lib/offers";
+import { stages, type StageSlug } from "@/lib/offers";
 import { asset } from "@/lib/asset";
 import { getLogo } from "@/lib/logos";
 import { gstNote } from "@/lib/site";
-import { AppWindow, ClipboardCheck, Flag, ListChecks, MessageCircle } from "lucide-react";
-import { services, tradeGroups } from "@/lib/services";
+import { AppWindow, Building2, Check, ClipboardCheck, Flag, KeyRound, ListChecks, MessageCircle, Ruler, Star, Store, Wrench } from "lucide-react";
+import { services } from "@/lib/services";
 import { waTier } from "@/lib/wa";
 
 export function Section({ id, title, children, tone = "white", side, lead }: { id: string; title: string; children: ReactNode; tone?: "white" | "mist" | "navy"; side?: boolean; lead?: ReactNode }) {
@@ -59,25 +59,6 @@ export function GapList() {
   );
 }
 
-export function TradeCards() {
-  return (
-    <div className="nx-trades">
-      {tradeGroups.map((t) => {
-        const plan = getStage(t.plan)!;
-        return (
-          <article key={t.name} className={`tone-${t.tone}`}>
-            <h3>{t.name}</h3>
-            <p>{t.problem}</p>
-            <ul>{t.builds.map((b) => <li key={b}>{b}</li>)}</ul>
-            <p className="nx-fits">Fits the {plan.name} plan, {plan.monthly} a month</p>
-            <p className="nx-more">{t.links.map((l) => <Link key={l.href} href={l.href}>{l.label}</Link>)}</p>
-          </article>
-        );
-      })}
-    </div>
-  );
-}
-
 const STEPS: [typeof Flag, string, string][] = [
   [MessageCircle, "Say hello", "Message us on WhatsApp. A real person replies within a few hours."],
   [AppWindow, "See a prototype", "We walk you through the one closest to your business."],
@@ -103,100 +84,45 @@ const PLAN_LINES: Record<StageSlug, string[]> = {
   custom: ["Built from zero for you", "Dedicated account lead", "Limits agreed with you"],
 };
 
+const PLAN_ICON = { starter: Store, business: Star, command: Building2, custom: Ruler };
+
 export function Plans({ yearly = false, heading: H = "h3" }: { yearly?: boolean; heading?: "h2" | "h3" }) {
   const gst = gstNote();
   return (
     <div className="nx-plans">
-      {stages.map((s) => (
+      {stages.map((s) => { const I = PLAN_ICON[s.slug]; return (
         <article key={s.slug} className={s.popular ? "is-pick" : undefined}>
+          <I size={46} strokeWidth={2.2} aria-hidden="true" className="nx-plan-ic" />
           <div className="nx-plan-top"><H>{s.name}</H>{s.popular ? <span>Suggested start</span> : null}</div>
           <p className="nx-best">{s.bestFor}</p>
           <p className="nx-price">{s.from ? <small>from </small> : null}{s.monthly.replace("from ", "")}<span> / month{gst ? ` ${gst}` : ""}</span></p>
           <p className="nx-setup">{s.setup} setup{yearly ? <><br />{s.slug === "custom" ? "Quoted after a strategy session" : `${s.annual.replace("/yr", "")} if paid yearly`}</> : null}</p>
           <WhatsAppCTA message={waTier(s.name)} context={`plan-${s.slug}`} label={`Ask about ${s.name}`} />
           <ul>{PLAN_LINES[s.slug].map((l) => <li key={l}>{l}</li>)}</ul>
+          <Link href={`/pricing/${s.slug}`} className="nx-plan-more">Everything in {s.name}</Link>
+        </article>
+      ); })}
+    </div>
+  );
+}
+
+const OWN = [
+  { name: "In your name", hue: "blue", icon: KeyRound, items: ["Customer list and every order", "Domain, brand and content", "Bank, payment and WhatsApp accounts", "A full export if you stop"] },
+  { name: "Run by us", hue: "slate", icon: Wrench, items: ["Software code", "Hosting, security and backups", "Fixes, updates and support"] },
+];
+
+/** Who holds what: two coloured tiles. */
+export function Owns() {
+  return (
+    <div className="ow">
+      {OWN.map((o) => (
+        <article key={o.name} className={`hue-${o.hue}`}>
+          <o.icon size={54} strokeWidth={2.1} aria-hidden="true" />
+          <h3>{o.name}</h3>
+          <ul>{o.items.map((i) => <li key={i}><Check size={20} strokeWidth={2.6} aria-hidden="true" />{i}</li>)}</ul>
         </article>
       ))}
     </div>
-  );
-}
-
-/** Plain names for the rows worth comparing; values always come from lib/offers.ts. */
-const COMPARE: [string, string][] = [
-  ["Hosting, SSL, backups, uptime monitoring", "Website, hosting, backups"],
-  ["Google Business Profile setup", "Google profile and SEO basics"],
-  ["White-label (your brand everywhere)", "Your brand everywhere"],
-  ["Online store or booking module", "Online store or bookings"],
-  ["Razorpay / Cashfree payments", "Razorpay or Cashfree payments"],
-  ["Lead & customer tracker (Desk Lite)", "Customer and lead tracker"],
-  ["Owner dashboard (Pulse)", "Owner dashboard"],
-  ["Full CRM/ERP (Desk) — our prototype, or Odoo/Zoho configured", "Full CRM / ERP"],
-  ["Staff portal with roles & access control (Team)", "Staff portal and access control"],
-  ["GST invoicing & payment matching (Ledger)", "GST invoicing and matching"],
-  ["Stripe international payments", "International payments (Stripe)"],
-  ["Registrations filed (our fee)", "Registrations filed"],
-  ["Support", "Support"],
-];
-const LIMITS = ["pages", "users", "products", "automations", "integrations", "locations", "changeHours", "orders"];
-
-function Cell({ v }: { v: FeatureCell | number | null }) {
-  if (v === true || v === "₹0")
-    return (
-      <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#1B6B52" strokeWidth="2.6" role="img" aria-label="Included"><path d="M4 10.5l4 4 8-9" /></svg>
-    );
-  if (v === false || v === null) return <span className="nx-no">Not included</span>;
-  if (typeof v === "number") return <>{v.toLocaleString("en-IN")}</>;
-  if (v === "Full Desk") return <>Full</>;
-  return <>{v.charAt(0).toUpperCase() + v.slice(1)}</>;
-}
-
-export function PlanTable() {
-  const rows = [
-    ...COMPARE.map(([label, name]) => ({ name, cells: featureRows.find((f) => f.label === label)!.cells as Record<StageSlug, FeatureCell | number | null> })),
-    ...LIMITS.map((k) => limitRows.find((l) => l.key === k)!).map((l) => ({ name: l.label.replace(" (non-rollover)", ""), cells: l.cells as Record<StageSlug, FeatureCell | number | null> })),
-  ];
-  return (
-    <div className="nx-scroll" tabIndex={0} role="region" aria-label="Plan comparison table">
-      <table className="nx-compare">
-        <thead>
-          <tr><th scope="col">What you get</th>{stages.map((s) => <th key={s.slug} scope="col" className={s.popular ? "is-pick" : undefined}>{s.name}</th>)}</tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.name}><th scope="row">{r.name}</th>{stages.map((s) => <td key={s.slug} className={s.popular ? "is-pick" : undefined}><Cell v={r.cells[s.slug]} /></td>)}</tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  );
-}
-
-const OWN: [string, "you" | "us"][] = [
-  ["Customer list and every order", "you"],
-  ["Domain, brand and content", "you"],
-  ["Bank, payment and WhatsApp accounts", "you"],
-  ["A full export if you stop", "you"],
-  ["Software code", "us"],
-  ["Hosting, security and backups", "us"],
-  ["Fixes, updates and support", "us"],
-];
-
-/** Who holds what, as a two-column matrix. */
-export function Owns() {
-  return (
-    <table className="nx-own">
-      <thead>
-        <tr><th scope="col"><span className="sr-only">Item</span></th><th scope="col">In your name</th><th scope="col">Run by us</th></tr>
-      </thead>
-      <tbody>
-        {OWN.map(([item, who]) => (
-          <tr key={item}>
-            <th scope="row">{item}</th>
-            {(["you", "us"] as const).map((c) => <td key={c} className={c}>{who === c ? <i><span className="sr-only">Yes</span></i> : null}</td>)}
-          </tr>
-        ))}
-      </tbody>
-    </table>
   );
 }
 

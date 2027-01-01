@@ -30,6 +30,8 @@ import "./clear.css";
 import "./proto.css";
 import "./parts.css";
 import "./try.css";
+import "./form.css";
+import "./pages.css";
 import "./colour.css";
 import { fontVariables } from "./fonts";
 

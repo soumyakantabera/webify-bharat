@@ -118,15 +118,44 @@ function Board() {
   );
 }
 
+/** Exporters: how far each foreign order has got. */
+function Shipments() {
+  const stages = ["Quote", "Advance", "Shipped", "Paid"];
+  const rows: [string, string, number][] = [["Maison Petit", "Lyon, €2,140", 3], ["Hartwell Home", "Leeds, £1,196", 2], ["Oak & Linen", "Austin, $3,480", 4], ["Casa Verde", "Madrid, €960", 1], ["Nordlys", "Oslo, €1,720", 3]];
+  return (
+    <table className="vz-board">
+      <thead><tr><th scope="col">Buyer</th>{stages.map((s) => <th key={s} scope="col">{s}</th>)}</tr></thead>
+      <tbody>{rows.map(([who, what, at]) => <tr key={who}><th scope="row">{who}<small>{what}</small></th>{stages.map((s, i) => <td key={s}><i className={i < at ? (at === 4 ? "c-green" : "c-blue") : ""}><span className="sr-only">{i < at ? "Done" : "Not yet"}</span></i></td>)}</tr>)}</tbody>
+    </table>
+  );
+}
+
+/** Real estate: every flat in the building, floor by floor. */
+function Flats() {
+  const rows: [string, string][] = [["Floor 6", "ossoss"], ["Floor 5", "sshsos"], ["Floor 4", "ssssho"], ["Floor 3", "sosshs"], ["Floor 2", "ssssss"], ["Floor 1", "hsssos"]];
+  const name: Record<string, string> = { s: "Sold", h: "On hold", o: "Open" };
+  return (
+    <>
+      <table className="vz-fees">
+        <thead><tr><td />{["A", "B", "C", "D", "E", "F"].map((m) => <th key={m} scope="col">{m}</th>)}</tr></thead>
+        <tbody>{rows.map(([n, s]) => <tr key={n}><th scope="row">{n}</th>{[...s].map((c, i) => <td key={i} title={`${n}, flat ${"ABCDEF"[i]}: ${name[c]}`}><i className={c === "s" ? "c-blue" : c === "h" ? "r-ochre" : ""}><span className="sr-only">{name[c]}</span></i></td>)}</tr>)}</tbody>
+      </table>
+      <Key items={[["c-blue", "Sold"], ["r-ochre", "On hold"], ["is-open", "Open"]]} />
+    </>
+  );
+}
+
 const TRADES: { name: string; hue: Hue; view: string; pain: string; does: string[]; href: string; chart: ReactNode; photo: PhotoId }[] = [
   { name: "Retail and kirana", hue: "teal", view: "Which regulars are due", pain: "Regulars order on WhatsApp and half the messages get lost.", does: ["A repeat-order list your regulars reorder from", "UPI into the business account, with an invoice each time", "A nudge when a regular is due"], href: "/industries/retail", chart: <Regulars />, photo: "IMG-I-RET-2" },
   { name: "Restaurants", hue: "indigo", view: "Friday's orders by hour", pain: "Your regulars order through the apps, and the apps take a cut.", does: ["A direct-order menu, alongside the apps", "Table bookings and order status on WhatsApp", "Payments matched to orders automatically"], href: "/industries/restaurant", chart: <Hours />, photo: "IMG-I-RES-1" },
   { name: "Clinics", hue: "steel", view: "Tuesday, both chairs", pain: "No-shows, and phone tag with patients all morning.", does: ["Online slots with WhatsApp reminders", "Consultation fee at booking", "Patient follow-ups in one place"], href: "/industries/healthcare", chart: <Chairs />, photo: "IMG-I-CLI-2" },
   { name: "Coaching and education", hue: "blue", view: "Who has paid, month by month", pain: "Enquiries in five notebooks, and fees chased by hand.", does: ["An admissions list from enquiry to enrolled", "Fee instalments with automatic reminders", "Class updates to parents on WhatsApp"], href: "/industries/education", chart: <Fees />, photo: "IMG-I-EDU-1" },
-  { name: "Manufacturers and exporters", hue: "slate", view: "Where every dealer order is", pain: "Dealer orders come by phone; dispatch runs on memory.", does: ["A portal with each dealer's own prices", "Card payments from buyers abroad", "Invoices that flow into Tally"], href: "/industries/manufacturing", chart: <Board />, photo: "IMG-H05" },
+  { name: "Manufacturers and dealers", hue: "slate", view: "Where every dealer order is", pain: "Dealer orders come by phone; dispatch runs on memory.", does: ["A portal with each dealer's own prices", "Orders, production and dispatch on one board", "Invoices that flow into Tally"], href: "/industries/manufacturing", chart: <Board />, photo: "IMG-H05" },
+  { name: "Exporters", hue: "teal", view: "Where every foreign order is", pain: "Quotes, papers and foreign payments each live somewhere else.", does: ["A catalogue with prices in your buyer's currency", "Card payments from buyers abroad", "Every order's papers in one list"], href: "/industries/exporters", chart: <Shipments />, photo: "IMG-I-EXP-2" },
+  { name: "Real estate", hue: "indigo", view: "Which flats are still open", pain: "Leads go cold between the call and the site visit.", does: ["Flats with price and what's still open", "Site visits booked online", "Every lead with a next step and an owner"], href: "/industries/real-estate", chart: <Flats />, photo: "IMG-I-RE-1" },
 ];
 
-const BY_INDUSTRY: Record<string, number> = { retail: 0, restaurant: 1, healthcare: 2, education: 3, manufacturing: 4, exporters: 4 };
+const BY_INDUSTRY: Record<string, number> = { retail: 0, restaurant: 1, healthcare: 2, education: 3, manufacturing: 4, exporters: 5, "real-estate": 6 };
 
 /** One trade's view on its own, for page heroes. */
 export function TradeView({ slug }: { slug: string }) {
@@ -142,6 +171,7 @@ export function TradeView({ slug }: { slug: string }) {
 
 const SLIDES: Slide[] = TRADES.map((t) => ({
   name: t.name,
+  short: t.name.split(" and ")[0],
   hue: t.hue,
   body: (
     <div className="tr">
@@ -159,5 +189,5 @@ const SLIDES: Slide[] = TRADES.map((t) => ({
   ),
 }));
 
-/** Five trades, one coloured slide each. */
+/** Seven trades, one coloured slide each. */
 export const Trades = () => <Slides label="Choose a trade" items={SLIDES} nav="tabs" className="sl-trades" />;

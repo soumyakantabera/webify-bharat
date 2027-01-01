@@ -9,6 +9,7 @@
 - New pages are built from `components/site/*` and `nx-*` classes. Older pages still use the previous markup and should move over.
 - No mascot, no Hinglish lines. Photos come from `lib/photos.ts` through `components/site/Photo.tsx`, never `public/images/real` (old logo painted in). They show kinds of business, not clients.
 - Seven sample systems are in `components/proto`, and small working samples in `components/try` (content in `lib/places.ts`, look in `app/try.css`); rules for both are in `PROTOTYPES.md`. No still sample screens. Money rules live in `components/proto/logic`, never in a screen. Label sample data as sample.
+- Forms use `components/form` only. Every kind of business counts the same: add kinds in `lib/kinds.ts`, alphabetical, never lead with one trade.
 - Every CTA uses waLink() with the page-specific message (§4.2). Messages live in `lib/wa.ts`.
 - Fonts: Stack Sans Notch for headings (`--font-display`), Sora for everything else (`--font-body`), in `app/fonts.ts`.
 - No drop shadows (box-shadow, drop-shadow, text-shadow). Use icons (`<Icon>`, `<Arw>`, all Lucide) instead of text symbols or emoji. No small label above section headings.

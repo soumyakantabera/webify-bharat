@@ -1,9 +1,12 @@
+import { CalendarPlus, Compass, Gauge, LifeBuoy, Megaphone, ReceiptText, Wallet, Wrench } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
 import { ScopeEstimator } from "@/components/pricing";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { Faq, Fold, Plans, PlanTable, Section } from "@/components/site/sections";
+import { Faq, Plans, Section } from "@/components/site/sections";
+import { PlanTable } from "@/components/site/PlanTable";
+import { Tabs } from "@/components/site/Tabs";
 import { PageHero } from "@/components/tiles";
 import { RentVsOwnChart } from "@/components/viz/RentVsOwnChart";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
@@ -17,6 +20,8 @@ import { reachPlans } from "@/lib/reach";
 import { gstNote } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata("pricing");
+
+const ic = { size: 30, strokeWidth: 2.2, "aria-hidden": true } as const;
 
 function AddonTable({ kind }: { kind: "monthly" | "one-time" }) {
   return (
@@ -61,21 +66,25 @@ export default function Pricing() {
           <p className="nx-after">{ANNUAL_RULE}{PARTNER_SETUP.published ? ` ${PARTNER_SETUP.line}` : ""}</p>
         </div>
       </section>
-      <Section id="compare" title="Compare the plans">
+      <Section id="estimator" title="Work out your own price" lead="Four short steps. The price changes as you answer.">
+        <ScopeEstimator paths={paths.map((p) => ({ slug: p.slug, name: p.name, suggestedTier: p.suggestedTier }))} gstNote={gst} />
+      </Section>
+      <Section id="compare" title="Compare the plans" tone="mist">
         <PlanTable />
       </Section>
-      <Section id="terms" title="What costs extra, said upfront" tone="mist">
-        <div className="nx-three">
-          <div><h3>Third-party charges</h3><p>Billed separately by the provider: {THIRD_PARTY_COSTS.map((c, i) => (i ? c.charAt(0).toLowerCase() + c.slice(1) : c)).join(", ").replace("whatsApp", "WhatsApp")}.</p></div>
-          <div><h3>Going over a limit</h3><p>{OVER_LIMIT_RULE}</p></div>
-          <div id="care"><h3>Hosting and support</h3><p>{CARE_LINE} It&apos;s in every plan and never sold separately.</p></div>
+      <Section id="terms" title="What costs extra, said upfront">
+        <div className="tl">
+          <article className="hue-steel"><ReceiptText size={54} strokeWidth={2.1} aria-hidden="true" /><h3>Third-party charges</h3><p>Billed separately by the provider, not by us:</p><ul>{THIRD_PARTY_COSTS.map((c) => <li key={c}>{c}</li>)}</ul></article>
+          <article className="hue-indigo"><Gauge size={54} strokeWidth={2.1} aria-hidden="true" /><h3>Going over a limit</h3><p>{OVER_LIMIT_RULE}</p></article>
+          <article className="hue-teal" id="care"><LifeBuoy size={54} strokeWidth={2.1} aria-hidden="true" /><h3>Hosting and support</h3><p>{CARE_LINE} It&apos;s in every plan and never sold separately.</p></article>
         </div>
       </Section>
-      <Section id="more-prices" title="Everything else we charge for" side>
-        <Fold title="Monthly add-ons" id="addons"><AddonTable kind="monthly" /></Fold>
-        <Fold title="One-time work"><AddonTable kind="one-time" /></Fold>
-        <Fold title="Marketing plans" id="reach">
-          <table className="addon-table">
+      <Section id="more-prices" title="Everything else we charge for" tone="mist">
+        <Tabs side label="Price lists" items={[
+          { id: "addons", name: "Monthly add-ons", icon: <CalendarPlus {...ic} />, body: <AddonTable kind="monthly" /> },
+          { id: "one-time", name: "One-time work", icon: <Wrench {...ic} />, body: <AddonTable kind="one-time" /> },
+          { id: "reach", name: "Marketing plans", icon: <Megaphone {...ic} />, body: (
+<table className="addon-table">
             <thead>
               <tr>
                 <th scope="col">Plan</th>
@@ -95,22 +104,21 @@ export default function Pricing() {
               ))}
             </tbody>
           </table>
-        </Fold>
-        <Fold title="Strategy sessions and advisory">
-          <p>{compassOffers.map((o) => `${o.name.replace("Compass ", "")} ${o.price}`).join(", ")}. {COMPASS_CREDIT.compassCreditable ? COMPASS_CREDIT.line : ""}</p>
-          <p>Ongoing advisory: {advisoryPlans.map((p) => `${p.name.replace("Compass ", "")} ${p.monthly} a month`).join(", ")}. <Link href="/strategy">About strategy</Link></p>
-        </Fold>
-        <Fold title="How and when you pay"><ul className="nx-plain">{PAYMENT_TERMS.map((t) => <li key={t}>{t}</li>)}</ul></Fold>
+          ) },
+          { id: "strategy", name: "Strategy and advice", icon: <Compass {...ic} />, body: <><table className="addon-table">
+            <thead><tr><th scope="col">What</th><th scope="col">Price</th></tr></thead>
+            <tbody>
+              {compassOffers.map((o) => <tr key={o.name}><th scope="row">{o.name.replace("Compass ", "Strategy ")}</th><td>{o.price}</td></tr>)}
+              {advisoryPlans.map((p) => <tr key={p.name}><th scope="row">{p.name.replace("Compass ", "Ongoing advice, ")}</th><td>{p.monthly} a month</td></tr>)}
+            </tbody>
+          </table><p className="nx-after">{COMPASS_CREDIT.compassCreditable ? `${COMPASS_CREDIT.line} ` : ""}<Link href="/strategy">About strategy</Link></p></> },
+          { id: "how-pay", name: "How you pay", icon: <Wallet {...ic} />, body: <ul className="nx-plain">{PAYMENT_TERMS.map((t) => <li key={t}>{t}</li>)}</ul> },
+        ]} />
       </Section>
-      <Section id="tools" title="Work out your own numbers" tone="mist">
-        <Fold title="Estimate your monthly price" id="estimator">
-          <ScopeEstimator paths={paths.map((p) => ({ slug: p.slug, name: p.name, suggestedTier: p.suggestedTier }))} gstNote={gst} />
-        </Fold>
-        <Fold title="What do apps cost you on regulars?" id="rent-vs-own">
-          <RentVsOwnChart stages={PLAN_STAGES.map((s) => ({ slug: s.slug, name: s.name, setup: s.setupAmount, monthly: s.monthlyAmount }))} gstNote={gst} />
-        </Fold>
+      <Section id="rent-vs-own" title="What do apps cost you on regulars?" lead="Put in your own numbers and compare a year of commission with a year of your own channel.">
+        <RentVsOwnChart stages={PLAN_STAGES.map((s) => ({ slug: s.slug, name: s.name, setup: s.setupAmount, monthly: s.monthlyAmount }))} gstNote={gst} />
       </Section>
-      <Section id="faq" title="Pricing questions" side>
+      <Section id="faq" title="Pricing questions" tone="mist" side>
         <Faq items={pickFaqs(["how-pay", "setup-cost", "limits", "downgrade", "lock-in", "source"])} />
       </Section>
     </Layout>

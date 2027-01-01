@@ -57,7 +57,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
           sub={ind.sub}
           cta={<WhatsAppCTA message={message} context="hero" label={`Talk about my ${ind.place}`} />}
           photo={TRADE_PHOTO[ind.slug]}
-          visual={ind.slug === "real-estate" ? undefined : <TradeView slug={ind.slug} />}
+          visual={<TradeView slug={ind.slug} />}
         />
 
         <section className="nx-sec tone-navy" id="prototype" aria-labelledby="proto-title">
