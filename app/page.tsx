@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
+import { Advise } from "@/components/site/Advise";
 import { CostChart } from "@/components/site/CostChart";
-import { Dashboard } from "@/components/site/Dashboard";
+import { HeroScreens } from "@/components/site/HeroScreens";
 import { OrderPath } from "@/components/site/OrderPath";
+import { ProtoSlides } from "@/components/site/ProtoSlides";
 import { Faq, GapList, Owns, Plans, Section, Steps } from "@/components/site/sections";
-import { ServiceScenes, ToolGrid } from "@/components/site/Scenes";
+import { ServiceSlides, ToolGrid } from "@/components/site/Scenes";
 import { Trades } from "@/components/site/Trades";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { pickFaqs } from "@/lib/faq-core";
@@ -27,19 +29,22 @@ export default function Home() {
           <div className="nx-hero-row">
             <h1 id="hero-title">Stop renting your own customers.</h1>
             <div>
-              <p>One system for your website, orders, payments, WhatsApp and billing. Built for your business, and run for you every month.</p>
+              <p>Consulting and implementation, customised to your business. We plan one system for your website, orders, payments and billing, build it, and move your team onto it smoothly.</p>
               <div className="nx-acts">
                 <WhatsAppCTA context="hero" label="Chat on WhatsApp" />
                 <Link href="/pricing" className="nx-btn-line">See pricing</Link>
               </div>
             </div>
           </div>
-          <Dashboard />
+          <HeroScreens />
         </div>
       </section>
       <section className="nx-strip" aria-label="Tools we work with">
         <div className="nx-wrap"><span>Works with what you already use</span><ToolGrid ids={TOOLS} /></div>
       </section>
+      <Section id="advise" title="One team to advise you, and to make it work." tone="mist" lead="We learn how your business runs, plan the change with you, then build it and move your staff across step by step.">
+        <Advise />
+      </Section>
       <Section id="gap" title="The tools are great. The gap is everything in between.">
         <GapList />
       </Section>
@@ -48,12 +53,14 @@ export default function Home() {
         <div className="nx-week"><View title="And a whole week of them, in rupees"><OrderFlow /></View></div>
       </Section>
       <Section id="services" title="Four services. Pick one to start.">
-        <ServiceScenes />
+        <ServiceSlides />
         <p className="nx-after">Screens show sample data. Hosting, backups and WhatsApp support are in every plan; setup fees are on the <Link href="/pricing">pricing page</Link>.</p>
       </Section>
       <Section id="who" title="What you'd open every morning" tone="mist">
         <Trades />
-        <p className="nx-after"><Link href="/prototypes">Try a working sample</Link></p>
+      </Section>
+      <Section id="try" title="Don't take our word for it. Use one." lead="Three working systems with sample data. Be the customer on the phone, then the owner at the desk.">
+        <ProtoSlides />
       </Section>
       <Section id="how" title="You see the price in writing before you pay anything." tone="navy">
         <div className="nx-scope"><Steps /><ScopeView plan={business.name} setup={business.setup} monthly={business.monthly} /></div>

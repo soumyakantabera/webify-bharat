@@ -5,6 +5,7 @@ const ORDERS = [
   ["Farida K.", "WhatsApp", "₹2,115", "Link sent", "After payment"],
   ["Joseph M.", "Counter", "₹430", "UPI received", "Sent"],
   ["Kavita R.", "WhatsApp", "₹1,905", "UPI received", "Sent"],
+  ["Imran Q.", "Website", "₹720", "UPI received", "Sent"],
 ];
 const HISTORY: [string, number][] = [["Aug", 1180], ["Sep", 1310], ["Oct", 1620], ["Nov", 1275], ["Dec", 1390], ["Jan", 1240]];
 

@@ -1,9 +1,10 @@
-import { ArrowUpRight, Check, Globe, LayoutDashboard, Lock, Megaphone, Navigation, Search, ShoppingBag } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Globe, LayoutDashboard, Lock, Megaphone, Navigation, Search, ShoppingBag } from "lucide-react";
 import Link from "next/link";
 import { area, curveMonotoneX, line } from "d3-shape";
 import { LogoChip } from "@/components/LogoChip";
 import { EXAMPLE } from "@/lib/examples";
 import { getLogo } from "@/lib/logos";
+import { Slides, type Hue } from "@/components/site/Slides";
 import { services } from "@/lib/services";
 
 /** The four services, each with the screens it gives you. Everything inside a scene is sample content. */
@@ -82,21 +83,26 @@ function System() {
   );
 }
 
+/** A few streets, the way to the shop, and its pin. */
+export const MapArt = () => (
+  <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice">
+    <rect width="560" height="360" fill="#DFE7F6" />
+    <g transform="rotate(-11 280 180) translate(-60 -60)">
+      {[0, 78, 142, 232, 300, 384, 462, 548, 630].flatMap((x, i, xs) => [0, 66, 140, 196, 282, 344, 420].map((y, j, ys) => i < xs.length - 1 && j < ys.length - 1 ? <rect key={`${i}-${j}`} x={x + 4} y={y + 4} width={xs[i + 1] - x - 8} height={ys[j + 1] - y - 8} rx="3" fill={i === 3 && (j === 1 || j === 2) ? "#C9E4D8" : (i * 5 + j * 3) % 7 === 2 ? "#EDF2FB" : "#FAFBFE"} /> : null))}
+      <path d="M142 420V282H300V140H462" fill="none" stroke="#1F45C9" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round" />
+      <circle cx="142" cy="420" r="10" fill="#1F45C9" stroke="#fff" strokeWidth="4" />
+    <g transform="translate(462 140) rotate(11)"><path d="M0 0C-8 -14 -19 -20 -19 -35A19 19 0 0 1 19 -35C19 -20 8 -14 0 0Z" fill="#B23A2A" stroke="#fff" strokeWidth="2.5" /><circle cy="-35" r="7" fill="#fff" /></g>
+    </g>
+  </svg>
+);
+
 function Marketing() {
   const weeks: [number, number, number][] = [[3, 3, 1], [4, 3, 2], [5, 4, 3], [6, 4, 3]];
   return (
     <>
       <div className="sc-win is-map" style={{ left: 30, right: -50, top: 0 }}>
         {bar("kirana store near me", Search)}
-        <svg viewBox="0 0 560 360" preserveAspectRatio="xMidYMid slice">
-          <rect width="560" height="360" fill="#DFE7F6" />
-          <g transform="rotate(-11 280 180) translate(-60 -60)">
-            {[0, 78, 142, 232, 300, 384, 462, 548, 630].flatMap((x, i, xs) => [0, 66, 140, 196, 282, 344, 420].map((y, j, ys) => i < xs.length - 1 && j < ys.length - 1 ? <rect key={`${i}-${j}`} x={x + 4} y={y + 4} width={xs[i + 1] - x - 8} height={ys[j + 1] - y - 8} rx="3" fill={i === 3 && (j === 1 || j === 2) ? "#C9E4D8" : (i * 5 + j * 3) % 7 === 2 ? "#EDF2FB" : "#FAFBFE"} /> : null))}
-            <path d="M142 420V282H300V140H462" fill="none" stroke="#1F45C9" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round" />
-            <circle cx="142" cy="420" r="10" fill="#1F45C9" stroke="#fff" strokeWidth="4" />
-          <g transform="translate(462 140) rotate(11)"><path d="M0 0C-8 -14 -19 -20 -19 -35A19 19 0 0 1 19 -35C19 -20 8 -14 0 0Z" fill="#B23A2A" stroke="#fff" strokeWidth="2.5" /><circle cy="-35" r="7" fill="#fff" /></g>
-          </g>
-        </svg>
+        <MapArt />
       </div>
       <div className="sc-card" style={{ left: 54, bottom: 28, width: 232 }}>
         <strong>Enquiries this month</strong>
@@ -109,6 +115,9 @@ function Marketing() {
 
 const MARK = { website: Globe, orders: ShoppingBag, system: LayoutDashboard, marketing: Megaphone } as Record<string, typeof Globe>;
 
+const HUE: Record<string, Hue> = { website: "blue", orders: "teal", system: "indigo", marketing: "steel" };
+const GO: Record<string, string> = { website: "See the website plan", orders: "See the orders plan", system: "See the system plan", marketing: "See marketing" };
+
 const SCENE = { website: Site, orders: Orders, system: System, marketing: Marketing } as Record<string, () => React.JSX.Element>;
 
 export function ServiceScenes() {
@@ -118,7 +127,7 @@ export function ServiceScenes() {
         const Scene = SCENE[s.slug];
         const I = MARK[s.slug];
         return (
-          <li key={s.slug} className={`sc is-${s.slug}`}>
+          <li key={s.slug} className={`sc is-${s.slug} hue-${HUE[s.slug]}`}>
             <div className="sc-copy">
               <I className="sc-mark" size={48} strokeWidth={1.4} aria-hidden="true" />
               <h3><Link href={s.href}>{s.name}<ArrowUpRight size={22} strokeWidth={2} aria-hidden="true" /></Link></h3>
@@ -130,6 +139,36 @@ export function ServiceScenes() {
         );
       })}
     </ul>
+  );
+}
+
+/** The same four, one wide slide each. Home page. */
+export function ServiceSlides() {
+  return (
+    <Slides
+      label="Our four services"
+      className="sl-services"
+      items={services.map((s) => {
+        const Scene = SCENE[s.slug];
+        const I = MARK[s.slug];
+        return {
+          name: s.name,
+          hue: HUE[s.slug],
+          body: (
+            <div className={`sc is-${s.slug}`}>
+              <div className="sc-copy">
+                <I className="sc-mark" size={48} strokeWidth={1.4} aria-hidden="true" />
+                <h3>{s.name}</h3>
+                <p>{s.line}</p>
+                <p className="sc-price"><strong>{s.price}</strong> a month</p>
+                <Link href={s.href} className="hue-btn">{GO[s.slug]}<ArrowRight size={18} strokeWidth={2} aria-hidden="true" /></Link>
+              </div>
+              <div className="sc-stage" aria-hidden="true"><Scene /></div>
+            </div>
+          ),
+        };
+      })}
+    />
   );
 }
 

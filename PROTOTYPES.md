@@ -31,7 +31,7 @@ Rules for changing or adding one:
 9. Payment never asks for a PIN or a card number, and says no money moves.
 10. Add each new flow to `scripts/checks/prototypes.mjs` with the sums written out.
 
-Look: white screens; a navy rail with white icons; the shop's own colour only inside its customer app (restaurant brick `#A93626`, clinic green `#1B6B52`, dealer blue `#1F45C9`). Owner's actions are always blue or navy.
+Look: white screens; a navy rail with white icons; the shop's own colour only inside its customer app (restaurant indigo `#3C3A85`, clinic teal `#1D5F63`, dealer blue `#1F45C9`), which the chosen tab and charts on the owner's screen share.
 
 ## 1. Restaurant: Annapurna Rasoi, Kolkata
 

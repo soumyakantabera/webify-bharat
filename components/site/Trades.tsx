@@ -1,8 +1,8 @@
-"use client";
-
-import { useState, type ReactNode } from "react";
+import { ArrowRight, Check } from "lucide-react";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Photo } from "@/components/site/Photo";
+import { Slides, type Hue, type Slide } from "@/components/site/Slides";
 import type { PhotoId } from "@/lib/photos";
 
 /** What the owner would look at each morning, one real view per trade. All figures are sample data. */
@@ -118,12 +118,12 @@ function Board() {
   );
 }
 
-const TRADES: { name: string; view: string; pain: string; does: string[]; href: string; chart: ReactNode; photo: PhotoId }[] = [
-  { name: "Retail and kirana", view: "Which regulars are due", pain: "Regulars order on WhatsApp and half the messages get lost.", does: ["A repeat-order list your regulars reorder from", "UPI into the business account, with an invoice each time", "A nudge when a regular is due"], href: "/industries/retail", chart: <Regulars />, photo: "IMG-I-RET-2" },
-  { name: "Restaurants", view: "Friday's orders by hour", pain: "Your regulars order through the apps, and the apps take a cut.", does: ["A direct-order menu, alongside the apps", "Table bookings and order status on WhatsApp", "Payments matched to orders automatically"], href: "/industries/restaurant", chart: <Hours />, photo: "IMG-I-RES-1" },
-  { name: "Clinics", view: "Tuesday, both chairs", pain: "No-shows, and phone tag with patients all morning.", does: ["Online slots with WhatsApp reminders", "Consultation fee at booking", "Patient follow-ups in one place"], href: "/industries/healthcare", chart: <Chairs />, photo: "IMG-I-CLI-2" },
-  { name: "Coaching and education", view: "Who has paid, month by month", pain: "Enquiries in five notebooks, and fees chased by hand.", does: ["An admissions list from enquiry to enrolled", "Fee instalments with automatic reminders", "Class updates to parents on WhatsApp"], href: "/industries/education", chart: <Fees />, photo: "IMG-I-EDU-1" },
-  { name: "Manufacturers and exporters", view: "Where every dealer order is", pain: "Dealer orders come by phone; dispatch runs on memory.", does: ["A portal with each dealer's own prices", "Card payments from buyers abroad", "Invoices that flow into Tally"], href: "/industries/manufacturing", chart: <Board />, photo: "IMG-H05" },
+const TRADES: { name: string; hue: Hue; view: string; pain: string; does: string[]; href: string; chart: ReactNode; photo: PhotoId }[] = [
+  { name: "Retail and kirana", hue: "teal", view: "Which regulars are due", pain: "Regulars order on WhatsApp and half the messages get lost.", does: ["A repeat-order list your regulars reorder from", "UPI into the business account, with an invoice each time", "A nudge when a regular is due"], href: "/industries/retail", chart: <Regulars />, photo: "IMG-I-RET-2" },
+  { name: "Restaurants", hue: "indigo", view: "Friday's orders by hour", pain: "Your regulars order through the apps, and the apps take a cut.", does: ["A direct-order menu, alongside the apps", "Table bookings and order status on WhatsApp", "Payments matched to orders automatically"], href: "/industries/restaurant", chart: <Hours />, photo: "IMG-I-RES-1" },
+  { name: "Clinics", hue: "steel", view: "Tuesday, both chairs", pain: "No-shows, and phone tag with patients all morning.", does: ["Online slots with WhatsApp reminders", "Consultation fee at booking", "Patient follow-ups in one place"], href: "/industries/healthcare", chart: <Chairs />, photo: "IMG-I-CLI-2" },
+  { name: "Coaching and education", hue: "blue", view: "Who has paid, month by month", pain: "Enquiries in five notebooks, and fees chased by hand.", does: ["An admissions list from enquiry to enrolled", "Fee instalments with automatic reminders", "Class updates to parents on WhatsApp"], href: "/industries/education", chart: <Fees />, photo: "IMG-I-EDU-1" },
+  { name: "Manufacturers and exporters", hue: "slate", view: "Where every dealer order is", pain: "Dealer orders come by phone; dispatch runs on memory.", does: ["A portal with each dealer's own prices", "Card payments from buyers abroad", "Invoices that flow into Tally"], href: "/industries/manufacturing", chart: <Board />, photo: "IMG-H05" },
 ];
 
 const BY_INDUSTRY: Record<string, number> = { retail: 0, restaurant: 1, healthcare: 2, education: 3, manufacturing: 4, exporters: 4 };
@@ -140,24 +140,24 @@ export function TradeView({ slug }: { slug: string }) {
   );
 }
 
-export function Trades() {
-  const [at, setAt] = useState(0);
-  const t = TRADES[at];
-  return (
-    <div className="nx-trade">
-      <div className="nx-trade-tabs" role="group" aria-label="Choose a trade">
-        {TRADES.map((x, i) => <button key={x.name} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>{x.name}</button>)}
-      </div>
-      <div className="nx-trade-photo"><Photo key={t.photo} id={t.photo} sizes="(min-width: 960px) 440px, 100vw" /></div>
-      <div className="nx-trade-copy">
+const SLIDES: Slide[] = TRADES.map((t) => ({
+  name: t.name,
+  hue: t.hue,
+  body: (
+    <div className="tr">
+      <div className="tr-photo"><Photo id={t.photo} sizes="(min-width: 960px) 480px, 100vw" /></div>
+      <div className="tr-copy">
         <h3>{t.pain}</h3>
-        <ul>{t.does.map((d) => <li key={d}>{d}</li>)}</ul>
-        <p><Link href={t.href}>More on {t.name.toLowerCase()}</Link></p>
+        <ul>{t.does.map((d) => <li key={d}><Check size={18} strokeWidth={2.4} aria-hidden="true" />{d}</li>)}</ul>
+        <Link href={t.href} className="hue-btn">More on {t.name.toLowerCase()}<ArrowRight size={18} strokeWidth={2} aria-hidden="true" /></Link>
       </div>
-      <figure className="nx-view" key={t.name}>
+      <figure className="nx-view">
         <figcaption><strong>{t.view}</strong><span>Sample data</span></figcaption>
         {t.chart}
       </figure>
     </div>
-  );
-}
+  ),
+}));
+
+/** Five trades, one coloured slide each. */
+export const Trades = () => <Slides label="Choose a trade" items={SLIDES} nav="tabs" className="sl-trades" />;

@@ -1,4 +1,4 @@
-# Design rules: Clear Navy
+# Design rules: Clear Navy, with serious colour
 
 Read this before changing anything visual. If the code and this file disagree, fix one of them in the same commit. The home page (`/`) and `/prototypes` are finished examples of every rule here. When unsure, open them and match them.
 
@@ -8,11 +8,11 @@ Read this before changing anything visual. If the code and this file disagree, f
 
 ## 1. Seven principles
 
-1. **Light first.** White and mist pages. Navy is for the page header, one process section, and the service tiles. A page is never mostly dark.
-2. **Blue and navy are the only surface colours.** Green, ochre and brick live inside data: a chart series, a status dot, a warning. They never fill a section, band or tile. The one exception is a shop's own colour inside its own customer app in the prototypes.
+1. **Light first.** White and mist pages. Navy is for the page header and one process section. A page is never mostly dark.
+2. **Three parts theme, one part colour.** White, mist, navy and blue fill about three quarters of a page. The other quarter is deep and muted: teal, indigo, steel and slate, on tiles, slides, tabs and prototypes. Section backgrounds stay white, mist or navy. Never yellow, orange, red, lime or bright purple as a surface: the owner rejected them as not serious.
 3. **One surface per thing.** No box inside a box, no frame around a frame, no border around a tile or slab. Fill and space hold things together.
 4. **Lists stay open.** A comparison or a list is rows with thin lines between them, not a grid of boxes.
-5. **Icons are white line drawings**, on navy, blue or a photo. Nothing behind them. On a white or mist section, use no icon.
+5. **Icons are white line drawings**, on navy, a coloured tile or a photo. Nothing behind them. On a white or mist section, use no icon.
 6. **Glass only where something is behind it.** Blur belongs over a photo, a screen or a page that scrolls under it.
 7. **Show the real thing.** A working screen with a plausible day in it, labelled "Sample data". Never grey bars, stock phrases or invented results.
 
@@ -29,17 +29,29 @@ Read this before changing anything visual. If the code and this file disagree, f
 | White | `#FFFFFF` | Pages, sheets on mist |
 | Line | `#E3E8F1` | Lines between rows |
 
+Tile colours. Use the `hue-*` classes in `app/colour.css`; never write the hex in a component. Values follow the muted steps used by finance and enterprise design systems (Razorpay Blade, IBM Carbon).
+
+| Class | Hex | Service | Trade |
+|---|---|---|---|
+| `hue-blue` | `#1F45C9` | Website | Coaching, dealer portal |
+| `hue-teal` | `#1D5F63` | Orders and payments, implementation | Retail, the clinic prototype |
+| `hue-indigo` | `#3C3A85` | Business system, consulting | Restaurants |
+| `hue-steel` | `#24527A` | Marketing | Clinics |
+| `hue-slate` | `#34435F` | | Manufacturers, exporters |
+
+Two neighbours never share a colour. White text on all of them passes 4.5:1.
+
 Data colours, always with a word or a shape beside them:
 
 | Meaning | On white | On navy |
 |---|---|---|
-| Orders, website, main series | `#1F45C9` | `#7D98F8` |
-| Paid, done | `#1B6B52`, bars `#1E8560` | `#38B582` |
-| Waiting, due, second series | `#7A5700`, bars `#C08A00` | `#D9A32B` |
-| Cost, late, problem | `#A33225`, bars `#B23A2A` | `#E0644F` |
+| Main series | `#1F45C9` | `#8FA5F5` |
+| Paid, done, second series | text `#1B6B52`, bars `#2A7377` | `#7FBFC1` |
+| Waiting, due, third series | text `#6E4F0E`, bars `#A98237` | `#CDB07A` |
+| Cost, late, problem | `#97392B` | `#D98E80` |
 | Everything else | `#33446F` | `#C6D1EE` |
 
-Gradients: only navy to blue, only in a page header, a navy section or a service tile, and only as one soft light from a corner. Never on a button, chip, card or heading.
+Gradients: one soft light from a corner, in the same colour, in a page header, a navy section or a coloured tile. Never on a button, chip, card or heading.
 
 ## 3. Type
 
@@ -90,18 +102,20 @@ A section has one idea and one graphic. If two sections look the same, one of th
 | Part | Rule | Made by |
 |---|---|---|
 | Sheet (slab) | One chart or screen on one sheet. White on mist, mist on white. Padding 20 to 34px. Title left, "Sample data" right | `.vw`, `.nx-view` |
-| Service tile | Navy to blue, 48px white icon, name, one line, price, then the real screen | `Scenes.tsx` |
+| Slides | One coloured slide at a time, arrows, and tabs or dots. Swipe on a phone. Never move by themselves | `Slides.tsx` |
+| Service tile or slide | Its colour, 48px white icon, name, one line, price, then the real screen | `Scenes.tsx` |
+| Advise and build | Two coloured tiles, a short ticked list, one white button | `Advise.tsx` |
 | Glass card | Navy at 80% with blur, white text, overlapping a screen or photo | `.sc-card`, `.pt-toast` |
-| Trade view | Underlined word tabs, photo, problem and three answers, chart | `Trades.tsx` |
+| Trade slide | Its colour, photo, problem and three answers, chart on a white sheet | `Trades.tsx` |
 | Steps | White 34px icons on navy, title, one line. Only for a real sequence | `Steps` |
 | Plans | Four white tiles, the suggested one navy. Never more than one navy | `Plans` |
 | Open list | Rows with lines between | `GapList`, `Owns`, `Faq` |
 | Photo | 12px radius, no caption overlay unless it is a glass card | `Photo.tsx` |
 | Field | White, 48px, 1px `#8894AA`, 3px blue outline on focus. The one place a border is allowed | |
 
-**Buttons.** Main: blue, white text, 48 to 54px. On navy or blue: white with navy text. Second: `#E8EDF8` with ink text; on navy, white at 14%. Flat, no gradient. One main button per section.
+**Buttons.** WhatsApp: deep green `#147A47`, white text, the WhatsApp icon, on every ground, and the only green button. Everything else is blue. On a coloured tile: white with navy text and an arrow (`hue-btn`). 48 to 54px, flat.
 
-**Tabs.** Words in a row, the chosen one blue with a 3px underline. Not pills, not boxes.
+**Tabs.** Filled blocks, 8px radius. The chosen one takes its full colour, the rest its pale tint. On navy the rest are raised navy.
 
 **Status.** A dot and a word: filled green for done, open ochre ring for waiting, brick square for a problem.
 
@@ -136,6 +150,7 @@ Use `components/site/Photo.tsx` with an id from `lib/photos.ts`. Never `public/i
 - Name things the way an owner would: "customer list", not "CRM data". Say what happens: "Chat on WhatsApp".
 - Short sentences. No "unlock", "seamless", "empower", "solution", "one-stop".
 - No em dashes, no middle dots between items. Use a comma or a new line.
+- We sell consulting and implementation, customised, with a smooth rollout. Say it through what we do; "best ever" and other claims we cannot prove stay out.
 - Never invent a number, client, review or award. We are new, and we say so.
 - Example businesses come from `lib/examples.ts`. Errors say what happened and what to do.
 
@@ -150,7 +165,7 @@ These were tried and rejected by the owner:
 - Stripes, slanted bands, line or grid textures.
 - Two rectangles for one icon, or an icon in a tinted box.
 - Borders or glowing edges around tiles and slabs.
-- Big brown, red, green or yellow slabs.
+- Bright or playful colour: gold, coral, lime, vivid green or purple, and big brown, red or yellow slabs.
 - A navy square with an icon beside every heading.
 - Every list turned into boxes.
 - Childish drawings, mascots, cartoon people, blobs.
@@ -162,7 +177,8 @@ And these mark a page as machine-made: three equal cards with an icon, title and
 
 | What | File |
 |---|---|
-| Final layer, loaded near the end | `app/clear.css` |
+| Colour, buttons, slides: loaded last | `app/colour.css` |
+| The layer before it | `app/clear.css` |
 | Prototypes | `app/proto.css`, `components/proto/` |
 | Older layers being retired | every other file in `app/*.css` |
 | Fonts | `app/fonts.ts`, `app/fonts/` |

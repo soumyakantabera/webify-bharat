@@ -28,6 +28,7 @@ import "./theme.css";
 import "./glass.css";
 import "./clear.css";
 import "./proto.css";
+import "./colour.css";
 import { fontVariables } from "./fonts";
 
 export const viewport: Viewport = {

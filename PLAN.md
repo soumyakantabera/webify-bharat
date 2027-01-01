@@ -2,6 +2,16 @@
 
 Branch `redesign/clear`. It starts from the version the owner preferred (`21416f7`), not from the last one (`redesign/navy`), and brings over only the good parts. The public site changes only when a branch goes into `main`.
 
+## Owner's decisions, 1 January 2027
+
+1. Three parts current theme to one part colour, in serious, muted tones. Bright gold, coral, green and violet were tried and rejected.
+2. WhatsApp buttons are green everywhere; other buttons are blue.
+3. Slides in four places on the home page: under the headline, services, trades, working samples.
+4. Say clearly that we do both consulting and implementation, customised, with a smooth rollout.
+5. Home page and prototypes first, then a yes from the owner, then the other pages.
+
+**Done:** colour system, buttons, home page, prototype screens. **Next:** phase 2. Where a phase below says "navy or blue", the tile colours in `DESIGN.md` section 2 are allowed too.
+
 ## Where things stand
 
 | Done in the starter | State |

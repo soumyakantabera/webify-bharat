@@ -4,6 +4,8 @@ import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
 import { chromium } from "playwright";
 
+/* CHROME wins; otherwise use the browser cloud sessions come with, if it is there. */
+const CHROME = process.env.CHROME ?? (existsSync("/opt/pw-browsers/chromium") ? "/opt/pw-browsers/chromium" : "");
 const BASE = "/webify-bharat";
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain", ".xml": "application/xml", ".ico": "image/x-icon" };
 export const OUT = join(process.cwd(), "out");
@@ -28,7 +30,7 @@ export async function open() {
     createReadStream(file).pipe(res);
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
-  const browser = await chromium.launch(process.env.CHROME ? { executablePath: process.env.CHROME, args: ["--no-sandbox"] } : {});
+  const browser = await chromium.launch(CHROME ? { executablePath: CHROME, args: ["--no-sandbox"] } : {});
   return { browser, url: `http://127.0.0.1:${server.address().port}${BASE}`, close: async () => { await browser.close(); server.closeAllConnections(); server.close(); } };
 }
 
