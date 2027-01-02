@@ -1,4 +1,3 @@
-import { waLink } from "@/lib/wa-link";
 import type { PlanSlug } from "@/lib/estimator";
 
 export type Registration = {
@@ -114,8 +113,4 @@ export function getRegistration(slug: string) {
 /** §4.2 "Start my [filing]" message. */
 export function registrationMessage(item: Registration) {
   return `Hi! I want help with ${item.short} registration.`;
-}
-
-export function registrationChat(item: Registration) {
-  return waLink(registrationMessage(item));
 }

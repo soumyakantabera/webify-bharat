@@ -50,8 +50,6 @@ export type PhotoId = keyof typeof PHOTOS;
 /** One photo for each trade and each blog topic. */
 export const TRADE_PHOTO: Record<string, PhotoId> = { retail: "IMG-I-RET-2", restaurant: "IMG-I-RES-1", healthcare: "IMG-I-CLI-2", education: "IMG-I-EDU-1", manufacturing: "IMG-H05", exporters: "IMG-I-EXP-2", "real-estate": "IMG-I-RE-1" };
 export const PLAN_PHOTO: Record<string, PhotoId> = { starter: "IMG-B03", business: "IMG-H01", command: "IMG-H05", custom: "IMG-BL07" };
-export const REACH_PHOTO: Record<string, PhotoId> = { seo: "IMG-BL05", ads: "IMG-BL03", local: "IMG-BL04", "ai-visibility": "IMG-R05", campaigns: "IMG-B04" };
-export const PART_PHOTO: Record<string, PhotoId> = { site: "IMG-BL04", store: "IMG-B02", pay: "IMG-BL02", chat: "IMG-R05", pulse: "IMG-B05", ledger: "IMG-B06", file: "IMG-B07", desk: "market-counter", team: "IMG-B11", workspace: "IMG-B08", connect: "IMG-N01" };
 const TOPIC_PHOTOS: Record<string, PhotoId[]> = {
   start: ["IMG-BL01", "IMG-R04", "IMG-P02"],
   payments: ["IMG-BL02", "IMG-H01", "IMG-B06"],

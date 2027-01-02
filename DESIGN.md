@@ -29,7 +29,7 @@ Read this before changing anything visual. If the code and this file disagree, f
 | White | `#FFFFFF` | Pages, sheets on mist |
 | Line | `#E3E8F1` | Lines between rows |
 
-Tile colours. Use the `hue-*` classes in `app/colour.css`; never write the hex in a component. Values follow the muted steps used by finance and enterprise design systems (Razorpay Blade, IBM Carbon).
+Tile colours. Use the `hue-*` classes in `app/site.css`; never write the hex in a component. Values follow the muted steps used by finance and enterprise design systems (Razorpay Blade, IBM Carbon).
 
 | Class | Hex | Service | Trade |
 |---|---|---|---|
@@ -104,8 +104,8 @@ A section has one idea and one graphic. If two sections look the same, one of th
 | Sheet (slab) | One chart or screen on one sheet. White on mist, mist on white. Padding 20 to 34px. Title left, "Sample data" right | `.vw`, `.nx-view` |
 | Slides | One coloured slide at a time, arrows, and tabs or dots. Swipe on a phone. Never move by themselves | `Slides.tsx` |
 | Service tile or slide | Its colour, 64px white icon, name, one line, price, then the real screen | `Scenes.tsx` |
-| Tile on an inner page | No border. Mist on a white section, white on a mist one, set once by `--tile`. Navy 42px icon | `parts.css` |
-| Trade, goal and marketing tiles | Their own deep colour with a 54px white icon and white words | `parts.css`, `hue-*` |
+| Tile on an inner page | No border. Mist on a white section, white on a mist one, set once by `--tile`. Navy 42px icon | `site.css` |
+| Trade, goal and marketing tiles | Their own deep colour with a 54px white icon and white words | `site.css`, `hue-*` |
 | Header photo | `photo="IMG-…"` on `PageHero`, 4:3, 12px radius. Ignored when the header has a working view | `tiles/index.tsx` |
 | Advise and build | Two coloured tiles, a short ticked list, one white button | `Advise.tsx` |
 | Glass card | Navy at 80% with blur, white text, overlapping a screen or photo | `.sc-card`, `.pt-toast` |
@@ -123,11 +123,13 @@ A section has one idea and one graphic. If two sections look the same, one of th
 
 **Status.** A dot and a word: filled green for done, open ochre ring for waiting, brick square for a problem.
 
-**Forms.** Every form is built from `components/form` (look in `app/form.css`): big choice tiles with a 34px icon and a tick, a stepper with minus and plus for numbers, 58px fields with the unit or icon inside, and a searchable picker for the kind of business that also accepts anything typed. Questions on the left on white, one navy answer on the right that changes while the visitor answers and ends in the WhatsApp button. A long form is split into short numbered steps. Never a bare checkbox list, never a native dropdown.
+**Forms.** Every form is built from `components/form` (look in `app/site.css`): big choice tiles with a 34px icon and a tick, a stepper with minus and plus for numbers, 58px fields with the unit or icon inside, and a searchable picker for the kind of business that also accepts anything typed. Questions on the left on white, one navy answer on the right that changes while the visitor answers and ends in the WhatsApp button. A long form is split into short numbered steps. Never a bare checkbox list, never a native dropdown.
 
 **Every kind of business.** No trade comes first. `lib/kinds.ts` lists them in alphabetical order, each with its problem, three things we would build, a plan and the closest working system. `KindFinder` shows them on the home page, services and industries. New kinds go there.
 
-**Price lists and groups of facts.** Tabs (`Tabs.tsx`) instead of folded rows, coloured tiles (`.tl`, `.ow`, `.hw` in `app/pages.css`) for two or three parts of one idea. On a phone the plan table shows one plan at a time.
+**A working sample on every page that sells or explains a system.** If the page is about something a visitor could use, let them use it there, on a navy band, with one line saying what to try. Several samples go in one set of tabs (`SampleTabs.tsx`). Pages that only inform (policies, questions) need none.
+
+**Price lists and groups of facts.** Tabs (`Tabs.tsx`) instead of folded rows, coloured tiles (`.tl`, `.ow`, `.hw` in `app/site.css`) for two or three parts of one idea. On a phone the plan table shows one plan at a time.
 
 **Industry pages.** Same order on every trade: photo in the header, the morning screen with its chart on the trade's colour (`TradePanel`), the working system on navy, headaches as an open list with a big icon, the day on navy, the parts it starts with, what you keep (`KeepOrder` for apps that take a cut, `KeepEnquiry` for listings that charge per lead), the map and the AI answer side by side, questions. In those two charts blue is what stays with the owner, steel is new people, brick is what the other side takes, bronze is the payment fee. The visitor puts in their own rates; the starting numbers are called examples.
 
@@ -224,12 +226,9 @@ And these mark a page as machine-made: three equal cards with an icon, title and
 
 | What | File |
 |---|---|
-| Colour, buttons, slides: loaded last | `app/colour.css` |
-| Inner page tiles, rows, tables, header photo | `app/parts.css` |
-| The layer before it | `app/clear.css` |
-| Inner page layouts, by page | `app/pages.css` |
-| Prototypes | `app/proto.css`, `components/proto/` |
-| Older layers being retired | every other file in `app/*.css` |
+| Ground rules, header, footer, charts | `app/base.css` |
+| The seven sample systems | `app/proto.css`, `components/proto/` |
+| Inner pages, working samples, forms, then colour as the last part | `app/site.css` |
 | Fonts | `app/fonts.ts`, `app/fonts/` |
 | Home sections | `components/site/` |
 | Page header, tiles on inner pages | `components/tiles/index.tsx` |

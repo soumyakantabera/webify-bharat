@@ -73,10 +73,6 @@ export function getCity(slug: string) {
   return cities.find((c) => c.slug === slug);
 }
 
-export function getZone(id: CityZone) {
-  return CITY_ZONES.find((z) => z.id === id)!;
-}
-
 /** "Namaskar, Mumbai!" — or null while the greeting awaits verification. */
 export function cityGreeting(c: City) {
   return c.greetingVerified === false ? null : `${c.greeting}, ${c.name}!`;

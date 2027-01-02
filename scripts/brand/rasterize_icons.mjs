@@ -3,7 +3,7 @@
  * Run after build_logos.py: node scripts/brand/rasterize_icons.mjs
  * Uses Playwright's Chromium (preinstalled in the dev container).
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
@@ -28,7 +28,7 @@ const jobs = [
   { svg: "scripts/brand/apple.svg", out: "public/apple-touch-icon.png", size: 180 },
 ];
 
-const browser = await playwright.chromium.launch();
+const browser = await playwright.chromium.launch(existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {});
 const page = await browser.newPage();
 for (const job of jobs) {
   await page.setViewportSize({ width: job.size, height: job.size });

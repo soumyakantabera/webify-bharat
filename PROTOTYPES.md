@@ -32,7 +32,7 @@ Rules for changing or adding one:
 9. Payment never asks for a PIN or a card number, and says no money moves.
 10. Add each new flow to `scripts/checks/prototypes.mjs` or `prototypes-trades.mjs` with the sums written out.
 
-Look: white screens and a navy rail with white icons. On the owner's screen each page has its own deep colour (`--t` in `app/colour.css`: blue, teal, indigo, steel, slate, in rail order) for the menu button, title band and chosen row. Key figures are solid tiles; people get initials on a colour (`Face`); bronze means waiting, brick means late. The customer app keeps the shop's colour: restaurant and real estate indigo, clinic and exporter teal, dealer blue, kirana steel, coaching navy.
+Look: white screens and a navy rail with white icons. On the owner's screen each page has its own deep colour (`--t` in `app/site.css`: blue, teal, indigo, steel, slate, in rail order) for the menu button, title band and chosen row. Key figures are solid tiles; people get initials on a colour (`Face`); bronze means waiting, brick means late. The customer app keeps the shop's colour: restaurant and real estate indigo, clinic and exporter teal, dealer blue, kirana steel, coaching navy.
 
 ## 1. Restaurant: Annapurna Rasoi, Kolkata
 
@@ -119,4 +119,4 @@ Look: white screens and a navy rail with white icons. On the owner's screen each
 
 ## The small samples on other pages
 
-`components/try` holds the working panels: search, map, AI answer, ads, campaign, report, store, chat, dashboard, invoice, filings, leads, access, mail, tools and brand. Content per trade is in `lib/places.ts`, rules in `logic/tools.ts`, look in `app/try.css`. Each has one line saying what to try, and every button changes something. `npm run smoke` presses them all.
+`components/try` holds the working panels: search, map, AI answer, ads, campaign, report, store, chat, dashboard, invoice, filings, leads, access, mail, tools, brand, filing finder, papers list, monthly charges and city search. `components/site/SampleTabs.tsx` puts several in one set of tabs. Content per trade is in `lib/places.ts`, rules in `logic/tools.ts`, look in `app/site.css`. Each has one line saying what to try, and every button changes something. `npm run smoke` presses them all.

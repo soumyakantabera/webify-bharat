@@ -87,8 +87,9 @@ await Promise.all([1440, 390].flatMap((width) => Array.from({ length: Math.min(T
     if (over > 0) found.overflow.push(`${at} by ${over}px`);
     if (width === 1440) {
       for (const l of await page.evaluate(() => [...document.querySelectorAll("a[href]")].map((a) => a.getAttribute("href")))) if (l.startsWith("/") && !fileFor(l)) found.links.add(`${l} on ${path}`);
+      /* Left out on purpose: form fields and tick boxes, phone frames, and the ring that marks a free or low slot in a chart. */
       const boxed = await page.evaluate(() => [...document.querySelectorAll("main *")].filter((e) => {
-        if (e.closest("svg") || e.matches("input, select, textarea, a, button, .logo-chip *, .logo-badge")) return false;
+        if (e.closest("svg") || e.matches("input, select, textarea, a, button, .logo-chip *, .logo-badge, .fm-field > div, .sc-phone, .pt-glass, i.slot, i.r-ochre")) return false;
         const c = getComputedStyle(e), r = e.getBoundingClientRect();
         return r.width > 60 && r.height > 30 && (["Top", "Right", "Bottom", "Left"].every((s) => parseFloat(c[`border${s}Width`]) > 0 && !/, 0\)$|transparent/.test(c[`border${s}Color`])) || c.boxShadow !== "none");
       }).map((e) => `${e.tagName.toLowerCase()}.${[...e.classList].join(".")}`));

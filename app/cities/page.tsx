@@ -1,10 +1,12 @@
 import { KeyRound, MessageCircle, MonitorSmartphone } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { CityExplorer } from "@/components/cities/CityExplorer";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Section } from "@/components/site/sections";
 import { IndiaDotMap } from "@/components/svg/IndiaDotMap";
+import { CitySearch } from "@/components/try/CitySearch";
 import { PageHero } from "@/components/tiles";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { cities, CITY_ZONES } from "@/lib/cities";
@@ -30,7 +32,11 @@ export default function CitiesPage() {
         <CityExplorer zones={CITY_ZONES.map(({ id, label }) => ({ id, label }))} map={<IndiaDotMap />} items={list.map(({ slug, zone, name, state, hub }) => ({ slug, zone, name, state: state.split(" (")[0], hub }))} />
       </Section>
 
-      <Section id="remote" title="No office visit needed">
+      <Section id="near" title="“Near me” works the same in every city" side lead={<>People search by what they need, then pick from the map. See what a filled-in profile does for you. <Link href="/marketing/local">How we look after it</Link>.</>}>
+        <CitySearch />
+      </Section>
+
+      <Section id="remote" title="No office visit needed" tone="mist">
         <div className="tl">
           <article className="hue-teal"><MessageCircle {...ic} /><h3>WhatsApp first</h3><p>Questions, updates and approvals happen in one chat with the team building your system.</p></article>
           <article className="hue-indigo"><MonitorSmartphone {...ic} /><h3>We show you on a call</h3><p>We show progress on a short call or video. You don&apos;t need a laptop to follow along.</p></article>

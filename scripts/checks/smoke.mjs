@@ -5,7 +5,7 @@
  */
 import { open, settle } from "./serve.mjs";
 
-const PAGES = ["", "prototypes", "what-we-do", "marketing", "marketing/local", "marketing/ads", "marketing/ai-visibility", "systems", "systems/store", "systems/pulse", "systems/team", "systems/ledger", "systems/pay", "systems/chat", "systems/desk", "marketing/campaigns", "industries", "industries/retail", "industries/restaurant", "industries/healthcare", "industries/education", "industries/manufacturing", "industries/exporters", "industries/real-estate", "cities", "cities/jaipur", "cities/shimla", "cities/kolkata", "pricing", "pricing/business", "pricing/starter", "pricing/command", "pricing/custom", "solutions/launch", "solutions/organise", "solutions/grow", "registrations", "strategy", "how-we-work", "integrations", "contact", "faq", "blog", "blog/upi-payment-gateway-msme", "blog/zomato-commission-vs-own-ordering", "blog/clinic-whatsapp-appointments-india", "registrations/gst", "registrations/uk-vat", "about"];
+const PAGES = ["", "prototypes", "what-we-do", "marketing", "marketing/local", "marketing/ads", "marketing/ai-visibility", "systems", "systems/store", "systems/pulse", "systems/team", "systems/ledger", "systems/pay", "systems/chat", "systems/desk", "marketing/campaigns", "industries", "industries/retail", "industries/restaurant", "industries/healthcare", "industries/education", "industries/manufacturing", "industries/exporters", "industries/real-estate", "cities", "cities/jaipur", "cities/shimla", "cities/kolkata", "pricing", "pricing/business", "pricing/starter", "pricing/command", "pricing/custom", "solutions/launch", "solutions/organise", "solutions/grow", "registrations", "strategy", "how-we-work", "integrations", "contact", "faq", "blog", "blog/upi-payment-gateway-msme", "blog/zomato-commission-vs-own-ordering", "blog/clinic-whatsapp-appointments-india", "registrations/gst", "registrations/charges", "registrations/uk-vat", "about"];
 const [part, of] = (process.env.PART ?? "1/1").split("/").map(Number);
 const mine = PAGES.filter((_, i) => i % of === part - 1);
 const WIDTHS = [[360, 740], [768, 1024], [1440, 900]];
@@ -47,7 +47,7 @@ const look = () => {
 async function use(page) {
   const dead = [];
   let pressed = 0;
-  const roots = page.locator(".vw:visible, .pt:visible, .es:visible, .kf:visible, .rl:visible, .km:visible, .cf:visible, .pc-nav:visible, .tbs-nav:visible, .pt-pick:visible, .gn:visible");
+  const roots = page.locator(".vw:visible, .pt:visible, .es:visible, .kf:visible, .rl:visible, .km:visible, .cf:visible, .pc-nav:visible, .tbs-nav:visible, .pt-pick:visible, .gn:visible, .cs:visible, .cv:visible");
   for (let i = 0; i < (await roots.count()); i++) {
     const r = await roots.nth(i).evaluate(async (root) => {
       const out = { n: 0, dead: [] };

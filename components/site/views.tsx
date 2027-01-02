@@ -8,7 +8,7 @@ export { AccessView, BrandView, ChatView, ConnectView, FilingView, InvoiceView, 
 /**
  * Flow charts and the scope sheet. The samples people can use live in components/try. All content is invented sample
  * data, labelled as such, and uses the names in lib/examples.ts.
- * They sit on white panels, or on dark glass inside navy sections (theme.css).
+ * They sit on white panels, or on dark glass inside navy sections (app/base.css).
  */
 const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`;
 

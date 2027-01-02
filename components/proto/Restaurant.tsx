@@ -2,7 +2,7 @@
 
 import { BookCheck, ChartColumn, Check, ClipboardList, MessageCircle, ReceiptText, Users, UtensilsCrossed } from "lucide-react";
 import { useReducer, useState } from "react";
-import { bill, CATS, customers, dayEntry, dish, DISHES, FREE_FROM, hours, initial, isOpen, lineText, nextStage, OFFER, OFFER_FROM, orderTotal, priceOf, reducer, sold, today, YOU, type Cat, type Line, type Mode, type Order, type Portion, type Spice } from "./logic/restaurant";
+import { bill, CATS, customers, dayEntry, dish, DISHES, FREE_FROM, hours, initial, isOpen, lineText, OFFER, OFFER_FROM, orderTotal, priceOf, reducer, sold, today, YOU, type Cat, type Line, type Mode, type Order, type Portion, type Spice } from "./logic/restaurant";
 import { clock, inr, inr2, sum } from "./logic/shared";
 import { Back, Chat, Choice, Desk, Figures, Phone, Sheet, Stage, Stepper, Switch, Table, Tag, Upi } from "./ui";
 import { ShopMark } from "./ShopMark";

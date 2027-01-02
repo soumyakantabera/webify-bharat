@@ -4,6 +4,7 @@ import Link from "next/link";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Section } from "@/components/site/sections";
+import { ChargesView } from "@/components/try/ChargesView";
 import { PageHero } from "@/components/tiles";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { pageMetadata } from "@/lib/page-seo";
@@ -43,6 +44,9 @@ export default function ChargesPage() {
       </Section>
       <Section id="running" title="When your system is running" tone="mist" lead={<>Our own prices are on <Link href="/pricing">the pricing page</Link>.</>}>
         <List rows={RUNNING} />
+      </Section>
+      <Section id="month" title="Add up one month" lead="Change the numbers to yours. Every rate comes from the company that bills it.">
+        <ChargesView />
       </Section>
     </Layout>
   );

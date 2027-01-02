@@ -76,13 +76,3 @@ export function BrowserBar({ title }: { title: string }) {
     </g>
   );
 }
-
-/** "Sample data" chip — mandatory on any mock showing numbers (§13). */
-export function SampleChip({ x, y }: { x: number; y: number }) {
-  return (
-    <g>
-      <rect x={x} y={y} width="62" height="16" rx="8" fill={C.haldiT} stroke={C.haldi} />
-      <Label x={x + 31} y={y + 11} size={8} anchor="middle">Sample data</Label>
-    </g>
-  );
-}

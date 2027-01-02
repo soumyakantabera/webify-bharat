@@ -3,7 +3,6 @@ import QRCode from "qrcode";
 import { ToolBand } from "@/components/site/ToolBand";
 import Footer, { type CtaBand } from "./Footer";
 import Header from "./Header";
-import Motion from "./Motion";
 import { OrgJsonLd } from "./JsonLd";
 import { WaEnhancer } from "./WaEnhancer";
 import { GlossFloat } from "./GlossFloat";
@@ -30,7 +29,6 @@ export default async function Layout({ children, cta, tools = true }: { children
         Skip to content
       </a>
       <OrgJsonLd />
-      <Motion />
       <Header />
       <main id="main-content">
         {children}

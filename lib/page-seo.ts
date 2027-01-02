@@ -311,22 +311,6 @@ export function getPageSeo(key: string): PageSeo {
   return { ...fallback, answer: ANSWERS[key] ?? fallback.answer };
 }
 
-export function seoHead(key: string) {
-  const s = getPageSeo(key);
-  return {
-    meta: [
-      { title: s.title },
-      { name: "description", content: s.description },
-      { name: "keywords", content: s.keywords.join(", ") },
-      { property: "og:title", content: s.title },
-      { property: "og:description", content: s.description },
-      { property: "og:url", content: `${SITE_URL}${s.path}` },
-      { name: "robots", content: "index, follow" },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}${s.path}` }],
-  };
-}
-
 export function pageMetadata(key: string) {
   const s = getPageSeo(key);
   const base = SITE_URL;

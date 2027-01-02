@@ -4,6 +4,7 @@ import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { IndustryTile } from "@/components/industries";
+import { Systems } from "@/components/proto";
 import { KindFinder } from "@/components/site/KindFinder";
 import { Section } from "@/components/site/sections";
 import { PageHero } from "@/components/tiles";
@@ -26,6 +27,9 @@ export default function IndustriesPage() {
 
       <Section id="kinds" title="Find your business" lead="Every kind counts the same here. If yours isn't in the list, type it and send it to us.">
         <KindFinder />
+      </Section>
+      <Section id="try" title="Use a system like yours" tone="navy" lead="Seven working samples. Be the customer first, then the owner. Nothing you do here is saved.">
+        <Systems />
       </Section>
       <Section id="industries" title="Seven trades in full detail" tone="mist" lead="A working system, the usual headaches and a typical day for each.">
         <div className="industry-grid-v2">

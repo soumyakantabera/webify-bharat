@@ -1,4 +1,4 @@
-/** Brand data for /brand. Colours mirror :root in app/globals.css. */
+/** Brand data for /brand. Colours mirror :root in app/base.css. */
 export const PALETTE = [
   { name: "Navy", hex: "#0F1C3F", role: "Hero, how it works, footer", light: false },
   { name: "Blue", hex: "#1F45C9", role: "Buttons, links, main chart series", light: false },

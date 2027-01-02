@@ -1,6 +1,6 @@
 import { sankey, sankeyJustify } from "d3-sankey";
 
-/** Series colours: s1 blue, s2 green, s3 ochre, s4 brick, s5 ink. They switch to lighter steps on dark glass (theme.css). */
+/** Series colours: s1 blue, s2 green, s3 ochre, s4 brick, s5 ink. They switch to lighter steps on dark glass (app/base.css). */
 export type Series = "s1" | "s2" | "s3" | "s4" | "s5";
 type Node = { id: string; name: string; c: Series; note?: string };
 type Link = { source: string; target: string; value: number };

@@ -22,16 +22,6 @@ export type BlockGroup = "sell" | "talk" | "run" | "see";
 /** Filter chips on the Systems hub (content-plan §9.6). */
 export type BlockFilter = "sell" | "pay" | "talk" | "track" | "comply" | "connect";
 
-export const BLOCK_FILTERS: { id: BlockFilter | "all"; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "sell", label: "Sell" },
-  { id: "pay", label: "Get paid" },
-  { id: "talk", label: "Talk" },
-  { id: "track", label: "Track" },
-  { id: "comply", label: "Comply" },
-  { id: "connect", label: "Connect" },
-];
-
 export type Block = {
   slug: BlockSlug;
   name: string;
@@ -52,7 +42,7 @@ export type Block = {
   /** Key into lib/channels.ts. */
   channelSlug?: string;
   includedFrom?: "starter" | "business" | "command";
-  /** Image slot id from lib/images.ts. */
+  /** Image slot id. */
   photo: string;
   /** Signature SVG component name (§6.10). */
   svg: string;
@@ -64,13 +54,6 @@ export type Block = {
   pricing: { included: string; addon?: { slug: string; on: string } };
   faqs: { q: string; a: string }[];
 };
-
-export const BLOCK_GROUPS: { id: BlockGroup; label: string; slugs: BlockSlug[] }[] = [
-  { id: "sell", label: "Sell & get paid", slugs: ["site", "store", "pay"] },
-  { id: "talk", label: "Talk", slugs: ["chat"] },
-  { id: "run", label: "Run the business", slugs: ["desk", "team", "workspace", "ledger", "file"] },
-  { id: "see", label: "See & connect", slugs: ["pulse", "connect"] },
-];
 
 export const blocks: Block[] = [
   {
@@ -421,8 +404,6 @@ export const blocks: Block[] = [
     ],
   },
 ];
-
-export const BLOCK_REPEAT_LINE = "Eleven blocks. Endless combinations. One is yours.";
 
 export function getBlock(slug: string) {
   return blocks.find((b) => b.slug === slug);

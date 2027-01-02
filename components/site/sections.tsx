@@ -6,7 +6,6 @@ import { asset } from "@/lib/asset";
 import { getLogo } from "@/lib/logos";
 import { gstNote } from "@/lib/site";
 import { AppWindow, Building2, Check, ClipboardCheck, Flag, KeyRound, ListChecks, MessageCircle, Ruler, Star, Store, Wrench } from "lucide-react";
-import { services } from "@/lib/services";
 import { waTier } from "@/lib/wa";
 
 export function Section({ id, title, children, tone = "white", side, lead }: { id: string; title: string; children: ReactNode; tone?: "white" | "mist" | "navy"; side?: boolean; lead?: ReactNode }) {
@@ -20,25 +19,6 @@ export function Section({ id, title, children, tone = "white", side, lead }: { i
         <div className="nx-body">{children}</div>
       </div>
     </section>
-  );
-}
-
-export function ServiceList() {
-  return (
-    <>
-      <ul className="nx-services">
-        {services.map((s) => (
-          <li key={s.slug} className={`ink-${s.tone}`}>
-            <h3><Link href={s.href}>{s.name}</Link></h3>
-            <p>{s.line}</p>
-            <p className="nx-from">{s.price} <span>a month</span></p>
-          </li>
-        ))}
-      </ul>
-      <p className="nx-after">
-        Hosting, backups and WhatsApp support are in every plan. Setup fees are on the <Link href="/pricing">pricing page</Link>.
-      </p>
-    </>
   );
 }
 

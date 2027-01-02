@@ -25,9 +25,6 @@ export const COMPASS_CREDIT = {
   line: "100% credited against your setup if you sign within 60 days.",
 } as const;
 
-export const COMPASS_FREE_RULE =
-  "The first WhatsApp chat is always free. Compass is the paid, deeper work.";
-
 /* ---------- Compass Advisory — ongoing finance, profit & marketing advisory ---------- */
 
 /**

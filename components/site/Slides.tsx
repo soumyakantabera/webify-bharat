@@ -11,7 +11,7 @@ export type Slide = { name: string; short?: string; hue: Hue; icon?: ReactNode; 
  * It never moves by itself. Every slide is in the page, so it reads in order without JavaScript.
  */
 export function Slides({ label, items, nav = "dots", className = "" }: { label: string; items: Slide[]; nav?: "dots" | "tabs" | "blocks"; className?: string }) {
-  const track = useRef<HTMLUListElement>(null);
+  const track = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(0);
 
@@ -61,9 +61,9 @@ export function Slides({ label, items, nav = "dots", className = "" }: { label: 
           <button type="button" aria-label="Next slide" disabled={at === items.length - 1} onClick={() => go(at + 1)}><ArrowRight size={20} strokeWidth={2} aria-hidden="true" /></button>
         </div>
       </div>
-      <ul className="sl-track" ref={track}>
-        {items.map((x, i) => <li key={x.name} className={`sl-slide hue-${x.hue}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}: ${x.name}`}>{x.body}</li>)}
-      </ul>
+      <div className="sl-track" ref={track}>
+        {items.map((x, i) => <div key={x.name} className={`sl-slide hue-${x.hue}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${items.length}: ${x.name}`}>{x.body}</div>)}
+      </div>
     </div>
   );
 }

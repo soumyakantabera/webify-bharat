@@ -1,6 +1,6 @@
 """Build the off-site brand kit into public/brand/kit/.
 
-Plain SVG with all text outlined (Sora), so it prints the same without the
+Plain SVG with all text outlined (Stack Sans Notch for headings, Sora for the rest), so it prints the same without the
 font installed. Business details come from lib/site.ts;
 placeholders ([[...]]) are left out. Files for screens use the glass look from
 DESIGN.md; files for print stay flat, so they come out the same everywhere.
@@ -10,11 +10,12 @@ DESIGN.md; files for print stay flat, so they come out the same everywhere.
 """
 import re
 
-from build_logos import BLUE, DARK, INK, LIGHT, MARK_H, MARK_W, NAVY, OCHRE, PERIWINKLE, ROOT, SORA, WHITE, Face, horizontal, mark, n
+from build_logos import BLUE, DARK, INK, LIGHT, MARK_H, MARK_W, NAVY, OCHRE, PERIWINKLE, ROOT, WHITE, Face, horizontal, mark, n
 
 OUT = ROOT / "public/brand/kit"
 OUT.mkdir(parents=True, exist_ok=True)
 GREY, RULE = "#46536A", "#D3DAE6"
+NOTCH = Face("app/fonts/stack-sans-notch.woff2", 600)
 P4, P6 = Face("app/fonts/sora.woff2", 400), Face("app/fonts/sora.woff2", 600)
 FIT = 0.91  # Sora is wide, so text is set a little smaller than the layout size
 site = (ROOT / "lib/site.ts").read_text()
@@ -40,7 +41,7 @@ def text(face, s, size, x, y, fill, anchor="start", tracking=-0.01):
 
 
 def head(s, size, x, y, fill, anchor="start"):
-    return text(SORA, s, size, x, y, fill, anchor, -0.045)
+    return text(NOTCH, s, size * 1.06, x, y, fill, anchor, -0.022)
 
 
 def logo(x, y, h, dark=False, anchor="start"):

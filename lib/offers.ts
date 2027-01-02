@@ -210,9 +210,6 @@ export const overLimits: { key: LimitKey; label: string; unitSize: number; cells
 export const OVER_LIMIT_RULE =
   "At 80% of any limit we message you on WhatsApp with both options, a small add-on or the next stage, and tell you which is cheaper. Nothing is charged without your OK.";
 
-export const OVER_LIMIT_EXAMPLE =
-  "A Business client with 6 users and 250 products would pay ₹7,500 + ₹1,800 + ₹1,500 = ₹10,800/month. Command at ₹18,000 adds a full CRM, staff portal, invoicing and integrations — we'll tell you when moving up makes sense.";
-
 /* ---------- Add-ons (§10.3) ---------- */
 
 export type Addon = {
@@ -250,16 +247,8 @@ export const addons: Addon[] = [
   { slug: "uk-eu", name: "UK VAT / EU IOSS (with registered overseas agent)", kind: "one-time", availableOn: "All", price: "Quoted (agent fees separate)" },
 ];
 
-/* ---------- Model, terms, partners (§10.0, §10.6) ---------- */
-
-export const PRICING_MODEL_LINE =
-  "Small setup fee to start. One monthly plan that runs everything. Grow into the next stage when you outgrow your limits.";
-
 export const ANNUAL_RULE = "Annual prepay: pay 10 months, get 12.";
 export const COMMITMENT_RULE = "No lock-in. Month-to-month with 30 days' notice.";
-
-export const OWNERSHIP_LINE =
-  "Yours: domain, brand, content, data and accounts. Ours: the software we build, host and support — that's what your monthly plan covers.";
 
 export const PAYMENT_TERMS = [
   "Starter / Business / Command: setup + first month paid upfront via WhatsApp payment link, then the build starts. Monthly billing starts at launch.",
@@ -292,8 +281,4 @@ export const PARTNER_SETUP = {
 
 export function getStage(slug: string) {
   return stages.find((s) => s.slug === slug);
-}
-
-export function formatINR(n: number) {
-  return `₹${n.toLocaleString("en-IN")}`;
 }

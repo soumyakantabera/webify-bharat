@@ -51,16 +51,3 @@ export function gstNote() {
 export { waLink } from "@/lib/wa-link";
 import { waLink } from "@/lib/wa-link";
 
-export const WA_CHAT = waLink("Hi, I'd like to discuss my business");
-export const WA_BARE = `https://wa.me/${SITE.whatsapp}`;
-
-
-export const serviceFeatures = [
-  "Strategy & setup",
-  "Mobile-first experience",
-  "Automation-ready workflows",
-  "Analytics & tracking",
-  "Secure integrations",
-  "Ongoing optimization",
-] as const;
-

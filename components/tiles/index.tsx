@@ -12,7 +12,6 @@ import { gstNote } from "@/lib/site";
 import { waTier } from "@/lib/wa";
 import { glossify } from "@/components/clarity/glossify";
 
-
 /** Section heading: kicker, H2, optional sub. */
 export function SectionHead({
   title,
@@ -103,14 +102,6 @@ export function TierTicket({ stage }: { stage: Stage }) {
     </article>
   );
 }
-
-/** The four promises strip (§2.5). */
-export const FOUR_PROMISES = [
-  { icon: "custom:tailor-tape", title: "Made for you", text: "No templates, ever." },
-  { icon: "Key", title: "Your business stays yours", text: "Your domain, brand, content, data, payment account and WhatsApp number. Leave any day with a full data export." },
-  { icon: "custom:rupee-coin", title: "Start small, pay monthly", text: "Setup from ₹5,000, one monthly plan that runs everything, no lock-in, no commission on your own customers." },
-  { icon: "ChatCircleDots", title: "Always reachable", text: "We reply within a few hours, 7 days a week." },
-];
 
 /**
  * Page header: what the page is for, one line, one WhatsApp button, and on the

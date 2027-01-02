@@ -4,7 +4,7 @@ import { Check, ChevronDown, Minus, Plus, Search, X } from "lucide-react";
 import { useId, useRef, useState, type ReactNode } from "react";
 import { findKinds, kinds } from "@/lib/kinds";
 
-/** The one set of form parts for the whole site. Look: app/form.css. Rules: DESIGN.md, "Forms". */
+/** The one set of form parts for the whole site. Look: app/site.css, "Forms". Rules: DESIGN.md, "Forms". */
 
 type Option<T extends string> = { id: T; name: string; note?: string; icon?: ReactNode; price?: string };
 

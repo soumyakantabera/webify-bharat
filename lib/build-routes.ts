@@ -8,5 +8,3 @@ export const BUILD_ROUTES: BuildRoute[] = [
   { slug: "budget", name: "Budget route", when: "Tight budget, standard needs. We set up Zoho or Odoo.", line: "Ready apps, set up properly for you.", cost: "Custom pricing, plus the vendor's licence", icon: "PiggyBank", photo: "IMG-N01", href: "/integrations#budget-route" },
   { slug: "your-tools", name: "On what you already use", when: "You're on Google Workspace, Microsoft 365, Zoho or Tally.", line: "We build around your tools, not over them.", cost: "Custom pricing, plus the vendor's licence", icon: "PlugsConnected", photo: "IMG-B11", href: "/integrations" },
 ];
-
-export const WHITE_LABEL_LINE = "Your brand or ours: every route can be white-labelled in your branding.";

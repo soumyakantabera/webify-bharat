@@ -7,6 +7,7 @@ import Layout from "@/components/Layout";
 import { RedirectStub, redirectMetadata } from "@/components/RedirectStub";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Section } from "@/components/site/sections";
+import { PLAN_SAMPLES, SampleTabs } from "@/components/site/SampleTabs";
 import { Tabs } from "@/components/site/Tabs";
 import { PageHero } from "@/components/tiles";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
@@ -101,6 +102,10 @@ export default async function StagePage({ params }: { params: Promise<{ slug: st
             ) : null;
           })}
         </div>
+      </Section>
+
+      <Section id="try" title={`Try what ${stage.name} does`} tone="navy" lead={stage.slug === "starter" ? "Working samples of what you get first. Everything inside is sample data." : "Working samples of the parts this plan brings. Everything inside is sample data."}>
+        <SampleTabs label={`Parts of ${stage.name}`} items={PLAN_SAMPLES[stage.slug]} />
       </Section>
 
       {stage.slug !== "custom" ? (

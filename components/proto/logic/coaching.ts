@@ -22,7 +22,6 @@ export const BATCHES: { id: BatchId; course: CourseId; days: string; time: strin
 ];
 export const batch = (id: BatchId) => BATCHES.find((b) => b.id === id)!;
 export const YOU = "Anya S.";
-export const PARENT = "Ritu S.";
 
 /** The sample day is Tuesday 5 January 2027. Dates are kept as days before or after it. */
 export const date = (d: number) => new Date(Date.UTC(2027, 0, 5 + d)).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });

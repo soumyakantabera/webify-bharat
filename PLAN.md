@@ -10,7 +10,7 @@ Branch `redesign/clear`. It starts from the version the owner preferred (`21416f
 4. Say clearly that we do both consulting and implementation, customised, with a smooth rollout.
 5. Home page and prototypes first, then a yes from the owner, then the other pages.
 
-**Done:** colour system, buttons, home page, prototype screens. Phase 2 shared parts. Phase 3, services and pricing. Phase 4, industries and cities. Phase 5, marketing, strategy, integrations, solutions and systems. Phase 6, blog, company and filings (waiting for the owner's yes). **Next:** phase 8. Where a phase below says "navy or blue", the tile colours in `DESIGN.md` section 2 are allowed too.
+**Done:** colour system, buttons, home page, prototype screens. Phase 2 shared parts. Phase 3, services and pricing. Phase 4, industries and cities. Phase 5, marketing, strategy, integrations, solutions and systems. Phase 6, blog, company and filings. Phase 7 was built early. Phase 8, clean up and speed (waiting for the owner's yes). **Next:** phase 9, going live, only when the owner asks. Where a phase below says "navy or blue", the tile colours in `DESIGN.md` section 2 are allowed too.
 
 ## Where things stand
 
@@ -112,7 +112,7 @@ Also added: a finder that turns a problem into one piece of advice with its pric
 
 **Done when** no section on these pages is filled with green, yellow, red or plain blue.
 
-## Phase 6: Blog, company and filings (built 1 January 2027, waiting for the owner's yes)
+## Phase 6: Blog, company and filings (done 1 January 2027)
 
 Also added: a "which filing do you need" finder, a papers checklist on each filing, and a working sample in every guide.
 
@@ -141,7 +141,20 @@ Also added: a "which filing do you need" finder, a papers checklist on each fili
 
 **Done when** `npm run check:prototypes` covers all five and passes.
 
-## Phase 8: Clean up and make it fast
+## Phase 8: Clean up and make it fast (built 2 January 2027, waiting for the owner's yes)
+
+Also added at the owner's request: working samples on the pages that still lacked one: `/what-we-do/`, every plan page, `/industries/`, `/cities/` and `/registrations/charges/`.
+
+**Result.** 31 stylesheets became 3, and the source went from 539 KB to about 280 KB. Every element on 80 pages at three widths was compared before and after. Lighthouse on a phone, run on a local copy of the site:
+
+| Page | Speed | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| `/` | 100 | 100 | 100 | 100 |
+| `/prototypes/` | 100 | 100 | 100 | 100 |
+| `/pricing/` | 99 | 100 | 100 | 100 |
+
+Measure again on the live address after phase 9, because a real network differs.
+
 
 1. There are 28 stylesheets and about 9,500 lines. Find rules that no page uses, remove them file by file, and compare pictures before and after each removal.
 2. Merge what is left into `base.css`, `site.css` and `proto.css`.

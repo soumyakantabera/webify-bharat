@@ -31,20 +31,6 @@ export const PROCESS_PARTS = [
   { name: "Every month after", line: "We stay and keep improving it.", hue: "teal", from: 10, to: 11 },
 ] as const;
 
-/**
- * Typical durations per path (§9.5 #3, §14 #3). Owner to fill week ranges.
- * MiniGantt stays hidden until `published` is true — never show placeholders.
- */
-export const TYPICAL_TIMELINES = {
-  published: false,
-  label: "Typical — depends on scope",
-  rows: [
-    { path: "Launch", phases: [{ name: "Registrations", weeks: "[[ ]]" }, { name: "Brand & site", weeks: "[[ ]]" }, { name: "Payments live", weeks: "[[ ]]" }] },
-    { path: "Organise", phases: [{ name: "Measure", weeks: "[[ ]]" }, { name: "Build", weeks: "[[ ]]" }, { name: "Launch", weeks: "[[ ]]" }] },
-    { path: "Grow", phases: [{ name: "Plan", weeks: "[[ ]]" }, { name: "Build", weeks: "[[ ]]" }, { name: "Launch", weeks: "[[ ]]" }] },
-  ],
-} as const;
-
 /** What we need from you (§9.5 #4). */
 export const NEEDS_FROM_YOU = ["Logo", "Photos", "Product or service list", "Payment KYC documents", "Bank details"];
 
