@@ -155,6 +155,16 @@ A section has one idea and one graphic. If two sections look the same, one of th
 
 **Sizes the smoke test holds us to.** Text 12.5px or larger, buttons and menu links 40px or taller on phones, nothing wider than the screen at 360px.
 
+### Guides, company pages and filings
+
+- **Guide card** (`BlogCard`): photo from `postPhoto()`, title, one line, then topic and reading time. `tile` puts the words on the topic's deep colour (`hue` in `lib/blog-categories.ts`); only the four guides we lead with use it. Never an icon on a gradient. Never hide a list until it is scrolled to.
+- **Article** (`.ar`): navy header with the photo, contents that stay in view on a wide screen, one 680px column at 17px, "In short" in the topic's colour, real tables that open into rows on phones, and one working sample from `POST_SAMPLE`. A new guide needs its own line there.
+- **Policies** (`LegalDoc`): the same column, with four points in plain words above it.
+- **Contact**: WhatsApp button first. The QR code sits beside it on a computer and is hidden on a phone.
+- **Questions** (`FaqExplorer`): one topic at a time beside the topic names; search looks through every topic.
+- **Filings**: our fee and the government fee are always two separate numbers. `FilingFinder` and `PaperList` write the WhatsApp message.
+- A picture inside a coloured tile needs its own wrapper: the photo loader repaints the picture's parent while it loads.
+
 ## 7. Charts
 
 1. Choose the form from the question. Compare amounts: bars. Over time: line. Where it goes: flow (`Flow.tsx`, d3-sankey). Who and when: dot timeline. Stage by stage: cells or a board. Where: the India map.

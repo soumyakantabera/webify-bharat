@@ -36,6 +36,11 @@ export const waTier = (tier: string) =>
 export const waCompass = (offer: string) => `Hi! I'd like to book a ${offer}.`;
 export const waAdvisory = (plan: string) => `Hi! I'm interested in ${plan}: reports, profit review and live sessions. Can we talk?`;
 export const waFiling = (filing: string) => `Hi! I want help with ${filing} registration.`;
+/** The papers a filing needs: which are ready and which are missing. */
+export const waPapers = (filing: string, have: string[], need: string[]) =>
+  `Hi! I want help with ${filing} registration. ${have.length ? `I have: ${have.join("; ")}. ` : ""}${need.length ? `I still need: ${need.join("; ")}.` : "All my papers are ready."}`;
+/** What the business does, and the filings that seem to fit. */
+export const waFilings = (does: string[], filings: string[]) => `Hi! ${does.join(" ")} I think I need: ${filings.join(", ")}. Can you check before we file?`;
 export const waPost = (title: string) => `Hi! I read "${title}" and have a question.`;
 /** The three things that help us reply, put together by the visitor on the contact page. */
 export const waFirst = (o: { trade: string; city: string; need: string }) =>

@@ -11,7 +11,7 @@ export default function Page() {
   return (
     <Layout cta={{ title: "Questions about this policy? Ask us.", message: "Hi! I have a question about your cancellation and refund policy." }}>
       <BreadcrumbLd seoKey="refund" />
-      <LegalDoc kicker="Cancellations & refunds" title="Cancellations and refunds." lede="How stopping a plan works, what happens to your data, and when fees can and can't be refunded." doc={refund} />
+      <LegalDoc path="/refund" title="Cancellations and refunds." lede="How stopping a plan works, what happens to your data, and when fees can and can't be refunded." doc={refund} />
     </Layout>
   );
 }

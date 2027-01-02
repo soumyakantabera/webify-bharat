@@ -270,7 +270,7 @@ export const PAYMENT_TERMS = [
 
 export const THIRD_PARTY_COSTS = [
   "Ad spend",
-  "WhatsApp conversation charges",
+  "WhatsApp message charges",
   "Payment gateway fees",
   "Software licences (Zoho, Odoo, Google, Microsoft)",
   "Domain renewal",

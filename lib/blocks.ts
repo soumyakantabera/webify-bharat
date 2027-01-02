@@ -197,7 +197,7 @@ export const blocks: Block[] = [
     pricing: { included: "WhatsApp Business API included from Business", addon: { slug: "wa-api", on: "Starter" } },
     faqs: [
       { q: "Will it use my existing number?", a: "Yes. Your number, not ours. Moving a number to the WhatsApp Business API changes how it works in the regular app, so we explain exactly what changes before we move it." },
-      { q: "Are WhatsApp messages free?", a: "WhatsApp's conversation charges are billed separately by Meta or the provider, not by us." },
+      { q: "Are WhatsApp messages free?", a: "Meta or its partner bills message charges separately, not us." },
       { q: "Can a person still reply?", a: "Always. Automations handle the routine questions and hand anything unusual to you or your staff." },
     ],
   },

@@ -1,61 +1,42 @@
 "use client";
 
+import { KeyRound, LifeBuoy, ListChecks, Ruler, Stamp, Wallet, type LucideIcon } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
 import { SearchField } from "@/components/form";
 
 type Item = { key: string; q: string; a: string; category: string; qNode?: ReactNode; aNode?: ReactNode };
-type Cat = { id: string; label: string; tone: string };
+type Cat = { id: string; label: string };
+const ICON: Record<string, LucideIcon> = { custom: Ruler, process: ListChecks, payments: Wallet, launch: Stamp, ownership: KeyRound, support: LifeBuoy };
 
-/** /faq explorer (§9.15): colour-coded category tabs plus live search across every answer. */
+/** One topic at a time beside its names, or a search across every answer. */
 export function FaqExplorer({ categories, items, notHere }: { categories: Cat[]; items: Item[]; notHere: ReactNode }) {
-  const [tab, setTab] = useState("all");
+  const [tab, setTab] = useState(categories[0].id);
   const [q, setQ] = useState("");
-  const shown = useMemo(() => {
-    const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-    return items.filter((f) => (words.length ? true : tab === "all" || f.category === tab) && words.every((w) => `${f.q} ${f.a}`.toLowerCase().includes(w)));
-  }, [q, tab, items]);
-  const tabs = [{ id: "all", label: "All", tone: "ink" }, ...categories];
-
+  const words = useMemo(() => q.toLowerCase().split(/\s+/).filter(Boolean), [q]);
+  const hit = (f: Item) => (words.length ? words.every((w) => `${f.q} ${f.a}`.toLowerCase().includes(w)) : f.category === tab);
+  const count = items.filter(hit).length;
   return (
-    <div className="faq-explorer">
-      <SearchField label="Search questions" value={q} onChange={setQ} placeholder="Search questions: Lock-in, GST, source code" />
-      <div className="faq-tabs" role="tablist" aria-label="Question categories">
-        {tabs.map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            role="tab"
-            id={`faq-tab-${t.id}`}
-            aria-selected={tab === t.id}
-            aria-controls="faq-panel"
-            className={`faq-tab tone-${t.tone}${tab === t.id ? " is-on" : ""}`}
-            onClick={() => setTab(t.id)}
-            onKeyDown={(e) => {
-              const i = tabs.findIndex((x) => x.id === tab);
-              const next = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : null;
-              if (next === null) return;
-              e.preventDefault();
-              const n = tabs[(next + tabs.length) % tabs.length];
-              setTab(n.id);
-              document.getElementById(`faq-tab-${n.id}`)?.focus();
-            }}
-            tabIndex={tab === t.id ? 0 : -1}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
-      <div id="faq-panel" role="tabpanel" aria-labelledby={`faq-tab-${tab}`} className="faq-list">
-        <p className="sr-only" aria-live="polite">
-          {shown.length} questions shown
-        </p>
-        {shown.map((f) => (
-          <details key={f.key} className="faq-row">
-            <summary>{f.qNode ?? f.q}</summary>
-            <p>{f.aNode ?? f.a}</p>
-          </details>
-        ))}
+    <div className="fq">
+      <SearchField label="Search questions" value={q} onChange={setQ} placeholder="Try lock-in, GST or source code" />
+      <div className="fq-side">
+        <div className="tbs-nav" role="group" aria-label="Topics">
+          {categories.map((c) => { const I = ICON[c.id]; return <button key={c.id} type="button" aria-pressed={!words.length && tab === c.id} onClick={() => { setQ(""); setTab(c.id); }}><I size={30} strokeWidth={2.2} aria-hidden="true" />{c.label}</button>; })}
+        </div>
         {notHere}
+      </div>
+      <div className="fq-list">
+        <p className="sr-only" aria-live="polite">{count} {count === 1 ? "question" : "questions"} shown</p>
+        {words.length ? <h2>{count ? `${count} ${count === 1 ? "answer" : "answers"} for “${q.trim()}”` : `No answer for “${q.trim()}” yet`}</h2> : null}
+        {categories.map((c) => {
+          const list = items.filter((f) => f.category === c.id);
+          const any = list.some(hit);
+          return (
+            <section key={c.id} hidden={!any}>
+              {words.length ? <h3>{c.label}</h3> : <h2>{c.label}</h2>}
+              <div className="faq-list">{list.map((f) => <details key={f.key} className="faq-row" hidden={!hit(f)}><summary>{f.qNode ?? f.q}</summary><p>{f.aNode ?? f.a}</p></details>)}</div>
+            </section>
+          );
+        })}
       </div>
     </div>
   );

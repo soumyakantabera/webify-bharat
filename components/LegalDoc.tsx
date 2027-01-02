@@ -1,66 +1,26 @@
 import Link from "next/link";
 import { glossify } from "@/components/clarity/glossify";
-import { StickerCard } from "@/components/tiles";
+import { Icon } from "@/components/Icon";
+import { Section } from "@/components/site/sections";
+import { PageHero } from "@/components/tiles";
+import { slugOf } from "@/lib/anchor";
 import { legalUpdated, type LegalDocData } from "@/lib/legal";
 
-const TONES = ["rani", "peacock", "haldi", "mehendi"];
+const OTHER = [["/terms", "Terms"], ["/privacy", "Privacy"], ["/refund", "Cancellations and refunds"]];
 
-const anchor = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
-/** Legal page (content-plan §9.17): summary tiles, sticky TOC, "last updated", plain-language sections. */
-export function LegalDoc({ kicker, title, lede, doc }: { kicker: string; title: string; lede: string; doc: LegalDocData }) {
+/** Policy page: the four points that matter, then the whole text beside its contents. */
+export function LegalDoc({ title, lede, doc, path }: { title: string; lede: string; doc: LegalDocData; path: string }) {
   return (
     <>
-      <section className="legal-hero" aria-labelledby="page-title">
-        <div className="container legal-hero-grid">
-          <div>
-            <p className="kicker">{kicker}</p>
-            <h1 id="page-title">{title}</h1>
-            <p className="hero-sub">{lede}</p>
-            <p className="legal-updated">Last updated {legalUpdated}.</p>
-          </div>
-        </div>
-      </section>
-      <section className="section surface-2" aria-label="In short">
-        <div className="container">
-          <div className="sticker-grid is-four">
-            {doc.summary.map((s, i) => (
-              <StickerCard key={s.title} icon={s.icon} title={s.title} tone={TONES[i % TONES.length]}>
-                {s.text}
-              </StickerCard>
-            ))}
-          </div>
-        </div>
-      </section>
-      <div className="container post-layout legal-layout">
-        <aside className="post-toc" aria-label="Contents">
-          <p className="post-toc-title">Contents</p>
-          <ol>
-            {doc.sections.map((s) => (
-              <li key={s.heading}>
-                <a href={`#${anchor(s.heading)}`}>{s.heading}</a>
-              </li>
-            ))}
-          </ol>
-        </aside>
-        <article className="post-body legal-doc">
-          {doc.sections.map((s) => (
-            <section key={s.heading} id={anchor(s.heading)}>
-              <h2>{s.heading}</h2>
-              {s.body.map((p) => (
-                <p key={p}>{glossify(p)}</p>
-              ))}
-            </section>
-          ))}
-          <nav className="legal-links" aria-label="Other policies">
-            <Link href="/terms">Terms</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/refund">Cancellations & refunds</Link>
-          </nav>
+      <PageHero title={title} sub={lede} cta={<p className="hero-note">Last updated {legalUpdated}</p>} />
+      <Section id="short" title="In short" tone="mist">
+        <ul className="pn is-4">{doc.summary.map((s) => <li key={s.title}><Icon name={s.icon} size={46} /><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ul>
+      </Section>
+      <div className="nx-wrap ar">
+        <nav className="ar-toc" aria-label="Contents"><p>Contents</p><ol>{doc.sections.map((s) => <li key={s.heading}><a href={`#${slugOf(s.heading)}`}>{s.heading}</a></li>)}</ol></nav>
+        <article className="ar-body">
+          {doc.sections.map((s) => <section key={s.heading} id={slugOf(s.heading)}><h2>{s.heading}</h2>{s.body.map((p) => <p key={p}>{glossify(p)}</p>)}</section>)}
+          <nav className="ar-more" aria-label="Other policies">{OTHER.filter(([h]) => h !== path).map(([h, n]) => <Link key={h} href={h}>{n}</Link>)}</nav>
         </article>
       </div>
     </>

@@ -24,15 +24,6 @@
   background: linear-gradient(145deg, #e7f5f1, #fff5ef);
 }
 
-/* Prefer content-visibility for long below-fold sections */
-.section-soft,
-.blog-grid,
-.industry-grid,
-.faq {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 600px;
-}
-
 /* Ensure body text never uses papaya (contrast) — accent only */
 .eyebrow,
 .badge {

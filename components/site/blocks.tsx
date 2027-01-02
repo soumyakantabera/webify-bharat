@@ -54,7 +54,7 @@ export function FeeBars({ slugs = ["gst", "udyam", "iec"] }: { slugs?: string[] 
     <div className="bt-fees">
       <ul className="vz-key"><li><i className="c-blue" />Our fee</li><li><i className="c-ochre" />Government fee, paid in your name</li></ul>
       <table>
-        <thead><tr><th scope="col">Filing</th><th scope="col"><span className="sr-only">To scale</span></th><th scope="col">Our fee</th><th scope="col">On a plan</th><th scope="col">Government</th></tr></thead>
+        <thead><tr><th scope="col">Filing</th><th scope="col"><span className="sr-only">To scale</span></th><th scope="col">Our fee</th><th scope="col">On Starter</th><th scope="col">Government</th></tr></thead>
         <tbody>
           {items.map((r) => (
             <tr key={r.slug}>

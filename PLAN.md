@@ -10,7 +10,7 @@ Branch `redesign/clear`. It starts from the version the owner preferred (`21416f
 4. Say clearly that we do both consulting and implementation, customised, with a smooth rollout.
 5. Home page and prototypes first, then a yes from the owner, then the other pages.
 
-**Done:** colour system, buttons, home page, prototype screens. Phase 2 shared parts. Phase 3, services and pricing. Phase 4, industries and cities. Phase 5, marketing, strategy, integrations, solutions and systems (waiting for the owner's yes). **Next:** phase 6. Where a phase below says "navy or blue", the tile colours in `DESIGN.md` section 2 are allowed too.
+**Done:** colour system, buttons, home page, prototype screens. Phase 2 shared parts. Phase 3, services and pricing. Phase 4, industries and cities. Phase 5, marketing, strategy, integrations, solutions and systems. Phase 6, blog, company and filings (waiting for the owner's yes). **Next:** phase 8. Where a phase below says "navy or blue", the tile colours in `DESIGN.md` section 2 are allowed too.
 
 ## Where things stand
 
@@ -98,7 +98,7 @@ Also added: a hotel sample for the map and AI answers, used on cities where tour
 
 **Done when** every industry page has one photo, one chart and one link to something that works.
 
-## Phase 5: Marketing, strategy, integrations, solutions, systems (built 1 January 2027, waiting for the owner's yes)
+## Phase 5: Marketing, strategy, integrations, solutions, systems (done 1 January 2027)
 
 Also added: a finder that turns a problem into one piece of advice with its price, a six-month roadmap sample, a launch checklist, a chart of hours spent by hand, and the matching working system on eight part pages. The old red boxes are gone.
 
@@ -112,7 +112,11 @@ Also added: a finder that turns a problem into one piece of advice with its pric
 
 **Done when** no section on these pages is filled with green, yellow, red or plain blue.
 
-## Phase 6: Blog, company and filings
+## Phase 6: Blog, company and filings (built 1 January 2027, waiting for the owner's yes)
+
+Also added: a "which filing do you need" finder, a papers checklist on each filing, and a working sample in every guide.
+
+**Fees checked on 1 January 2027** from official pages as shown in search results, because the sites themselves could not be opened from here: GST ₹0, Udyam ₹0, IEC ₹500, UK £135 rule, EU €150 limit and the €3 EU customs duty since 1 July 2026. **Not confirmed on an official page:** ₹200 for changing an IEC, ₹0 for the yearly IEC update, £0 for UK VAT registration. Look at these by hand before going live.
 
 **Pages.** 19 under `/blog/`, `/about/`, `/contact/`, `/faq/`, 7 under `/registrations/`, 3 legal pages.
 

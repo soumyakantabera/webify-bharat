@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { FileText, Mail, MapPin, MessageCircle, MessagesSquare, Phone } from "lucide-react";
 import QRCode from "qrcode";
 import Layout from "@/components/Layout";
-import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { FirstMessage } from "@/components/try/FirstMessage";
 import { cities } from "@/lib/cities";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { PageHero, PromiseOrb, SectionHead } from "@/components/tiles";
+import { Section } from "@/components/site/sections";
+import { PageHero } from "@/components/tiles";
 import { pageMetadata } from "@/lib/page-seo";
 import { BUSINESS, filled, SITE } from "@/lib/site";
 import { WA_MSG } from "@/lib/wa";
@@ -24,75 +25,31 @@ export default async function ContactPage() {
     <Layout cta={{ title: "One message is all it takes.", message: MESSAGE }}>
       <BreadcrumbLd seoKey="contact" />
       <PageHero
-        photo="contact"
         title="The fastest way to reach us is WhatsApp."
-        sub="Tell us your business, your city and what you need. A real person replies."
-        cta={<WhatsAppCTA message={MESSAGE} context="hero" label="WhatsApp us" />}
+        sub="Tell us your business, your city and what you need. A real person replies within a few hours, 7 days a week."
+        cta={<WhatsAppCTA message={MESSAGE} context="hero" label="Open WhatsApp" />}
+        visual={<div className="qr"><div aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr }} /><p><strong>On a computer?</strong> Scan this with your phone. It opens our chat.</p></div>}
       />
 
-      <section className="section surface-2" id="reach" aria-labelledby="reach-title">
-        <div className="container">
-          <h2 id="reach-title" className="sr-only">Ways to reach us</h2>
-          <div className="contact-grid">
-            <div className="contact-main">
-              <Icon name="ChatCircleDots" size={36} />
-              <h3>WhatsApp us</h3>
-              <p>Tell us your business, city and what you need.</p>
-              <WhatsAppCTA message={MESSAGE} context="contact-main" label="Open WhatsApp" />
-              <div className="contact-qr">
-                <div className="contact-qr-code" aria-hidden="true" dangerouslySetInnerHTML={{ __html: qr }} />
-                <span>On a computer? Scan with your phone.</span>
-              </div>
-            </div>
-            <div className="contact-info">
-              <a href={`mailto:${SITE.email}`} className="contact-tile">
-                <Icon name="EnvelopeSimple" size={24} />
-                <span>
-                  <strong>Email</strong>
-                  {SITE.email}
-                </span>
-              </a>
-              {phone ? (
-                <a href={`tel:${phone.replace(/\s/g, "")}`} className="contact-tile">
-                  <Icon name="PhoneCall" size={24} />
-                  <span>
-                    <strong>Phone</strong>
-                    {phone}
-                  </span>
-                </a>
-              ) : null}
-              <div className="contact-tile">
-                <Icon name="MapPin" size={24} />
-                <span>
-                  <strong>Registered office, Kolkata</strong>
-                  We work remotely across India.
-                </span>
-              </div>
-            </div>
-          </div>
-          <PromiseOrb icon="ClockCountdown">
-            <strong>{SITE.replyPromise}</strong>
-          </PromiseOrb>
-        </div>
-      </section>
+      <Section id="send" title="Three things help us reply properly" lead="Pick yours and the message writes itself.">
+        <FirstMessage cities={cities.map((c) => c.name)} />
+      </Section>
 
-      <section className="section" id="send" aria-labelledby="send-title">
-        <div className="container">
-          <SectionHead id="send-title" title="Three things help us reply properly." sub="Pick yours and the message writes itself." />
-          <FirstMessage cities={cities.map((c) => c.name)} />
-        </div>
-      </section>
+      <Section id="reach" title="Or write to us" tone="mist" side>
+        <ul className="rch">
+          <li><Mail size={46} strokeWidth={2.2} aria-hidden="true" /><div><h3>Email</h3><p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p></div></li>
+          {phone ? <li><Phone size={46} strokeWidth={2.2} aria-hidden="true" /><div><h3>Phone</h3><p><a href={`tel:${phone.replace(/\s/g, "")}`}>{phone}</a></p></div></li> : null}
+          <li><MapPin size={46} strokeWidth={2.2} aria-hidden="true" /><div><h3>Registered office</h3><p>{BUSINESS.address}. We work remotely across India.</p></div></li>
+        </ul>
+      </Section>
 
-      <section className="section surface-2" id="next" aria-labelledby="next-title">
-        <div className="container">
-          <SectionHead id="next-title" title="From hello to a written scope." />
-          <ol className="ct-next">
-            <li><h3>You message us</h3><p>A real person replies within a few hours.</p></li>
-            <li><h3>A short chat</h3><p>We ask how your business works and what you need.</p></li>
-            <li><h3>Written scope and price</h3><p>On WhatsApp, before you pay anything.</p></li>
-          </ol>
-        </div>
-      </section>
+      <Section id="next" title="From hello to a written scope" tone="navy">
+        <ol className="nx-steps is-3">
+          <li><MessageCircle size={42} strokeWidth={2.2} aria-hidden="true" /><h3>You message us</h3><p>A real person replies within a few hours.</p></li>
+          <li><MessagesSquare size={42} strokeWidth={2.2} aria-hidden="true" /><h3>A short chat</h3><p>We ask how your business works and what you need.</p></li>
+          <li><FileText size={42} strokeWidth={2.2} aria-hidden="true" /><h3>Written scope and price</h3><p>On WhatsApp, before you pay anything.</p></li>
+        </ol>
+      </Section>
     </Layout>
   );
 }

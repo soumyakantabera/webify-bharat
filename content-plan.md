@@ -1176,7 +1176,7 @@ Kicker *Poochho* · **H1: "Questions, answered."** · Category tabs (colour-code
 | Can you set up a new business from zero? | Yes. Registrations, brand basics, website, payments, WhatsApp and books. |
 | How do I pay you? | After you approve a written scope, we share a secure payment link on WhatsApp. |
 | Who actually files my GST/Udyam/IEC? | We do, using documents and one-time passwords you share; government fees are paid in your name. For UK VAT and EU IOSS we coordinate with a registered overseas agent/intermediary. |
-| What's not included in your price? | Gateway fees, WhatsApp conversation charges, government fees, ads and domain renewals. |
+| What's not included in your price? | Gateway fees, WhatsApp message charges, government fees, ads and domain renewals. |
 | Is there a lock-in? | No long contracts. Monthly plans run month-to-month with 30 days' notice. If you stop, the hosted system is switched off and you receive a full export of your data and content; your domain and accounts stay with you. |
 | Isn't a prototype just a template? | No. A template is the same design sold to everyone. A prototype is our tested starting point that we rebuild for your workflow and brand — it just saves you setup cost. |
 | What does setup cost? | It depends on where we start. Adapting one of our prototypes is the lowest setup cost. A brand-new kind of solution is quoted per scope. CRM/ERP on Zoho, Odoo, Microsoft or Google is custom-priced, with licences billed by the vendor. |
@@ -1243,7 +1243,7 @@ Webu with torch · **"Yeh page kho gaya!"** — *This page wandered off.* · Pat
 | **Code** | Closed deployment — source code stays with Webify Bharat. Client owns domain, brand, content, data and accounts. On exit: full data export; system switched off. |
 | **Partner products** | Zoho / Odoo / Google Workspace / Microsoft 365: licences at vendor price; **standard setup ₹0**; customisation paid. |
 | **GST** | All prices **+ 18% GST**, shown only once GSTIN is live (gate). |
-| **Third-party costs** | Always separate: ad spend, WhatsApp conversation charges, gateway fees, software licences, domain renewal, govt fees. |
+| **Third-party costs** | Always separate: ad spend, WhatsApp message charges, gateway fees, software licences, domain renewal, govt fees. |
 
 ### 10.1 The four stages
 

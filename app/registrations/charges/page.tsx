@@ -1,66 +1,49 @@
-import { Arw } from "@/components/Glyph";
+import { CreditCard, Globe2, Handshake, KeyRound, Landmark, Languages, Megaphone, MessageCircle, Package, type LucideIcon } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
-import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { BreadcrumbLd } from "@/components/SeoLd";
+import { Section } from "@/components/site/sections";
+import { PageHero } from "@/components/tiles";
+import { WhatsAppCTA } from "@/components/WhatsAppCTA";
 import { pageMetadata } from "@/lib/page-seo";
 
 export const metadata: Metadata = pageMetadata("registrations-charges");
 
-const ROWS: [string, string, string][] = [
-  ["Government fees", "The department (e.g. DGFT's IEC fee)", "Paid on the portal, receipt in your name. Never marked up."],
-  ["Payment gateway fees", "Razorpay, Cashfree or Stripe", "Their published rate, charged on each payment."],
-  ["WhatsApp conversation charges", "Meta or its partners", "Billed per conversation when you use the WhatsApp Business API."],
-  ["Software licences", "Zoho, Odoo, Google, Microsoft", "Billed by the vendor, in your account."],
-  ["Domain renewal", "Your domain registrar", "Renewed in your name, so the domain stays yours."],
-  ["Ad spend", "Google or Meta", "Paid directly to the platform."],
-  ["Digital signature (DSC)", "A certifying authority", "Only if a portal requires one for your entity."],
-  ["Overseas agent or intermediary", "A registered UK or EU firm", "For UK VAT or EU IOSS. Quoted before you pay."],
-  ["Translation or attestation", "A translator or notary", "Only if a foreign authority asks for it. Quoted first."],
+const ASK = "Hi! Can you list every charge for my registration?";
+type Row = [LucideIcon, string, string, string];
+const FILING: Row[] = [
+  [Landmark, "Government fees", "Paid on the portal, with the receipt in your name. Never marked up.", "The department, such as DGFT"],
+  [KeyRound, "Digital signature (DSC)", "Only if a portal asks your kind of company for one.", "A certifying authority"],
+  [Handshake, "Overseas agent or intermediary", "For UK VAT or EU IOSS. Quoted before you pay.", "A registered UK or EU firm"],
+  [Languages, "Translation or attestation", "Only if a foreign authority asks for it. Quoted first.", "A translator or notary"],
 ];
+const RUNNING: Row[] = [
+  [CreditCard, "Payment gateway fees", "Their published rate, charged on each payment.", "Razorpay, Cashfree or Stripe"],
+  [MessageCircle, "WhatsApp message charges", "For template messages such as reminders and offers, on the WhatsApp Business Platform.", "Meta or its partners"],
+  [Package, "Software licences", "Billed in your own account.", "Zoho, Odoo, Google or Microsoft"],
+  [Globe2, "Domain renewal", "Renewed in your name, so the domain stays yours.", "Your domain registrar"],
+  [Megaphone, "Ad spend", "Paid directly, from your own account.", "Google or Meta"],
+];
+
+const List = ({ rows }: { rows: Row[] }) => <ul className="br ch">{rows.map(([I, name, how, who]) => <li key={name}><I size={46} strokeWidth={2.2} aria-hidden="true" /><div><h3>{name}</h3></div><p>{how}</p><b><span>Billed by</span> {who}</b></li>)}</ul>;
 
 export default function ChargesPage() {
   return (
-    <Layout cta={{ title: "Want a full list for your case? Ask us.", message: "Hi! Can you list every charge for my registration?" }}>
+    <Layout cta={{ title: "Want a full list for your case? Ask us.", message: ASK }}>
       <BreadcrumbLd seoKey="registrations-charges" />
-      <section className="section" aria-labelledby="page-title">
-        <div className="container">
-          <div className="sec-head">
-            <p className="kicker">Registrations · charges</p>
-            <h1 id="page-title" className="page-h1">Charges outside our fee.</h1>
-            <p className="sec-sub">These are billed by someone else. We list them before you pay, so nothing is folded into our number.</p>
-          </div>
-          <div className="table-scroll">
-            <table className="addon-table charges-table">
-              <thead>
-                <tr>
-                  <th scope="col">Charge</th>
-                  <th scope="col">Who bills it</th>
-                  <th scope="col">How it works</th>
-                </tr>
-              </thead>
-              <tbody>
-                {ROWS.map(([a, b, c]) => (
-                  <tr key={a}>
-                    <th scope="row">{a}</th>
-                    <td>{b}</td>
-                    <td>{c}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div className="center-cta">
-            <WhatsAppCTA message="Hi! Can you list every charge for my registration?" context="charges" variant="ghost" label="Ask about my case" />
-          </div>
-          <p className="center-note">
-            <Link href="/registrations" className="text-link">
-              <Arw dir="left" /> All filings
-            </Link>
-          </p>
-        </div>
-      </section>
+      <PageHero
+        photo="IMG-B06"
+        title="Charges outside our fee."
+        sub="Someone else bills these. We list them before you pay, so you can see the whole cost."
+        cta={<WhatsAppCTA message={ASK} context="charges" label="Ask about my case" />}
+      />
+      <Section id="filing" title="When we file something" lead={<>Our own fees are on <Link href="/registrations#fees">the filings page</Link>.</>}>
+        <List rows={FILING} />
+      </Section>
+      <Section id="running" title="When your system is running" tone="mist" lead={<>Our own prices are on <Link href="/pricing">the pricing page</Link>.</>}>
+        <List rows={RUNNING} />
+      </Section>
     </Layout>
   );
 }

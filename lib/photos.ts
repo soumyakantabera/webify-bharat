@@ -58,9 +58,9 @@ const TOPIC_PHOTOS: Record<string, PhotoId[]> = {
   whatsapp: ["IMG-BL03", "IMG-B04", "IMG-R05"],
   "get-found": ["IMG-BL04", "IMG-I-RET-2", "market-textile", "IMG-B05", "market-counter", "IMG-R03"],
   "rent-own": ["IMG-BL05", "IMG-B03", "IMG-H02"],
-  "costs-gst": ["IMG-BL06", "IMG-B07", "IMG-N01", "IMG-B08"],
+  "costs-gst": ["IMG-BL06", "IMG-B07", "IMG-N01", "IMG-B08", "market-counter"],
   custom: ["IMG-BL07", "IMG-H05", "IMG-B11"],
-  "ai-search": ["IMG-R05", "contact", "blog"],
+  "ai-search": ["IMG-R03", "contact", "blog"],
 };
 export const topicPhoto = (topic: string, n = 0): PhotoId => TOPIC_PHOTOS[topic][n % TOPIC_PHOTOS[topic].length];
 

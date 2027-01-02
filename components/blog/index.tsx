@@ -1,22 +1,20 @@
 import Link from "next/link";
-import { BlogCover } from "@/components/svg/BlogCover";
+import { Icon } from "@/components/Icon";
+import { Photo } from "@/components/site/Photo";
 import { getCategory } from "@/lib/blog-categories";
-import { readMinutes, type Post } from "@/lib/posts";
+import { postPhoto, readMinutes, type Post } from "@/lib/posts";
 
-/** Blog card: generated category cover, category chip, title, excerpt, reading time. */
-export function BlogCard({ post, large = false, headingLevel = "h3" }: { post: Post; large?: boolean; headingLevel?: "h2" | "h3" }) {
+/** A guide: photo, topic, title, one line. `tile` puts the words on the topic's deep colour, for the few we lead with. */
+export function BlogCard({ post, tile = false }: { post: Post; tile?: boolean }) {
   const cat = getCategory(post.category);
-  const H = headingLevel;
   return (
-    <Link href={`/blog/${post.slug}`} className={`blog-card-v2${large ? " is-large" : ""}`} style={{ ["--cat" as string]: cat.bg, ["--cat-ink" as string]: cat.ink }}>
-      <span className="blog-card-cover" aria-hidden="true">
-        <BlogCover category={post.category} showLabel={false} />
-      </span>
-      <span className="blog-card-body">
-        <span className="blog-chip">{cat.name}</span>
-        <H className="blog-card-title">{post.title}</H>
-        <span className="blog-card-excerpt">{post.excerpt}</span>
-        <span className="blog-card-meta mono">{readMinutes(post)} min read</span>
+    <Link href={`/blog/${post.slug}`} className={tile ? `gtile hue-${cat.hue}` : "gc"}>
+      <i><Photo id={postPhoto(post)} alt="" sizes={tile ? "(min-width: 1000px) 300px, 100vw" : "(min-width: 1000px) 400px, (min-width: 620px) 50vw, 100vw"} /></i>
+      <span>
+        {tile ? <Icon name={cat.icons[0]} size={46} /> : null}
+        <small>{cat.name}, {readMinutes(post)} min read</small>
+        <strong>{post.title}</strong>
+        <em>{post.excerpt}</em>
       </span>
     </Link>
   );

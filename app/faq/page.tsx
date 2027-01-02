@@ -28,16 +28,16 @@ export default function FaqPage() {
         photo="IMG-R05"
         title="Questions, answered."
         sub="Straight answers on custom work, pricing, what you own, registrations and support. Search, or pick a topic."
-        cta={<WhatsAppCTA message={WA_MSG.default} context="hero" variant="ghost" label="Ask on WhatsApp" />}
+        cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Ask on WhatsApp" />}
       />
-      <section className="section surface-2" id="questions" aria-label="Questions">
-        <div className="container narrow">
+      <section className="nx-sec tone-white" id="questions" aria-label="Questions">
+        <div className="nx-wrap">
           <FaqExplorer
             categories={FAQ_CATEGORIES}
             items={CORE_FAQS.map((f) => ({ ...f, qNode: glossify(f.q), aNode: glossify(f.a) }))}
             notHere={
-              <div className="faq-not-here">
-                <strong>Not here? WhatsApp us.</strong>
+              <div className="fq-ask hue-indigo">
+                <strong>Not here? Ask us.</strong>
                 <span>We reply within a few hours, 7 days a week.</span>
                 <WhatsAppCTA message={ASK} context="faq-not-here" label="WhatsApp us" />
               </div>

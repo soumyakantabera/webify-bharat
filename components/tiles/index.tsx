@@ -74,21 +74,6 @@ export function PathCard({ path, headingLevel = "h3" }: { path: Path; headingLev
   );
 }
 
-/** StickerCard (§6.5 sticker grid): tint background, icon, title, text. */
-export function StickerCard({ icon, title, children, tone = "rani" }: { icon?: string; title: ReactNode; children?: ReactNode; tone?: string }) {
-  return (
-    <div className={`sticker-card tone-${tone}`}>
-      {icon ? (
-        <span className="sticker-icon">
-          <Icon name={icon} size={26} />
-        </span>
-      ) : null}
-      <h3>{glossify(title)}</h3>
-      {children ? <p>{glossify(children)}</p> : null}
-    </div>
-  );
-}
-
 /** TierTicket (§6.6): monthly price large, setup small, key limits, CTA. */
 export function TierTicket({ stage }: { stage: Stage }) {
   const gst = gstNote();
@@ -116,18 +101,6 @@ export function TierTicket({ stage }: { stage: Stage }) {
         <WhatsAppCTA message={waTier(stage.name)} context={`tier-${stage.slug}`} label="Get my quote" />
       </div>
     </article>
-  );
-}
-
-/** PromiseOrb (§6.6): gradient ring, icon, short promise. */
-export function PromiseOrb({ icon, children }: { icon: string; children: ReactNode }) {
-  return (
-    <div className="promise-orb">
-      <span className="orb-ring">
-        <Icon name={icon} size={30} />
-      </span>
-      <p>{children}</p>
-    </div>
   );
 }
 
