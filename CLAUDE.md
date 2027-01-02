@@ -1,13 +1,22 @@
 # Project rules
-- Source of truth: content-plan.md. Follow §0 instructions and §1 decisions exactly.
+- Source of truth for copy, prices and business decisions: content-plan.md. Its design sections (§6 theme, §6.12 mascot, §7–8 header/footer, §17 brand assets) are replaced by `DESIGN.md`.
 - Never invent numbers, stats, testimonials or client names. Placeholders stay hidden (published:false).
-- Use existing images in /public/images only (photo-only mode, §17.2a). No new raster images, no illustration scenes for now.
+- **Design rules are in `DESIGN.md`. Read it before any visual change and update it in the same commit.** In short: light pages; three parts white, navy and blue to one part deep muted colour (teal, indigo, steel, slate through `hue-*` in `app/site.css`), never bright or playful colour; bronze and brick only inside data; WhatsApp buttons deep green, other buttons blue; no borders on tiles or slabs, no box in a box, no shadows; icons big and thick in one plain colour, white on dark and navy on light, never boxed; lists stay open. `/` and `/prototypes` are the finished examples. Three stylesheets, in this order: `app/base.css` (ground rules, header, footer, charts), `app/proto.css` (the seven systems), `app/site.css` (inner pages, samples, forms, and colour as its last part). Later rules win, so put new ones in `site.css` above the colour part. After a visible change to the prototypes run `npm run pictures`, then build again.
+- The work is split into phases in `PLAN.md`. Do one phase at a time and stop for the owner's yes after each. Start one with `/phase N`.
+- Never push to `main`: that publishes the site.
+- Graphics are working views or charts with real sample content, never grey placeholder bars (see `components/site/views.tsx`, `Scenes.tsx`, `Flow.tsx`, `blocks.tsx`, `Trades.tsx`, `CostChart.tsx`). Chart colours are the `--s1`…`--s5` tokens, which switch on dark glass. Flows use d3-sankey. India map: `lib/india-map.ts`, built by `scripts/brand/build_map.py` (MapSVG, CC BY 4.0, keep the credit). Text stays HTML so it is readable on phones. No decorative illustration.
+- Lead with four services (`lib/services.ts`): website, online orders and payments, business system, marketing. Prices come from `lib/offers.ts`.
+- New pages are built from `components/site/*` and `nx-*` classes. Older pages still use the previous markup and should move over.
+- No mascot, no Hinglish lines. Photos come from `lib/photos.ts` through `components/site/Photo.tsx`, never `public/images/real` (old logo painted in). They show kinds of business, not clients.
+- Seven sample systems are in `components/proto`, and small working samples in `components/try` (content in `lib/places.ts`, look in `app/site.css`); rules for both are in `PROTOTYPES.md`. No still sample screens. Money rules live in `components/proto/logic`, never in a screen. Label sample data as sample.
+- Forms use `components/form` only. Every kind of business counts the same: add kinds in `lib/kinds.ts`, alphabetical, never lead with one trade.
 - Every CTA uses waLink() with the page-specific message (§4.2). Messages live in `lib/wa.ts`.
-- Fonts: Baloo Da 2 (display) / Manrope / JetBrains Mono (already in app/fonts.ts).
-- No drop shadows (box-shadow, drop-shadow, text-shadow) — flat surfaces with hairline borders; `app/flat.css` loads last. Use icons (`<Icon>`, `<Arw>`) instead of text symbols or emoji.
+- Fonts: Stack Sans Notch for headings (`--font-display`), Sora for everything else (`--font-body`), in `app/fonts.ts`.
+- No drop shadows (box-shadow, drop-shadow, text-shadow). Use icons (`<Icon>`, `<Arw>`, all Lucide) instead of text symbols or emoji. No small label above section headings.
 - Diagrams and sample screens use example business names from `lib/examples.ts`, never "YOUR SHOP".
-- Run `npm run build` and `npm run lint` before finishing any task. Fix all errors.
+- Before finishing any task run `npm run lint`, `npm run build`, `npm run check -- /changed/pages/` and, if prototypes changed, `npm run check:prototypes`. Run `npm run smoke` too: it presses every sample button at phone and computer width. Then `npm run shots -- /changed/pages/` and look at the pictures in `.shots/`. Fix what you find.
 - Commit at the end of each phase with message "Phase N: <summary>".
 - The site is hosted only on GitHub Pages: `npm run build` always writes a static export to `out/` under the `/webify-bharat` base path (no Vercel). Redirects are static stub pages (see `lib/redirects.ts`); always wrap public-file paths in `asset()`; absolute URLs come from `SITE_URL` in `lib/site-url.ts`.
-- Brand assets are generated, not hand-edited: `python3 scripts/brand/build_logos.py` (needs `pip install fonttools brotli`) then `node scripts/brand/rasterize_icons.mjs`. The off-site kit (`public/brand/kit/`) is `python3 scripts/brand/build_kit.py` then `node scripts/brand/rasterize_kit.mjs`. Review everything on `/brand`.
+- Logo: a folded W (blue, navy, blue, ochre). On dark grounds use `<Mark onDark>` or the on-navy file.
+- Brand assets are generated, not hand-edited: `python3 scripts/brand/build_logos.py` (needs `pip install fonttools brotli uharfbuzz`) then `node scripts/brand/rasterize_icons.mjs`. The off-site kit (`public/brand/kit/`) is `python3 scripts/brand/build_kit.py` then `node scripts/brand/rasterize_kit.mjs`. Review everything on `/brand`.
 - SVG text must not rely on `var()` in attributes; give the root `<svg>` the `wb-svg` class so CSS sets the fonts.

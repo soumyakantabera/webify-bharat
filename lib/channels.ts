@@ -24,7 +24,7 @@ export const channelSets: ChannelSet[] = [
     keep: "Good for being found by people who search a category and don't know you yet.",
     stages: [
       { name: "Free listing", detail: "You sit on the same page as everyone else in your category." },
-      { name: "Lead packs", detail: "You start paying for enquiries — including people who already knew your name." },
+      { name: "Lead packs", detail: "You start paying for enquiries, including people who already knew your name." },
       { name: "Paid placement", detail: "Staying visible inside the listing becomes another monthly bill." },
     ],
     ownLabel: "Your own website",
@@ -45,7 +45,7 @@ export const channelSets: ChannelSet[] = [
   {
     slug: "pay",
     rentLabel: "A personal UPI QR",
-    keep: "Good for getting started — everyone knows how to pay by UPI.",
+    keep: "Good for getting started. Everyone knows how to pay by UPI.",
     stages: [
       { name: "Personal QR", detail: "Shop money and household money share one history." },
       { name: "Screenshot receipts", detail: "The proof of payment is a photo in a chat." },

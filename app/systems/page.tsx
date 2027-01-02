@@ -1,112 +1,61 @@
-import { Arw } from "@/components/Glyph";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
-import { LogoChip } from "@/components/LogoChip";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { PhotoBento } from "@/components/collage";
-import { GlossaryChip } from "@/components/clarity";
-import { BlockFilterGrid, BlockTile } from "@/components/blocks";
-import { TabbedShowcase } from "@/components/slides/TabbedShowcase";
-import { PageHero, SectionHead } from "@/components/tiles";
-import { BlockStack } from "@/components/svg/BlockStack";
-import { BLOCK_FILTERS, BLOCK_REPEAT_LINE, blocks, getBlock } from "@/lib/blocks";
-import { getLogo } from "@/lib/logos";
+import { PartSamples } from "@/components/site/PartSamples";
+import { Section } from "@/components/site/sections";
+import { ToolBand } from "@/components/site/ToolBand";
+import { TradeMoves } from "@/components/site/TradeMoves";
+import { PageHero } from "@/components/tiles";
+import { getBlock, type BlockSlug } from "@/lib/blocks";
 import { pageMetadata } from "@/lib/page-seo";
-import { getTrade, SHOWCASE_TRADES } from "@/lib/trades";
 import { WA_MSG } from "@/lib/wa";
 
 export const metadata: Metadata = pageMetadata("systems");
 
-const PHOTO_TILES = new Set(["site", "store", "pay", "desk", "team"]);
-const HONEY = ["razorpay", "cashfree", "stripe", "whatsapp", "google-workspace", "microsoft-365", "zoho", "odoo", "tally", "shiprocket", "google-sheets"];
+const GROUPS: { name: string; hue: string; parts: BlockSlug[]; tools?: boolean }[] = [
+  { name: "Sell", hue: "blue", parts: ["site", "store", "chat"] },
+  { name: "Get paid and stay legal", hue: "teal", parts: ["pay", "ledger", "file"] },
+  { name: "Run the work", hue: "indigo", parts: ["desk", "team", "workspace"] },
+  { name: "See it all together", hue: "steel", parts: ["pulse", "connect"], tools: true },
+];
 
 export default function SystemsHub() {
   return (
-    <Layout cta={{ title: "Not sure which blocks you need? That's our job.", message: WA_MSG.default, webu: "thinking" }}>
+    <Layout tools={false} cta={{ title: "Not sure which parts you need? We'll tell you.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"systems"} />
       <PageHero
-        kicker="Systems · the 11 blocks"
-        tone="rani"
-        title="Eleven building blocks. One system where your customers stay yours."
-        sub={
-          <>
-            Your website, store, payments, WhatsApp, a <GlossaryChip term="CRM" /> or <GlossaryChip term="ERP" />, staff portals and more — start with what you need today, add the rest later, all in one system. {BLOCK_REPEAT_LINE}
-          </>
-        }
+        photo="IMG-B05"
+        title="Start with the parts you need. Add the rest later."
+        sub="Website, orders, payments, WhatsApp, invoices, staff and reports. Eleven parts, all reading from the same customer list."
         cta={<WhatsAppCTA context="hero" />}
-        visual={<PhotoBento cells={["site", "store", "pay", "desk", "team"].map((s) => ({ slot: getBlock(s)!.photo, alt: getBlock(s)!.becomes, href: `/systems/${s}`, label: getBlock(s)!.name }))} />}
       />
 
-      <section className="section" id="blocks" aria-labelledby="blocks-title">
-        <div className="container">
-          <SectionHead kicker="The blocks" id="blocks-title" title="Eleven blocks. Each one built for you." />
-          <BlockFilterGrid
-            label="Filter blocks"
-            filters={BLOCK_FILTERS}
-            items={[
-              ...blocks.map((b) => ({ id: b.slug, filter: b.filter, node: <BlockTile block={b} photo={PHOTO_TILES.has(b.slug)} /> })),
-              {
-                id: "integrations",
-                filter: "always",
-                node: (
-                  <Link href="/integrations" className="block-tile is-integrations">
-                    <span className="block-tile-icon"><Icon name="PlugsConnected" size={28} /></span>
-                    <span className="block-tile-name">Integrations</span>
-                    <span className="block-tile-line">Use our stack, or keep yours — Zoho, Odoo, Tally, Google, Microsoft.</span>
-                    <span className="block-tile-more" aria-hidden="true">Explore <Arw /></span>
-                  </Link>
-                ),
-              },
-            ]}
-          />
+      <Section id="blocks" title="Every part we can build" lead="Open any of them. Each page has a working sample.">
+        <div className="sg">
+          {GROUPS.map((g) => (
+            <article key={g.name} className={`hue-${g.hue}`}>
+              <h3>{g.name}</h3>
+              <ul>
+                {g.parts.map((p) => { const b = getBlock(p)!; return <li key={p}><Link href={`/systems/${p}`}><Icon name={b.icon} size={44} /><span><strong>{b.name}</strong>{b.becomes}</span></Link></li>; })}
+                {g.tools ? <li><Link href="/integrations"><Icon name="PuzzlePiece" size={44} /><span><strong>Your own tools</strong>Tally, Zoho, Google and others, kept and connected</span></Link></li> : null}
+              </ul>
+            </article>
+          ))}
         </div>
-      </section>
+      </Section>
 
-      <section className="burst burst-dusk" id="combine" aria-labelledby="combine-title">
-        <div className="container">
-          <SectionHead id="combine-title" title="How blocks combine — pick a business." sub="Every combination is a starting point. Yours will be different." align="center" />
-          <div className="on-light">
-            <TabbedShowcase
-              label="Business type"
-              tabs={SHOWCASE_TRADES.map((slug) => {
-                const t = getTrade(slug)!;
-                return {
-                  id: slug,
-                  label: (
-                    <>
-                      <Icon name={t.icon} size={20} /> {t.name}
-                    </>
-                  ),
-                  panel: (
-                    <div className="showcase-panel">
-                      <BlockStack highlight={t.blocks} label={`Blocks for ${t.name}`} />
-                      <div>
-                        <h3>{t.blocks.map((b) => getBlock(b)!.short).join(" + ")}</h3>
-                        <ul className="ticks">{t.organise.map((o) => <li key={o}>{o}</li>)}</ul>
-                      </div>
-                    </div>
-                  ),
-                };
-              })}
-            />
-          </div>
-        </div>
-      </section>
+      <Section id="try" title="Try the parts" tone="navy" lead="Sample data, working buttons. Change something and see what happens.">
+        <PartSamples parts={["store", "chat", "pay", "ledger", "desk", "pulse"]} />
+      </Section>
 
-      <section className="section" id="integrations" aria-labelledby="int-title">
-        <div className="container">
-          <SectionHead kicker="Works with" id="int-title" title="Built around the tools you already use." sub="Shown only to indicate compatibility." />
-          <ul className="logo-honeycomb">
-            {HONEY.map((id) => getLogo(id)).filter(Boolean).map((l) => (
-              <li key={l!.id}><LogoChip logo={l!} showNote={false} /></li>
-            ))}
-          </ul>
-          <p className="center-note"><Link href="/integrations" className="text-link">How we work with your tools <Arw /></Link></p>
-        </div>
-      </section>
+      <Section id="combine" title="Which parts your business starts with" tone="mist" lead="A starting point for each kind of business. Yours will be different.">
+        <TradeMoves show="parts" />
+      </Section>
+
+      <div id="integrations"><ToolBand /></div>
     </Layout>
   );
 }

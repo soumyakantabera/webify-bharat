@@ -84,29 +84,15 @@ export const logos: Logo[] = [
   { id: "flipkart", name: "Flipkart", file: "/images/logos/flipkart.svg", group: "marketplace" },
 ];
 
-export const LOGO_GROUP_LABEL: Record<LogoGroup, string> = {
-  pay: "Payments we set up",
-  upi: "Payment methods your customers use",
-  build: "Built on",
-  channel: "Works with",
-  software: "Works with",
-  gov: "Portals we file on",
-  marketplace: "Apps we work alongside",
-};
+/** The tools in the band on every page (components/site/ToolBand.tsx), with a shorter label where the name is long. */
+export const CONNECTED: [id: string, label?: string][] = [
+  ["tally"], ["zoho"], ["odoo"], ["erpnext"], ["google-workspace"], ["microsoft-365"], ["whatsapp", "WhatsApp"], ["shiprocket"],
+  ["upi"], ["razorpay"], ["cashfree"], ["stripe"], ["google-maps", "Google Maps"], ["google-ads"], ["meta"], ["instagram"],
+];
 
 /** Required footer disclaimer (§5.6, §8). */
 export const TRADEMARK_DISCLAIMER =
   "All trademarks belong to their owners and are shown only to indicate compatibility or comparison.";
-
-export function logosIn(...groups: LogoGroup[]) {
-  return logos.filter((l) => groups.includes(l.group));
-}
-
-/** Look up by id ("google-sheets") or display name ("Google Sheets", "Microsoft"). */
-export function findLogo(name: string) {
-  const key = name.toLowerCase().replace(/\s+/g, "-");
-  return logos.find((l) => l.id === key || l.name.toLowerCase() === name.toLowerCase()) ?? logos.find((l) => l.id.startsWith(`${key}-`));
-}
 
 export function getLogo(id: string) {
   return logos.find((l) => l.id === id);

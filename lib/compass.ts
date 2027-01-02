@@ -25,9 +25,6 @@ export const COMPASS_CREDIT = {
   line: "100% credited against your setup if you sign within 60 days.",
 } as const;
 
-export const COMPASS_FREE_RULE =
-  "The first WhatsApp chat is always free. Compass is the paid, deeper work.";
-
 /* ---------- Compass Advisory — ongoing finance, profit & marketing advisory ---------- */
 
 /**
@@ -86,7 +83,7 @@ export const advisoryPlans: AdvisoryPlan[] = [
       "Monthly profit by product, service or branch",
       "12-month budget, tracked against actuals",
       "Written growth strategy for the year, reviewed every quarter",
-      "Marketing strategy: review what you do now, plan what's next — refreshed every quarter",
+      "Marketing strategy: review what you do now, plan what's next, refreshed every quarter",
     ],
   },
   {
@@ -137,7 +134,7 @@ export const advisoryOneOffs: { slug: string; name: string; what: string; delive
   {
     slug: "profit",
     name: "Profitability Review",
-    what: "Where you make and lose money — by product, service, customer or branch — with the fixes in order",
+    what: "Where you make and lose money, by product, service, customer or branch, with the fixes in order",
     deliverable: "Written review + call",
     price: "₹25,000",
   },
@@ -175,8 +172,8 @@ export const ADVISORY_START = [
 ];
 
 export const ADVISORY_RULES = [
-  "We work from your books — Tally, Zoho Books, Excel, or bank statements and bills.",
-  "Statutory audit, tax filings and signed financial statements are done by a Chartered Accountant — yours, or one we coordinate with. Their fees are billed by them.",
+  "We work from your books: Tally, Zoho Books, Excel, or bank statements and bills.",
+  "Statutory audit, tax filings and signed financial statements are done by a Chartered Accountant: yours, or one we coordinate with. Their fees are billed by them.",
   "Every plan includes a weekly live meeting online (Google Meet or Zoom) at no extra cost. Missed weeks don't carry over.",
   "No lock-in: stop with 30 days' notice. Annual prepay: pay 10 months, get 12.",
   "We can't promise profit. We promise clear numbers, a plan, and follow-through every week.",

@@ -30,7 +30,7 @@ export const reachServices: ReachService[] = [
     slug: "seo",
     name: "Reach Search",
     short: "Search (SEO)",
-    kicker: "SEO · search engine optimisation",
+    kicker: "Search engine optimisation (SEO)",
     promise: "Show up on Google when people search for what you sell.",
     headline: "Show up on Google when people search for what you sell.",
     whatWeDo: ["Keyword plan", "On-page SEO", "Speed", "Content", "Technical fixes", "Monthly report"],
@@ -41,7 +41,7 @@ export const reachServices: ReachService[] = [
     mock: "SearchResultMock",
     waMessage: "Hi! I want my business to show up on Google.",
     why: [
-      { title: "People search before they buy", text: "Most customers look you up — or look up what you sell — before they visit, call or order." },
+      { title: "People search before they buy", text: "Most customers look you up, or look up what you sell, before they visit, call or order." },
       { title: "Organic results don't charge per click", text: "Once you rank, each visit from search doesn't cost you a fee." },
       { title: "It compounds", text: "Good pages and clean technical work keep paying back month after month." },
     ],
@@ -57,7 +57,7 @@ export const reachServices: ReachService[] = [
     slug: "ads",
     name: "Reach Ads",
     short: "Ads & SEM",
-    kicker: "SEM · Google & Meta ads",
+    kicker: "Ads on Google, Instagram and Facebook",
     promise: "Ads that bring enquiries, not just clicks.",
     headline: "Ads that bring enquiries, not just clicks.",
     whatWeDo: ["Google Search & Maps ads", "Meta (Facebook/Instagram) ads", "Landing pages", "Conversion tracking to WhatsApp"],
@@ -69,7 +69,7 @@ export const reachServices: ReachService[] = [
     waMessage: "Hi! I want to run Google / Meta ads that bring enquiries.",
     why: [
       { title: "Results start quickly", text: "Ads can bring enquiries while slower work like SEO builds up." },
-      { title: "You choose who sees them", text: "By city, area, search words and interests — not everyone." },
+      { title: "You choose who sees them", text: "By city, area, search words and interests. Not everyone." },
       { title: "Every enquiry is tracked", text: "Ads lead to WhatsApp or your site, so you can see what each rupee brought in." },
     ],
     pricingNote: "Reach Ads: ₹10,000 setup, then ₹15,000/month up to ₹1L ad spend, 12% of spend above that. Ad spend is paid to Google or Meta directly.",
@@ -84,7 +84,7 @@ export const reachServices: ReachService[] = [
     slug: "local",
     name: "Reach Local",
     short: "Local & maps",
-    kicker: "Local SEO · maps & listings",
+    kicker: "Google, Bing and Apple maps, and listings",
     promise: "Be the shop people find on the map.",
     headline: "Be the shop people find on the map.",
     whatWeDo: ["Google Business Profile", "Bing Places", "Apple Maps", "Reviews flow", "Local citations", "City pages"],
@@ -111,7 +111,7 @@ export const reachServices: ReachService[] = [
     slug: "ai-visibility",
     name: "Reach AI",
     short: "AI visibility",
-    kicker: "AI visibility · ChatGPT, Gemini, Perplexity, Copilot",
+    kicker: "ChatGPT, Gemini, Perplexity and Copilot",
     promise: "When customers ask ChatGPT or Gemini, your business should be in the answer.",
     headline: "When customers ask AI, your business should be in the answer.",
     whatWeDo: ["Structured data", "llms.txt", "Consistent business info across the web", "FAQ & answer-style content", "AI-assistant visibility checks"],
@@ -138,7 +138,7 @@ export const reachServices: ReachService[] = [
     slug: "campaigns",
     name: "Reach Campaigns",
     short: "Campaigns",
-    kicker: "WhatsApp & social campaigns",
+    kicker: "WhatsApp and social campaigns",
     promise: "Bring regulars back.",
     headline: "Bring your regulars back.",
     whatWeDo: ["WhatsApp broadcasts (opt-in)", "Festival campaigns", "Social posting plan"],
@@ -158,7 +158,7 @@ export const reachServices: ReachService[] = [
     faqs: [
       { q: "Will you spam my customers?", a: "No. We only message people who opted in, and every message has a way to stop." },
       { q: "Who pays the WhatsApp message charges?", a: "They're billed by Meta or the provider, separately from our fee." },
-      { q: "Do you post on Instagram and Facebook too?", a: "Yes — a social posting plan is part of Campaigns." },
+      { q: "Do you post on Instagram and Facebook too?", a: "Yes. A social posting plan is part of Campaigns." },
     ],
   },
 ];
@@ -167,16 +167,16 @@ export type ReachPlan = { name: string; setup: string; monthly: string; notes: s
 
 /** §10.4 */
 export const reachPlans: ReachPlan[] = [
-  { name: "Reach Local (full)", setup: "₹0 for plan clients · ₹5,000 otherwise", monthly: "₹8,000", notes: "Business includes Local Lite; full plan adds reviews flow, citations, Bing/Apple Maps" },
-  { name: "Reach Search — Starter / Growth", setup: "—", monthly: "₹15,000 / ₹30,000", notes: "No guaranteed ranks; we recommend 6 months" },
+  { name: "Reach Local (full)", setup: "₹0 for plan clients, ₹5,000 otherwise", monthly: "₹8,000", notes: "Business includes Local Lite; full plan adds reviews flow, citations, Bing/Apple Maps" },
+  { name: "Reach Search, Starter or Growth", setup: "None", monthly: "₹15,000 / ₹30,000", notes: "No guaranteed ranks; we recommend 6 months" },
   { name: "Reach Ads (Google & Meta)", setup: "₹10,000", monthly: "₹15,000 (≤ ₹1L spend), 12% above", notes: "Ad spend paid to Google/Meta" },
-  { name: "Reach AI (full)", setup: "Audit ₹15,000", monthly: "₹20,000 · ₹10,000 with Search", notes: "Command includes AI Basic" },
-  { name: "Reach Campaigns", setup: "—", monthly: "₹10,000", notes: "Message charges extra" },
+  { name: "Reach AI (full)", setup: "Audit ₹15,000", monthly: "₹20,000, or ₹10,000 with Search", notes: "Command includes AI Basic" },
+  { name: "Reach Campaigns", setup: "None", monthly: "₹10,000", notes: "Message charges extra" },
   { name: "Reach Growth bundle", setup: "₹0", monthly: "₹30,000", notes: "Search Starter + Local + AI add-on" },
 ];
 
 export const REACH_WHY =
-  "Your customers search on Google, check maps, scroll Instagram — and now ask AI assistants. Most small businesses are invisible in at least one of those places. Reach fixes that.";
+  "Your customers search on Google, check maps, scroll Instagram and now ask AI assistants. We help you show up in each.";
 
 export function getReachService(slug: string) {
   return reachServices.find((s) => s.slug === slug);
@@ -185,8 +185,12 @@ export function getReachService(slug: string) {
 /** Marketing hub FAQ (§9.7c #8). */
 export const REACH_HUB_FAQS = [
   { key: "guarantee", q: "Can you guarantee rankings or AI mentions?", a: "No one honestly can. We do the work that improves your chances and report results every month." },
-  { key: "seo-time", q: "How long does SEO take?", a: "Usually months, not weeks — we recommend at least six months." },
+  { key: "seo-time", q: "How long does SEO take?", a: "Usually months, not weeks. We recommend at least six months." },
   { key: "ad-budget", q: "Is there a minimum ad budget?", a: "We suggest a starting budget for your city and category in the written scope. Ad spend is paid to Google or Meta directly; our fee starts at ₹15,000/month for up to ₹1L of spend." },
   { key: "ai-visibility", q: "What is AI visibility?", a: "Making sure AI assistants like ChatGPT, Gemini and Perplexity can find clear, correct information about your business when customers ask." },
   { key: "new-site", q: "Do I need a new website first?", a: "Not always. We start with an audit and tell you plainly if your current site is holding results back." },
 ];
+
+/** Tile colour and starting price for each service. Prices match reachPlans. */
+export const REACH_HUE: Record<ReachSlug, string> = { seo: "blue", ads: "steel", local: "teal", "ai-visibility": "indigo", campaigns: "slate" };
+export const REACH_LINE: Record<ReachSlug, string> = { seo: "From ₹15,000 a month", ads: "From ₹15,000 a month", local: "₹8,000 a month", "ai-visibility": "₹20,000 a month", campaigns: "₹10,000 a month" };

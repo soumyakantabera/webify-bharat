@@ -1,144 +1,148 @@
-"""
-Build the logo system (content-plan §17.3 #1) from the existing mark.
+#!/usr/bin/env python3
+"""Generate the Webify Bharat logo files (needs `pip install fonttools brotli uharfbuzz`).
 
-- Reuses the paths of public/images/logo/wb-mark.svg exactly (the mark is never redrawn).
-- Sets the wordmark in Baloo Da 2 700 and converts it to outlines, so the SVG files
-  render the same everywhere, with or without the font installed.
-- Writes public/brand/logo/*.svg, app/icon.svg, public/favicon.svg and the
-  static OG fonts in assets/og/ (next/og cannot read woff2).
+The mark is a folded W on a 66 x 48 grid: four strokes, each 14 wide and
+leaning 13 over the full height. The two down strokes sit behind in blue, the
+middle stroke rises in navy, and the last one rises in ochre. The one-colour
+version cuts a 1.6 gap along each fold so the strokes stay separate.
+Text is Sora 600, shaped with its own kerning and outlined.
 
-Run: python3 scripts/brand/build_logos.py   (needs: pip install fonttools brotli)
+Writes public/images/logo/wb-mark.svg, public/brand/logo/*.svg, app/icon.svg,
+public/favicon.svg, public/logo.svg, scripts/brand/{maskable,apple,favicon-small}.svg
+and the static OG fonts in assets/og/.
 """
-import re
+import io
 from pathlib import Path
 
+import uharfbuzz as hb
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "public/brand/logo"
-OUT.mkdir(parents=True, exist_ok=True)
-
-INK = "#1B1030"
-RANI = "#E6007E"
-BLUSH = "#FFF0F6"
-
-mark_src = (ROOT / "public/images/logo/wb-mark.svg").read_text()
-MARK = re.findall(r'<path fill="([^"]+)"(?: fill-rule="[^"]+")? d="([^"]+)"', mark_src)
-MARK_W, MARK_H = 273, 220
+NAVY, BLUE, OCHRE, INK, WHITE, PERIWINKLE, AMBER = "#0F1C3F", "#1F45C9", "#E2A42E", "#0E1628", "#FFFFFF", "#9DB4FF", "#F0B94A"
+LIGHT = (BLUE, NAVY, BLUE, OCHRE)  # on white
+DARK = (PERIWINKLE, WHITE, PERIWINKLE, AMBER)  # on navy
+MARK_W, MARK_H, STROKE, RUN, GAP = 66, 48, 14, 13, 1.6
 
 
-def instance(name: str, weight: int) -> TTFont:
-    font = TTFont(ROOT / f"app/fonts/{name}.woff2")
-    font = instantiateVariableFont(font, {"wght": weight})
-    font.flavor = None
-    return font
+def n(v):
+    return f"{v:.3f}".rstrip("0").rstrip(".")
 
 
-DISPLAY = instance("baloo-da-2", 700)
+class Face:
+    def __init__(self, path, wght=None):
+        font = TTFont(ROOT / path)
+        self.font = instantiateVariableFont(font, {"wght": wght}) if wght else font
+        self.font.flavor = None
+        buf = io.BytesIO()
+        self.font.save(buf)
+        self.hb = hb.Font(hb.Face(buf.getvalue()))
+        self.glyphs, self.upm, self.order = self.font.getGlyphSet(), self.font["head"].unitsPerEm, self.font.getGlyphOrder()
+        self.cap = self.font["OS/2"].sCapHeight / self.upm
+
+    def text(self, t, size, x=0.0, baseline=0.0, tracking=-0.035):
+        """Outline a line of text. Returns (path data, end x)."""
+        b = hb.Buffer()
+        b.add_str(t)
+        b.guess_segment_properties()
+        hb.shape(self.hb, b, {"kern": True, "liga": False})
+        s, d = size / self.upm, []
+        for info, pos in zip(b.glyph_infos, b.glyph_positions):
+            pen = SVGPathPen(self.glyphs, ntos=lambda v: f"{v:.2f}".rstrip("0").rstrip("."))
+            self.glyphs[self.order[info.codepoint]].draw(TransformPen(pen, (s, 0, 0, -s, x + pos.x_offset * s, baseline)))
+            d.append(pen.getCommands())
+            x += pos.x_advance * s + tracking * size
+        return "".join(d), x - tracking * size
 
 
-def text_path(font: TTFont, text: str, size: float, x: float, baseline: float, tracking: float = -0.02):
-    """Outline `text` at `size` units, starting at x on `baseline`. Returns (d, width)."""
-    upm = font["head"].unitsPerEm
-    scale = size / upm
-    cmap = font.getBestCmap()
-    gs = font.getGlyphSet()
-    hmtx = font["hmtx"]
-    pen = SVGPathPen(gs)
-    cursor = 0.0
-    for ch in text:
-        gname = cmap[ord(ch)]
-        tpen = TransformPen(pen, (scale, 0, 0, -scale, x + cursor, baseline))
-        gs[gname].draw(tpen)
-        cursor += hmtx[gname][0] * scale + tracking * size
-    cursor -= tracking * size
-    return pen.getCommands(), cursor
+SORA = Face("app/fonts/sora.woff2", 600)
 
 
-def mark_group(x: float, y: float, h: float, colours=None) -> str:
-    s = h / MARK_H
-    paths = []
-    for i, (fill, d) in enumerate(MARK):
-        c = colours[i] if colours else fill
-        paths.append(f'<path fill="{c}" fill-rule="evenodd" d="{d}"/>')
-    return f'<g transform="translate({x:.1f} {y:.1f}) scale({s:.4f})">{"".join(paths)}</g>'
+def poly(points, fill):
+    return f'<path fill="{fill}" d="M{"L".join(f"{n(x)} {n(y)}" for x, y in points)}Z"/>'
 
 
-def svg(w: float, h: float, body: str, label="Webify Bharat") -> str:
+def mark(colours):
+    """Full-colour mark, 66 x 48."""
+    w, r, h = STROKE, RUN, MARK_H
+    down = lambda i: [(r * i, 0), (r * i + w, 0), (r * i + r + w, h), (r * i + r, h)]
+    up = lambda i: [(r * i, h), (r * i + w, h), (r * i + r + w, 0), (r * i + r, 0)]
+    return "".join(poly(p, c) for p, c in [(down(0), colours[0]), (down(2), colours[2]), (up(1), colours[1]), (up(3), colours[3])])
+
+
+def mark_mono(colour):
+    """One colour. The down strokes are cut back from the folds, so nothing relies on a second colour."""
+    w, r, h, k, g = STROKE, RUN, MARK_H, RUN / MARK_H, GAP
+    left = lambda i, y: r * i + (h - y) * k  # left edge of an up stroke at height y
+    meet = lambda x0, x1: h * (x1 - x0) / (2 * r)  # where a falling edge from x0 meets a rising edge that is at x1 when y = 0
+    a_top = left(1, 0) - g  # cut line beside stroke 1, left side
+    y1, y2 = meet(w, a_top), meet(0, a_top)
+    first = [(0, 0), (w, 0), (w + y1 * k, y1), (y2 * k, y2)]
+    b_right, c_left = left(1, 0) + w + g, left(3, 0) - g
+    x0 = 2 * r
+    ya, yb = meet(x0, b_right), meet(x0 + w, c_left)
+    yt, ye = meet(x0 + w, b_right), meet(x0, c_left)
+    third = [(x0 + w + max(yt, 0) * k, max(yt, 0)), (x0 + w + yb * k, yb), (x0 + ye * k, ye), (x0 + ya * k, ya)]
+    up = lambda i: [(r * i, h), (r * i + w, h), (r * i + r + w, 0), (r * i + r, 0)]
+    return "".join(poly(p, colour) for p in (first, third, up(1), up(3)))
+
+
+def svg(w, h, body):
     return (
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" '
-        f'width="{w:.0f}" height="{h:.0f}" role="img" aria-label="{label}">{body}</svg>\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {n(w)} {n(h)}" width="{n(w)}" height="{n(h)}" '
+        f'role="img" aria-label="Webify Bharat">{body}</svg>\n'
     )
 
 
-def horizontal(c_mark=None, c_webify=INK, c_bharat=RANI, bg: str | None = None, pad=0):
-    # Mark 220 high; two-line wordmark beside it, like the site header.
-    size = 92
-    d1, w1 = text_path(DISPLAY, "Webify", size, MARK_W + 26 + pad, 104 + pad)
-    d2, w2 = text_path(DISPLAY, "Bharat", size, MARK_W + 26 + pad, 200 + pad)
-    w = MARK_W + 26 + max(w1, w2) + 6 + pad * 2
-    h = MARK_H + pad * 2
-    body = (bg or "") + mark_group(pad, pad, MARK_H, c_mark)
-    body += f'<path fill="{c_webify}" d="{d1}"/><path fill="{c_bharat}" d="{d2}"/>'
-    return w, h, body
+def horizontal(m, ink):
+    """(width, height, body). Capitals are two thirds of the mark's height and centred on it."""
+    size = MARK_H * 0.66 / SORA.cap
+    d, end = SORA.text("Webify Bharat", size, MARK_W + 17, MARK_H * 0.83)
+    drop = size * 0.22 - MARK_H * 0.17
+    return end, MARK_H + max(0, drop), f'{m}<path d="{d}" fill="{ink}"/>'
 
 
-def stacked(c_mark=None, c_webify=INK, c_bharat=RANI):
-    size = 88
-    _, w1 = text_path(DISPLAY, "Webify ", size, 0, 0)
-    _, w2 = text_path(DISPLAY, "Bharat", size, 0, 0)
-    total = w1 + w2
-    w = max(MARK_W, total) + 8
-    mx = (w - MARK_W) / 2
-    tx = (w - total) / 2
-    d1, _ = text_path(DISPLAY, "Webify ", size, tx, MARK_H + 100)
-    d2, _ = text_path(DISPLAY, "Bharat", size, tx + w1, MARK_H + 100)
-    body = mark_group(mx, 0, MARK_H, c_mark)
-    body += f'<path fill="{c_webify}" d="{d1}"/><path fill="{c_bharat}" d="{d2}"/>'
-    return w, MARK_H + 124, body
+def stacked(m, ink):
+    size = 34
+    d, end = SORA.text("Webify Bharat", size, 0, 110)
+    return end, 118, f'<g transform="translate({n((end - MARK_W * 1.5) / 2)} 0) scale(1.5)">{m}</g><path d="{d}" fill="{ink}"/>'
+
+
+def on_ground(w, h, body, pad, fill):
+    return svg(w + 2 * pad, h + 2 * pad, f'<rect width="100%" height="100%" fill="{fill}"/><g transform="translate({pad} {pad})">{body}</g>')
+
+
+def tile(size, mark_width, radius=0):
+    s = mark_width / MARK_W
+    x, y = (size - mark_width) / 2, (size - MARK_H * s) / 2
+    return svg(size, size, f'<rect width="{size}" height="{size}" rx="{radius}" fill="{NAVY}"/><g transform="translate({n(x)} {n(y)}) scale({n(s)})">{mark(DARK)}</g>')
 
 
 def main():
-    files = {}
-    files["webify-bharat-horizontal.svg"] = svg(*horizontal())
-    files["webify-bharat-stacked.svg"] = svg(*stacked())
-    files["webify-bharat-mark.svg"] = svg(MARK_W, MARK_H, mark_group(0, 0, MARK_H))
-    files["webify-bharat-mono-ink.svg"] = svg(*horizontal([INK, INK], INK, INK))
-    files["webify-bharat-mono-white.svg"] = svg(*horizontal(["#fff", "#fff"], "#fff", "#fff"))
-    grad = (
-        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-        '<stop offset="0" stop-color="#2B1E6B"/><stop offset="1" stop-color="#E6007E"/></linearGradient></defs>'
-    )
-    gw, gh, gbody = horizontal(["#fff", "#FFB400"], "#fff", "#FFD3EA", pad=60)
-    files["webify-bharat-on-gradient.svg"] = svg(gw, gh, grad + f'<rect width="{gw:.0f}" height="{gh:.0f}" rx="48" fill="url(#g)"/>' + gbody)
-
-    for name, content in files.items():
-        (OUT / name).write_text(content)
-        print(f"{name}: {len(content) / 1024:.1f} KB")
-
-    # Favicon / app icon: the mark centred in a square with breathing room.
-    side = 300
-    icon = svg(side, side, mark_group((side - MARK_W) / 2, (side - MARK_H) / 2, MARK_H), "Webify Bharat")
-    (ROOT / "app/icon.svg").write_text(icon)
-    (ROOT / "public/favicon.svg").write_text(icon)
-    # Maskable source: Blush background, mark inside the 80% safe zone.
-    mside = 512
-    mh = mside * 0.5
-    mw = mh * MARK_W / MARK_H
-    mask = svg(mside, mside, f'<rect width="{mside}" height="{mside}" fill="{BLUSH}"/>' + mark_group((mside - mw) / 2, (mside - mh) / 2, mh))
-    (ROOT / "scripts/brand/maskable.svg").write_text(mask)
-    apple = svg(180, 180, f'<rect width="180" height="180" fill="{BLUSH}"/>' + mark_group((180 - 120 * MARK_W / MARK_H) / 2, 30, 120))
-    (ROOT / "scripts/brand/apple.svg").write_text(apple)
-
-    # Static font instances for next/og (Satori reads TTF/OTF, not woff2 or variable fonts).
-    OG = ROOT / "assets/og"
-    OG.mkdir(parents=True, exist_ok=True)
-    DISPLAY.save(OG / "baloo-da-2-700.ttf")
-    instance("manrope", 600).save(OG / "manrope-600.ttf")
-    print("icons + og fonts written")
+    out = ROOT / "public/brand/logo"
+    files = {
+        out / "webify-bharat-horizontal.svg": svg(*horizontal(mark(LIGHT), INK)),
+        out / "webify-bharat-stacked.svg": svg(*stacked(mark(LIGHT), INK)),
+        out / "webify-bharat-mark.svg": svg(MARK_W, MARK_H, mark(LIGHT)),
+        out / "webify-bharat-mono-ink.svg": svg(*horizontal(mark_mono(INK), INK)),
+        out / "webify-bharat-mono-white.svg": svg(*horizontal(mark_mono(WHITE), WHITE)),
+        out / "webify-bharat-on-navy.svg": svg(*horizontal(mark(DARK), WHITE)),
+        ROOT / "public/images/logo/wb-mark.svg": svg(MARK_W, MARK_H, mark(LIGHT)),
+        ROOT / "public/logo.svg": svg(*horizontal(mark(LIGHT), INK)),
+        ROOT / "app/icon.svg": tile(300, 196, 62),
+        ROOT / "public/favicon.svg": tile(300, 196, 62),
+        ROOT / "scripts/brand/favicon-small.svg": tile(300, 252, 48),
+        ROOT / "scripts/brand/maskable.svg": tile(512, 280),
+        ROOT / "scripts/brand/apple.svg": tile(300, 188),
+    }
+    for path, content in files.items():
+        path.write_text(content)
+        print("wrote", path.relative_to(ROOT))
+    og = ROOT / "assets/og"
+    SORA.font.save(og / "sora-600.ttf")
+    Face("app/fonts/sora.woff2", 400).font.save(og / "sora-400.ttf")
 
 
 if __name__ == "__main__":

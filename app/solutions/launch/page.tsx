@@ -1,122 +1,77 @@
-import { Arw } from "@/components/Glyph";
+import { CreditCard, Flag, Globe, Mail, MessageCircle, MessagesSquare, Palette, Search, Stamp, UsersRound, Wrench } from "lucide-react";
 import type { Metadata } from "next";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { PhotoBento, PolaroidCluster } from "@/components/collage";
-import { PillarChips } from "@/components/clarity";
-import { LaunchCountdown } from "@/components/slides/LaunchCountdown";
-import { PageHero, SectionHead, StickerCard } from "@/components/tiles";
-import { LaunchRocket } from "@/components/svg/flows";
-import { FeeDonut } from "@/components/viz/FeeDonut";
-import { ReadinessMeter } from "@/components/viz/ReadinessMeter";
-import { getBlock } from "@/lib/blocks";
+import { FeeBars } from "@/components/site/blocks";
+import { Section } from "@/components/site/sections";
+import { FilingView } from "@/components/site/views";
+import { PageHero } from "@/components/tiles";
+import { StartList } from "@/components/try/StartList";
+import Link from "next/link";
 import { pageMetadata } from "@/lib/page-seo";
 import { getPath } from "@/lib/paths";
-import { LAUNCH_CHECKLIST, LAUNCH_STEPS } from "@/lib/process";
+import { LAUNCH_STEPS } from "@/lib/process";
 
 export const metadata: Metadata = pageMetadata("launch");
 
 const SIX = [
-  { icon: "PaintBrush", title: "Designer" },
-  { icon: "Wrench", title: "Developer" },
-  { icon: "CreditCard", title: "Gateway setup" },
-  { icon: "ChatCircleDots", title: "WhatsApp vendor" },
-  { icon: "MagnifyingGlass", title: "SEO person" },
-  { icon: "EnvelopeSimple", title: "IT / email setup" },
+  { icon: Palette, name: "A designer", job: "Logo, colours, pages" },
+  { icon: Wrench, name: "A developer", job: "The website or store" },
+  { icon: CreditCard, name: "A payment agent", job: "Gateway and KYC" },
+  { icon: MessageCircle, name: "A WhatsApp vendor", job: "Number and messages" },
+  { icon: Search, name: "An SEO person", job: "Google and maps" },
+  { icon: Mail, name: "An IT person", job: "Domain and email" },
 ];
 
-const WHO = ["First-time founders", "Home businesses going formal", "New exporters", "New branches or franchises", "Side-projects turning real"];
+const STEP = [
+  { icon: MessagesSquare, text: "You tell us the idea. We write down what it needs and what it costs." },
+  { icon: Stamp, text: "GST and Udyam go in first. IEC too, if you export." },
+  { icon: Palette, text: "Name, logo and colours, approved by you." },
+  { icon: Globe, text: "A private preview. Nothing is public yet." },
+  { icon: CreditCard, text: "A test payment reaches your own bank account." },
+  { icon: Flag, text: "We switch it on and stay with you." },
+];
 
 export default function Launch() {
   const path = getPath("launch")!;
   return (
-    <Layout cta={{ title: "Tell us your idea.", accent: { phrase: "Chalo, shuru karein.", meaning: "let's get started." }, message: path.waMessage, label: path.cta, webu: "celebrating", path: "launch" }}>
+    <Layout cta={{ title: "Tell us your idea.", message: path.waMessage, label: path.cta, path: "launch" }}>
       <BreadcrumbLd seoKey={"launch"} />
       <PageHero
-        kicker="Launch"
-        tone="marigold"
-        title="From idea to open-for-business. We set up all of it."
-        sub="Registrations, brand, website, payments, WhatsApp and books — ready on launch day, with every customer yours from the first sale."
+        photo="IMG-R04"
+        title="From idea to open for business. We set up all of it."
+        sub="Registrations, brand, website, payments, WhatsApp and books, ready on launch day. Every customer is yours from the first sale."
         cta={<WhatsAppCTA message={path.waMessage} context="hero" path="launch" label={path.cta} />}
-        chips={<PillarChips pillars={["strategy", "systems", "marketing", "care"]} />}
-        visual={
-          <PolaroidCluster
-            items={[
-              { slot: "IMG-P02", caption: "the idea" },
-              { slot: "IMG-B07", caption: "registered" },
-              { slot: "IMG-B11", caption: "open for business" },
-            ]}
-          />
-        }
       />
 
-      <section className="section" id="checklist" aria-labelledby="checklist-title">
-        <div className="container split">
-          <div>
-            <SectionHead kicker="Launch checklist" id="checklist-title" title="Everything a new business needs to be live and legal." sub="Tick what you already have — the rest is what we set up for you." />
-            <LaunchRocket className="launch-rocket" />
-          </div>
-          <ReadinessMeter
-            items={LAUNCH_CHECKLIST.map((c, i) => ({
-              id: String(i),
-              label: c.item,
-              chip: c.block ? <span className="block-chip">{getBlock(c.block)?.name}</span> : undefined,
-            }))}
-          />
-        </div>
-      </section>
+      <Section id="checklist" title="What a new business needs to open" lead="For first-time founders, home businesses going formal, new exporters and new branches. Tick what you have. We set up the rest.">
+        <StartList />
+      </Section>
 
-      <section className="burst burst-marigold" id="countdown" aria-labelledby="countdown-title">
-        <div className="container">
-          <SectionHead id="countdown-title" title="From first chat to launch day." sub="How long each step takes depends on government approvals and your documents — we say so honestly in your written scope." align="center" />
-          <LaunchCountdown steps={LAUNCH_STEPS} />
-        </div>
-      </section>
+      <Section id="countdown" title="From first chat to launch day" tone="navy" lead="How long it takes depends on government approvals and your documents. Your written scope says so honestly.">
+        <ol className="nx-steps is-6">{LAUNCH_STEPS.map((s, i) => { const S = STEP[i]; return <li key={s}><S.icon size={42} strokeWidth={2.2} aria-hidden="true" /><h3>{s}</h3><p>{S.text}</p></li>; })}</ol>
+      </Section>
 
-      <section className="section" id="one-team" aria-labelledby="one-team-title">
-        <div className="container">
-          <SectionHead kicker="One team instead of six" id="one-team-title" title="Six vendors to chase — or one team on WhatsApp." />
-          <div className="six-to-one">
-            <div className="sticker-grid is-six">
-              {SIX.map((s) => (
-                <StickerCard key={s.title} icon={s.icon} title={s.title} tone="marigold" />
-              ))}
-            </div>
-            <span className="six-arrow" aria-hidden="true"><Arw /></span>
-            <div className="one-card">
-              <Icon name="UsersThree" size={40} />
-              <strong>Webify Bharat</strong>
-              <span>One team, one WhatsApp chat, one written scope.</span>
-            </div>
-          </div>
-          <p className="caveat center-note">We work alongside your CA — we don&apos;t replace them.</p>
-        </div>
-      </section>
+      <Section id="filing" title="Know where every filing stands" side lead={<>What is sent, what is waiting, and what we still need from you. <Link href="/registrations">What we file, and the fees</Link>.</>}>
+        <FilingView />
+      </Section>
 
-      <section className="section surface-2" id="who" aria-labelledby="who-title">
-        <div className="container split">
-          <div>
-            <SectionHead kicker="Who it's for" id="who-title" title="Starting something? This is for you." />
-            <ul className="who-chips">
-              {WHO.map((w) => (
-                <li key={w}>
-                  <Icon name="RocketLaunch" size={18} /> {w}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <PhotoBento cells={[{ slot: "IMG-H04" }, { slot: "IMG-P02", alt: "A new founder planning" }, { slot: "/images/snapshots/registrations.webp", alt: "Registration paperwork" }]} />
+      <Section id="one-team" title="One team instead of six vendors" tone="mist" lead="We work alongside your CA. We don't replace them.">
+        <div className="ot">
+          <ul>{SIX.map((s) => <li key={s.name}><s.icon size={42} strokeWidth={2.2} aria-hidden="true" /><p><strong>{s.name}</strong>{s.job}</p></li>)}</ul>
+          <article className="hue-indigo">
+            <UsersRound size={64} strokeWidth={2} aria-hidden="true" />
+            <h3>Webify Bharat does all six</h3>
+            <p>One WhatsApp chat, one written scope, one team that answers for all of it.</p>
+            <WhatsAppCTA message={path.waMessage} context="one-team" path="launch" label={path.cta} />
+          </article>
         </div>
-      </section>
+      </Section>
 
-      <section className="section" id="fees" aria-labelledby="fees-title">
-        <div className="container">
-          <SectionHead kicker="Fee transparency" id="fees-title" title="Our fee and the government's fee — always on separate lines." sub="Government fees are paid in your name. Payment gateway fees are billed by the provider." />
-          <FeeDonut />
-        </div>
-      </section>
+      <Section id="fees" title="Our fee and the government's, on separate lines" lead="Government fees are paid in your name.">
+        <FeeBars />
+      </Section>
     </Layout>
   );
 }

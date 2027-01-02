@@ -4,7 +4,7 @@
  * Screen assets export at their pixel size; print assets at 300 dpi
  * (letterhead and proposal cover at 150 dpi to keep files small).
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
@@ -33,7 +33,7 @@ const jobs = [
   ["email-signature-logo", null, 140, true],
 ];
 
-const browser = await playwright.chromium.launch();
+const browser = await playwright.chromium.launch(existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {});
 const page = await browser.newPage();
 for (const [name, w0, h, transparent] of jobs) {
   let svg = readFileSync(kit(`${name}.svg`), "utf8");

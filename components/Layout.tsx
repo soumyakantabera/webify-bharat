@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import QRCode from "qrcode";
+import { ToolBand } from "@/components/site/ToolBand";
 import Footer, { type CtaBand } from "./Footer";
 import Header from "./Header";
-import Motion from "./Motion";
 import { OrgJsonLd } from "./JsonLd";
 import { WaEnhancer } from "./WaEnhancer";
 import { GlossFloat } from "./GlossFloat";
@@ -16,12 +16,12 @@ async function waQr() {
     type: "svg",
     margin: 1,
     errorCorrectionLevel: "M",
-    color: { dark: "#1B1030", light: "#ffffff" },
+    color: { dark: "#0E1628", light: "#ffffff" },
   });
   return qrCache;
 }
 
-export default async function Layout({ children, cta }: { children: ReactNode; cta?: CtaBand }) {
+export default async function Layout({ children, cta, tools = true }: { children: ReactNode; cta?: CtaBand; tools?: boolean }) {
   const qrSvg = await waQr();
   return (
     <>
@@ -29,9 +29,11 @@ export default async function Layout({ children, cta }: { children: ReactNode; c
         Skip to content
       </a>
       <OrgJsonLd />
-      <Motion />
       <Header />
-      <main id="main-content">{children}</main>
+      <main id="main-content">
+        {children}
+        {tools ? <ToolBand /> : null}
+      </main>
       <Footer cta={cta} />
       <WaEnhancer qrSvg={qrSvg} href={WA_DEFAULT} />
       <GlossFloat />

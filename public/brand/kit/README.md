@@ -3,8 +3,9 @@
 Ready-made files for using the brand outside the website (content-plan §17.3 #14).
 Preview everything at `/brand#kit`.
 
-All SVGs have their text converted to outlines, so they look the same on any
-computer or print shop without the fonts installed. PNGs are for uploading.
+All text is set in Sora and converted to outlines, so the files look the same on
+any computer or at any print shop without the font installed. Files for screens use
+the glass look and icon badges from `DESIGN.md`; files for print stay flat. PNGs are for uploading.
 
 | File | Use | Size |
 |---|---|---|
@@ -29,7 +30,7 @@ computer or print shop without the fonts installed. PNGs are for uploading.
 ## Rebuilding
 
 ```bash
-pip install fonttools brotli
+pip install fonttools brotli uharfbuzz
 python3 scripts/brand/build_kit.py
 node scripts/brand/rasterize_kit.mjs
 ```

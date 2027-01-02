@@ -1,29 +1,34 @@
-import { Arw } from "@/components/Glyph";
+import { TRADE_PHOTO } from "@/lib/photos";
+import { Check } from "lucide-react";
 import type { Metadata } from "next";
-import { glossify } from "@/components/clarity/glossify";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Layout from "@/components/Layout";
+import { Section } from "@/components/site/sections";
+import { TradePanel } from "@/components/site/Trades";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { LogoChip } from "@/components/LogoChip";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { ArchWindows, Img } from "@/components/collage";
-import { RentOwnStepper } from "@/components/blocks";
-import { DaySlide } from "@/components/industries";
-import { PrototypeTeaser } from "@/components/prototypes/PrototypeTeaser";
 import { FaqList } from "@/components/FaqList";
-import { StoryRail } from "@/components/slides/StoryRail";
-import { BlockStack } from "@/components/svg/BlockStack";
-import { MapPinCard, SearchResultMock } from "@/components/svg/mocks";
-import { FlipCard, PageHero, SectionHead } from "@/components/tiles";
+import { PageHero, SectionHead } from "@/components/tiles";
 import { getBlock } from "@/lib/blocks";
 import { getChannelSet } from "@/lib/channels";
 import { getIndustryPage, industryPages } from "@/lib/industries";
 import { getLogo } from "@/lib/logos";
 import { pageMetadata } from "@/lib/page-seo";
 import { publishedPrototypes } from "@/lib/prototypes";
-import { waIndustry, waPrototypes } from "@/lib/wa";
+import { waIndustry, waPrototype } from "@/lib/wa";
+import { DayLine } from "@/components/site/blocks";
+import { KeepEnquiry, KeepOrder } from "@/components/try/KeepMore";
+import { kinds } from "@/lib/kinds";
+import { getStage } from "@/lib/offers";
+import { System, type SystemId } from "@/components/proto";
+import { AiView, LocalView } from "@/components/site/views";
+
+const SYSTEM: Record<string, SystemId> = { retail: "kirana", restaurant: "restaurant", healthcare: "clinic", education: "coaching", manufacturing: "dealer", exporters: "exporter", "real-estate": "homes" };
+
+const RUN: Record<string, string> = { retail: "a kirana store", restaurant: "a restaurant", healthcare: "a clinic", education: "a coaching centre", manufacturing: "a dealer network", exporters: "an export desk", "real-estate": "a sales office" };
 
 export const dynamicParams = false;
 
@@ -43,151 +48,82 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
   const message = waIndustry(ind.waLabel);
   const channel = getChannelSet(ind.channel);
   const own = publishedPrototypes.filter((p) => p.industry === ind.prototype);
-  const protos = own.length ? own : publishedPrototypes.filter((p) => p.industry === "any");
+  const perOrder = ind.channel === "store" || ind.channel === "export";
+  const plan = getStage(kinds.find((k) => k.page === `/industries/${ind.slug}`)?.plan ?? "");
   const accent = { ["--accent" as string]: `var(${ind.colour})` };
-  const polaroids = [ind.photo2, ind.photo3].filter(Boolean) as string[];
 
   return (
-    <Layout cta={{ title: `Tell us how your ${ind.place} runs. We'll build around it.`, message, label: `Talk about my ${ind.place}`, webu: "pointing" }}>
+    <Layout cta={{ title: `Tell us how your ${ind.place} runs. We'll build around it.`, message, label: `Talk about my ${ind.place}` }}>
       <BreadcrumbLd seoKey={`industry:${slug}`} />
       <div className="industry-page" style={accent}>
         <PageHero
-          kicker={ind.name}
           title={`Built around how ${ind.howNoun} actually works.`}
           sub={ind.sub}
           cta={<WhatsAppCTA message={message} context="hero" label={`Talk about my ${ind.place}`} />}
-          visual={
-            <div className="ind-hero-art">
-              <ArchWindows slots={[ind.photo]} priority />
-              <div className="ind-polaroids">
-                {polaroids.map((p, i) => (
-                  <figure key={p} className={`ind-polaroid ind-polaroid-${i + 1}`}>
-                    <span className="washi washi-l" aria-hidden="true" />
-                    <Img slot={p} mask="none" width={360} height={300} />
-                  </figure>
-                ))}
-              </div>
-            </div>
-          }
+          photo={TRADE_PHOTO[ind.slug]}
         />
 
-        <section className="section surface-2" id="day" aria-labelledby="day-title">
+        <Section id="morning" title={`What you'd open every morning in your ${ind.place}`}>
+          <TradePanel slug={ind.slug} />
+        </Section>
+
+        <section className="nx-sec tone-navy" id="prototype" aria-labelledby="proto-title">
           <div className="container">
-            <SectionHead kicker="A day, made easier" id="day-title" title={`A day in your ${ind.place}.`} sub="Each moment names the block that quietly helps. Illustrative — your day shapes your build." />
-            <StoryRail label={`A day in your ${ind.place}`} slides={ind.day.map((m) => ({ id: m.time, node: <DaySlide moment={m} accent={ind.colour} /> }))} />
+            <SectionHead id="proto-title" title={`Run ${RUN[ind.slug]} for five minutes.`} sub="Be the customer on the phone, then the owner at the desk. Everything works. Names, prices and orders are samples, and no money moves." />
+            <System id={SYSTEM[ind.slug]} />
+            <div className="ind-ask"><WhatsAppCTA message={own[0] ? waPrototype(own[0].name) : message} context="industry-prototypes" label="Ask for one like this" /><Link href="/prototypes">Try another trade</Link></div>
           </div>
         </section>
 
-        <section className="section" id="pain-fix" aria-labelledby="pf-title">
+        <Section id="pain-fix" title="The usual headaches, and what we'd build">
+          <ul className="hd">
+            {ind.pains.map((p) => {
+              const block = getBlock(p.block)!;
+              return <li key={p.pain}><Icon name={block.icon} size={42} /><p>{p.pain}</p><div><strong>{p.fix}</strong><Link href={`/systems/${p.block}`}>{block.name}</Link></div></li>;
+            })}
+          </ul>
+        </Section>
+
+        <section className="nx-sec tone-navy" id="day" aria-labelledby="day-title">
           <div className="container">
-            <SectionHead kicker="Sound familiar?" id="pf-title" title="The usual headaches — and what we'd build instead." sub="Flip a card to see the fix." />
-            <div className="flip-grid">
-              {ind.pains.map((p, i) => {
-                const block = getBlock(p.block);
-                return (
-                  <FlipCard
-                    key={p.pain}
-                    id={`${ind.slug}-pain-${i}`}
-                    label={p.pain}
-                    flipLabel="See the fix"
-                    front={
-                      <>
-                        <span className="pain-mark" aria-hidden="true">
-                          “
-                        </span>
-                        <span className="flip-quote">{p.pain}</span>
-                      </>
-                    }
-                    back={
-                      <>
-                        <span className="flip-title">
-                          {block ? <Icon name={block.icon} size={20} /> : null} {block?.name}
-                        </span>
-                        <span className="flip-quote">{p.fix}</span>
-                      </>
-                    }
-                  />
-                );
-              })}
-            </div>
+            <SectionHead id="day-title" title={`A day in your ${ind.place}.`} sub="An example. Under each moment is the part that does the work." />
+            <DayLine day={ind.day} />
           </div>
         </section>
 
-        <section className="section surface-2" id="stack" aria-labelledby="stack-title">
-          <div className="container ind-stack">
-            <div>
-              <SectionHead kicker="Starting stack" id="stack-title" title={`A typical starting stack for ${ind.howNoun}.`} sub="A starting point — we tailor from here." />
-              <ul className="ind-stack-links">
-                {ind.stack.map((b) => {
-                  const block = getBlock(b)!;
-                  return (
-                    <li key={b}>
-                      <Link href={`/systems/${b}`}>
-                        <Icon name={block.icon} size={20} />
-                        <span>
-                          <strong>{block.name}</strong> {glossify(block.becomes)}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            <BlockStack highlight={ind.stack} label={`Blocks ${ind.howNoun} usually starts with`} />
-          </div>
-        </section>
+        <Section id="stack" title={`What ${ind.howNoun} usually starts with`} tone="mist" lead={plan ? <>Usually the <Link href={`/pricing/${plan.slug}`}>{plan.name} plan</Link>, {plan.monthly} a month. We change the parts to fit you.</> : "We change the parts to fit you."}>
+          <ul className={`st is-${ind.stack.length}`}>
+            {ind.stack.map((b) => {
+              const block = getBlock(b)!;
+              return <li key={b}><Link href={`/systems/${b}`}><Icon name={block.icon} size={46} /><strong>{block.name}</strong><span>{block.becomes}</span></Link></li>;
+            })}
+          </ul>
+        </Section>
 
         {channel ? (
-          <section className="section ind-burst" id="rent-own" aria-labelledby="ro-title">
-            <div className="container">
-              <SectionHead kicker="Rent + Own" id="ro-title" title="Keep the apps for new customers. Own the channel for regulars." />
-              <div className="ro-logos" aria-label="Apps we work alongside">
-                <span>Works alongside</span>
-                {ind.marketplaces.map((m) => {
-                  const logo = getLogo(m);
-                  return logo ? <LogoChip key={m} logo={logo} showNote={false} /> : null;
-                })}
-              </div>
-              <RentOwnStepper set={channel} />
+          <Section id="rent-own" title={ind.channel === "export" ? "Keep the marketplace for retail. Keep more from direct buyers." : perOrder ? "Keep the apps for new customers. Keep more from regulars." : "Pay for new people. Not for people who know you."} lead={channel.keep}>
+            <div className="ro-logos" aria-label="Apps we work alongside">
+              <span>Works alongside</span>
+              {ind.marketplaces.map((m) => {
+                const logo = getLogo(m);
+                return logo ? <LogoChip key={m} logo={logo} showNote={false} /> : null;
+              })}
             </div>
-          </section>
+            {perOrder ? <KeepOrder abroad={ind.channel === "export"} app={channel.rentLabel} own={channel.ownLabel} /> : <KeepEnquiry app={channel.rentLabel} own={channel.ownLabel} />}
+            <ul className="km-own">{channel.own.map((o) => <li key={o}><Check size={22} strokeWidth={2.8} aria-hidden="true" />{o}</li>)}</ul>
+          </Section>
         ) : null}
 
-        <section className="section" id="local" aria-labelledby="local-title">
-          <div className="container local-tile">
-            <div className="local-art" aria-hidden="true">
-              <MapPinCard className="local-map" />
-              <SearchResultMock query={ind.nearMe} className="local-search" />
-            </div>
-            <div>
-              <SectionHead kicker="Get found" id="local-title" title={`Be found for “${ind.nearMe}”.`} sub="Google Business Profile, maps, reviews and city pages — set up properly, then kept up to date." />
-              <Link href="/marketing/local" className="text-link">
-                How Reach Local works <Arw />
-              </Link>
-            </div>
+        <Section id="local" title={`Be found for “${ind.nearMe}”`} tone="mist" lead={<>On the map and in AI answers. Nobody can promise a mention. <Link href="/marketing/local">How the map works</Link> and <Link href="/marketing/ai-visibility">how AI answers work</Link>.</>}>
+          <div className="city-try" id="ai">
+            <LocalView trade={ind.slug} />
+            <AiView trade={ind.slug} />
           </div>
-        </section>
+        </Section>
 
-        <section className="section surface-2" id="prototype" aria-labelledby="proto-title">
-          <div className="container">
-            <SectionHead kicker="Prototype Room" id="proto-title" title={own.length ? `We've already built for ${ind.label}.` : "Start from something that already works."} sub="Concept views only. Ask on WhatsApp and we'll walk you through it — then rebuild it around you." />
-            <div className="proto-row">
-              {protos.map((p) => (
-                <PrototypeTeaser key={p.slug} proto={p} />
-              ))}
-            </div>
-            <div className="center-cta">
-              <WhatsAppCTA message={waPrototypes(ind.waLabel)} context="industry-prototypes" variant="ghost" label={own.length ? `Show me the ${ind.place} prototype` : "Show me a prototype like this"} />
-            </div>
-          </div>
-        </section>
-
-        <section className="section" id="faq" aria-labelledby="faq-title">
-          <div className="container narrow">
-            <SectionHead kicker="Poochho — ask us" id="faq-title" title={`${ind.name}: questions, answered.`} />
-            <FaqList items={ind.faqs.map((f, i) => ({ key: `${ind.slug}-${i}`, q: f.q, a: f.a, category: "custom" as const }))} />
-          </div>
-        </section>
+        <Section id="faq" title="Questions owners ask" side>
+          <FaqList items={ind.faqs.map((f, i) => ({ key: `${ind.slug}-${i}`, q: f.q, a: f.a, category: "custom" as const }))} />
+        </Section>
       </div>
     </Layout>
   );

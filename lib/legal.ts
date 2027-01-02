@@ -27,7 +27,7 @@ export const terms: LegalDocData = {
     {
       heading: "What we provide",
       body: [
-        "We build, host and maintain software for your business — websites, stores, payments, WhatsApp systems, CRM/ERP, dashboards and integrations — and provide registrations, strategy and marketing services where agreed.",
+        "We build, host and maintain software for your business (websites, stores, payments, WhatsApp systems, CRM/ERP, dashboards and integrations) and provide registrations, strategy and marketing services where agreed.",
         "What we'll deliver, and its price, is set out in a written scope you approve before any payment.",
       ],
     },
@@ -41,7 +41,7 @@ export const terms: LegalDocData = {
     },
     {
       heading: "Limits and add-ons",
-      body: ["Each stage has limits (users, products, locations). Orders, bookings and customers are never capped. When you reach 80% of a limit we message you with the options — an add-on or the next stage — and which is cheaper. Nothing extra is charged without your OK."],
+      body: ["Each stage has limits (users, products, locations). Orders, bookings and customers are never capped. When you reach 80% of a limit we message you with the options, an add-on or the next stage, and which is cheaper. Nothing extra is charged without your OK."],
     },
     {
       heading: "Changing or stopping your plan",
@@ -59,7 +59,7 @@ export const terms: LegalDocData = {
     },
     {
       heading: "Costs billed by others",
-      body: ["Payment gateway fees, WhatsApp conversation charges, software licences, government fees, ad spend and domain renewals are billed by those providers, not included in our fees."],
+      body: ["Payment gateway fees, WhatsApp message charges, software licences, government fees, ad spend and domain renewals are billed by those providers, not included in our fees."],
     },
     {
       heading: "Your part",
@@ -115,7 +115,7 @@ export const privacy: LegalDocData = {
     {
       heading: "Who else sees it",
       body: [
-        "Service providers who help us run the work — website hosting, WhatsApp, payment gateways and the software tools in your scope — under their own data protection terms.",
+        "Service providers who help us run the work (website hosting, WhatsApp, payment gateways and the software tools in your scope) under their own data protection terms.",
         "Government portals, when we file a registration you asked for. We never sell your data.",
       ],
     },
@@ -153,7 +153,7 @@ export const refund: LegalDocData = {
       heading: "When fees aren't refunded",
       body: [
         "Setup fees and monthly fees pay for work and running costs. Once that work has started or that month has begun, they aren't refunded.",
-        "A quiet month after launch, or results that didn't meet hopes, is not a reason for a refund — we don't guarantee rankings, mentions or sales.",
+        "A quiet month after launch, or results that didn't meet hopes, is not a reason for a refund. We don't guarantee rankings, mentions or sales.",
       ],
     },
     {

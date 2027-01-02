@@ -1,7 +1,7 @@
 /**
  * Blog categories (content-plan §9.14) and cover recipes (§17.4).
  * Post → category lives on each post in lib/posts.ts.
- * Covers are generated SVG (components/svg/BlogCover.tsx) — no photos.
+ * Each guide shows a photo from lib/photos.ts (topicPhoto).
  */
 export type BlogCategorySlug =
   | "start"
@@ -21,17 +21,19 @@ export type BlogCategory = {
   /** Ink for icons and text on that background. */
   ink: string;
   icons: string[];
+  /** The deep colour of its tiles (`hue-*`). */
+  hue: "blue" | "teal" | "indigo" | "steel" | "slate";
 };
 
 export const blogCategories: BlogCategory[] = [
-  { slug: "start", name: "Start a business", bg: "#FF6B00", ink: "#FFFFFF", icons: ["custom:kirana", "Key", "Plant"] },
-  { slug: "payments", name: "Payments", bg: "#007373", ink: "#FFFFFF", icons: ["DeviceMobile", "custom:upi-arrow", "custom:rupee-coin"] },
-  { slug: "whatsapp", name: "WhatsApp", bg: "#3D6B0C", ink: "#FFFFFF", icons: ["ChatCircleDots", "ChatsCircle", "ChatCircleDots"] },
-  { slug: "get-found", name: "Get found", bg: "#E6007E", ink: "#FFFFFF", icons: ["MapPin", "Storefront"] },
-  { slug: "rent-own", name: "Rent + Own", bg: "#2B1E6B", ink: "#FFFFFF", icons: ["Key", "custom:kirana", "SquaresFour"] },
-  { slug: "costs-gst", name: "Costs & GST", bg: "#FFB400", ink: "#1B1030", icons: ["Calculator", "custom:gst-stamp", "Receipt"] },
-  { slug: "custom", name: "Custom vs template", bg: "#B8005F", ink: "#FFFFFF", icons: ["custom:tailor-tape", "Storefront"] },
-  { slug: "ai-search", name: "AI & search", bg: "#2B1E6B", ink: "#FFFFFF", icons: ["Sparkle", "ChatCircleDots", "MagnifyingGlass"] },
+  { slug: "start", name: "Start a business", bg: "#24527A", ink: "#FFFFFF", icons: ["custom:kirana", "Key", "Plant"], hue: "steel" },
+  { slug: "payments", name: "Payments", bg: "#1D5F63", ink: "#FFFFFF", icons: ["DeviceMobile", "custom:upi-arrow", "custom:rupee-coin"], hue: "teal" },
+  { slug: "whatsapp", name: "WhatsApp", bg: "#1D5F63", ink: "#FFFFFF", icons: ["ChatCircleDots", "ChatsCircle", "ChatCircleDots"], hue: "indigo" },
+  { slug: "get-found", name: "Get found", bg: "#1F45C9", ink: "#FFFFFF", icons: ["MapPin", "Storefront"], hue: "blue" },
+  { slug: "rent-own", name: "Rent + Own", bg: "#0F1C3F", ink: "#FFFFFF", icons: ["Key", "custom:kirana", "SquaresFour"], hue: "slate" },
+  { slug: "costs-gst", name: "Costs & GST", bg: "#34435F", ink: "#FFFFFF", icons: ["Calculator", "custom:gst-stamp", "Receipt"], hue: "steel" },
+  { slug: "custom", name: "Custom vs template", bg: "#1F45C9", ink: "#FFFFFF", icons: ["custom:tailor-tape", "Storefront"], hue: "teal" },
+  { slug: "ai-search", name: "AI & search", bg: "#0F1C3F", ink: "#FFFFFF", icons: ["Sparkle", "ChatCircleDots", "MagnifyingGlass"], hue: "indigo" },
 ];
 
 export function getCategory(slug: BlogCategorySlug) {

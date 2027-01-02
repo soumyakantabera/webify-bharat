@@ -22,16 +22,6 @@ export type BlockGroup = "sell" | "talk" | "run" | "see";
 /** Filter chips on the Systems hub (content-plan §9.6). */
 export type BlockFilter = "sell" | "pay" | "talk" | "track" | "comply" | "connect";
 
-export const BLOCK_FILTERS: { id: BlockFilter | "all"; label: string }[] = [
-  { id: "all", label: "All" },
-  { id: "sell", label: "Sell" },
-  { id: "pay", label: "Get paid" },
-  { id: "talk", label: "Talk" },
-  { id: "track", label: "Track" },
-  { id: "comply", label: "Comply" },
-  { id: "connect", label: "Connect" },
-];
-
 export type Block = {
   slug: BlockSlug;
   name: string;
@@ -52,7 +42,7 @@ export type Block = {
   /** Key into lib/channels.ts. */
   channelSlug?: string;
   includedFrom?: "starter" | "business" | "command";
-  /** Image slot id from lib/images.ts. */
+  /** Image slot id. */
   photo: string;
   /** Signature SVG component name (§6.10). */
   svg: string;
@@ -64,13 +54,6 @@ export type Block = {
   pricing: { included: string; addon?: { slug: string; on: string } };
   faqs: { q: string; a: string }[];
 };
-
-export const BLOCK_GROUPS: { id: BlockGroup; label: string; slugs: BlockSlug[] }[] = [
-  { id: "sell", label: "Sell & get paid", slugs: ["site", "store", "pay"] },
-  { id: "talk", label: "Talk", slugs: ["chat"] },
-  { id: "run", label: "Run the business", slugs: ["desk", "team", "workspace", "ledger", "file"] },
-  { id: "see", label: "See & connect", slugs: ["pulse", "connect"] },
-];
 
 export const blocks: Block[] = [
   {
@@ -100,8 +83,8 @@ export const blocks: Block[] = [
     related: ["store", "chat", "pulse"],
     pricing: { included: "Included in every plan, from Starter" },
     faqs: [
-      { q: "Is the website a template?", a: "No. It's designed for your business, your customers and your brand — even when we start from one of our tested prototypes." },
-      { q: "Can I change things myself?", a: "Small changes are covered by the change hours in your monthly plan — just message us on WhatsApp. If you update often (menus, offers, prices), we can build you a simple editing screen." },
+      { q: "Is the website a template?", a: "No. It's designed for your business, your customers and your brand, even when we start from one of our tested prototypes." },
+      { q: "Can I change things myself?", a: "Small changes are covered by the change hours in your monthly plan. Just message us on WhatsApp. If you update often (menus, offers, prices), we can build you a simple editing screen." },
       { q: "Will it show up on Google?", a: "Every plan includes the SEO and AI-ready basics and your Google Business Profile. Rankings take time and no one can honestly guarantee them; Reach Search is the ongoing work if you want it." },
     ],
   },
@@ -196,8 +179,8 @@ export const blocks: Block[] = [
     related: ["site", "desk", "pay"],
     pricing: { included: "WhatsApp Business API included from Business", addon: { slug: "wa-api", on: "Starter" } },
     faqs: [
-      { q: "Will it use my existing number?", a: "Yes — your number, not ours. Moving a number to the WhatsApp Business API changes how it works in the regular app, so we explain exactly what changes before we move it." },
-      { q: "Are WhatsApp messages free?", a: "WhatsApp's conversation charges are billed separately by Meta or the provider, not by us." },
+      { q: "Will it use my existing number?", a: "Yes. Your number, not ours. Moving a number to the WhatsApp Business API changes how it works in the regular app, so we explain exactly what changes before we move it." },
+      { q: "Are WhatsApp messages free?", a: "Meta or its partner bills message charges separately, not us." },
       { q: "Can a person still reply?", a: "Always. Automations handle the routine questions and hand anything unusual to you or your staff." },
     ],
   },
@@ -228,8 +211,8 @@ export const blocks: Block[] = [
     related: ["desk", "ledger", "connect"],
     pricing: { included: "Basic dashboard from Business, advanced on Command, custom on Custom" },
     faqs: [
-      { q: "What numbers will I see?", a: "The three to five numbers you actually ask about — for example enquiries, collections and what's stuck. We agree them in your written scope." },
-      { q: "Where does the data come from?", a: "From your own system — orders, payments and WhatsApp — so you don't have to type anything twice." },
+      { q: "What numbers will I see?", a: "The three to five numbers you actually ask about: enquiries, collections and what's stuck, for example. We agree them in your written scope." },
+      { q: "Where does the data come from?", a: "From your own system (orders, payments and WhatsApp), so you don't have to type anything twice." },
       { q: "Do I need Desk or Ledger first?", a: "No. Pulse can start with what you have and grow as you add blocks." },
     ],
   },
@@ -260,7 +243,7 @@ export const blocks: Block[] = [
     related: ["pay", "connect", "file"],
     pricing: { included: "Included in Command", addon: { slug: "ledger", on: "Business" } },
     faqs: [
-      { q: "Do you replace my CA?", a: "No. We work alongside your CA. Ledger gives them clean records — an invoice for every payment — so filing isn't a reconstruction." },
+      { q: "Do you replace my CA?", a: "No. We work alongside your CA. Ledger gives them clean records, with an invoice for every payment, so filing isn't a reconstruction." },
       { q: "Does it work with Tally?", a: "Yes. With Webify Connect, invoices and payments can flow into Tally or Zoho Books." },
       { q: "Which plan includes it?", a: "Command includes it. On Business it's a monthly add-on." },
     ],
@@ -272,7 +255,7 @@ export const blocks: Block[] = [
     colour: "--marigold",
     icon: "custom:stamp",
     group: "run",
-    becomes: "Registrations — we file them for you",
+    becomes: "Registrations: we file them for you",
     oneLiner: "Built for you to get legal before you get loud.",
     example: "GST, Udyam, IEC filed by us; UK VAT & EU IOSS coordinated with a registered overseas agent/intermediary.",
     headline: "Get legal before you get loud.",
@@ -292,7 +275,7 @@ export const blocks: Block[] = [
     pricing: { included: "Our GST and Udyam filing fee is included in Business; Command adds IEC" },
     faqs: [
       { q: "Who actually files the registration?", a: "We do, using documents and one-time passwords you share. Government fees are paid in your name." },
-      { q: "What do filings cost on their own?", a: "Our fee and the government fee are always separate lines — see the registrations page for each filing. Clients on a monthly plan pay a lower filing fee." },
+      { q: "What do filings cost on their own?", a: "Our fee and the government fee are always separate lines. See the registrations page for each filing. Clients on a monthly plan pay a lower filing fee." },
       { q: "Can you do UK VAT or EU IOSS?", a: "We coordinate them with a registered overseas agent or intermediary. They're quoted per case, and the agent's fees are separate." },
     ],
   },
@@ -303,7 +286,7 @@ export const blocks: Block[] = [
     colour: "--indigo",
     icon: "Kanban",
     group: "run",
-    becomes: "Your CRM or ERP — leads, customers, orders, stock, follow-ups",
+    becomes: "Your CRM or ERP: leads, customers, orders, stock, follow-ups",
     oneLiner: "Built for you to track every lead, order and follow-up your way.",
     example: "Coaching: admissions pipeline. Manufacturer: orders, production and dispatch.",
     headline: "A CRM or ERP that works the way you do.",
@@ -322,7 +305,7 @@ export const blocks: Block[] = [
     related: ["team", "chat", "pulse"],
     pricing: { included: "Desk Lite from Business; full CRM/ERP on Command", addon: { slug: "desk-lite", on: "Starter" } },
     faqs: [
-      { q: "Custom, or Zoho / Odoo?", a: "Whichever fits. We build custom, adapt our prototype, or configure Odoo or Zoho — and tell you the licence costs up front." },
+      { q: "Custom, or Zoho / Odoo?", a: "Whichever fits. We build custom, adapt our prototype, or configure Odoo or Zoho, and tell you the licence costs up front." },
       { q: "Can you move my Excel or Tally data in?", a: "Yes. Data migration is a one-time add-on, quoted on the size of your data." },
       { q: "Can staff see only their own leads?", a: "Yes. Role-based access is part of every Desk build." },
     ],
@@ -354,7 +337,7 @@ export const blocks: Block[] = [
     pricing: { included: "Included in Command", addon: { slug: "team", on: "Business" } },
     faqs: [
       { q: "Can staff see only what they need?", a: "Yes. Each role sees only its own data and screens; the owner sees everything." },
-      { q: "What happens when someone leaves?", a: "Their login is switched off the same day — by you, or by us on WhatsApp — and their records stay with the business." },
+      { q: "What happens when someone leaves?", a: "Their login is switched off the same day, by you or by us on WhatsApp, and their records stay with the business." },
       { q: "Does it handle attendance and leave?", a: "Yes, along with tasks and documents. We include only what your team will actually use." },
     ],
   },
@@ -384,7 +367,7 @@ export const blocks: Block[] = [
     related: ["team", "site", "connect"],
     pricing: { included: "Business email setup is ₹0 in every plan; licences are billed by Google or Microsoft" },
     faqs: [
-      { q: "Google Workspace or Microsoft 365?", a: "Whichever fits how you work — or our own stack if you don't need either. Licences are billed by Google or Microsoft." },
+      { q: "Google Workspace or Microsoft 365?", a: "Whichever fits how you work, or our own stack if you don't need either. Licences are billed by Google or Microsoft." },
       { q: "Can you move my old Gmail?", a: "Yes. Mailbox migration is a small one-time add-on per mailbox." },
       { q: "Will staff get their own email?", a: "Yes, on your domain, with shared drives and calendars set up by team." },
     ],
@@ -421,8 +404,6 @@ export const blocks: Block[] = [
     ],
   },
 ];
-
-export const BLOCK_REPEAT_LINE = "Eleven blocks. Endless combinations. One is yours.";
 
 export function getBlock(slug: string) {
   return blocks.find((b) => b.slug === slug);

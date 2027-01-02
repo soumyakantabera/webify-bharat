@@ -1,19 +1,21 @@
 import type { Metadata } from "next";
+import { Check } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Layout from "@/components/Layout";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { BlockTile } from "@/components/blocks";
 import { BlogCard } from "@/components/blog";
+import { POST_SAMPLE } from "@/components/blog/PostSample";
 import { ReadingProgress } from "@/components/blog/ReadingProgress";
 import { FaqList } from "@/components/FaqList";
 import { BreadcrumbLd, LdScript, SITE_URL } from "@/components/SeoLd";
-import { BlogCover } from "@/components/svg/BlogCover";
-import { SectionHead } from "@/components/tiles";
+import { Section } from "@/components/site/sections";
+import { PageHero } from "@/components/tiles";
+import { slugOf } from "@/lib/anchor";
 import { getBlock } from "@/lib/blocks";
 import { getCategory } from "@/lib/blog-categories";
 import { pageMetadata } from "@/lib/page-seo";
-import { getPost, publishedPosts, readMinutes, relatedPosts } from "@/lib/posts";
+import { getPost, postPhoto, publishedPosts, readMinutes, relatedPosts } from "@/lib/posts";
 import { waPost } from "@/lib/wa";
 
 export const dynamicParams = false;
@@ -27,19 +29,13 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return pageMetadata(`blog:${slug}`);
 }
 
-const anchor = (s: string) =>
-  s
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-|-$/g, "");
-
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
   const cat = getCategory(post.category);
   const block = getBlock(post.block)!;
-  const ctaAt = Math.max(1, Math.round(post.sections.length * 0.4));
+  const sample = POST_SAMPLE[post.slug];
   const message = waPost(post.title);
   const article = {
     "@context": "https://schema.org",
@@ -57,91 +53,63 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   };
 
   return (
-    <Layout cta={{ title: "Have a question about this? Ask us on WhatsApp.", message, label: "Ask about this", webu: "thinking" }}>
+    <Layout cta={{ title: "Have a question about this? Ask us on WhatsApp.", message, label: "Ask about this" }}>
       <ReadingProgress />
       <LdScript data={article} />
       <BreadcrumbLd seoKey={`blog:${post.slug}`} />
 
-      <header className="post-hero" style={{ ["--cat" as string]: cat.bg }}>
-        <div className="container post-hero-grid">
-          <div>
-            <p className="kicker">
-              <Link href={`/blog?topic=${cat.slug}#all-guides`}>{cat.name}</Link> · <span className="mono">{readMinutes(post)} min read</span>
-            </p>
-            <h1 id="page-title">{post.title}</h1>
-            <p className="hero-sub">{post.excerpt}</p>
-            <div className="hero-actions">
-              <WhatsAppCTA message={message} context="hero" variant="ghost" label="Ask about this" />
-            </div>
-          </div>
-          <div className="post-cover" aria-hidden="true">
-            <BlogCover category={post.category} />
-          </div>
-        </div>
-      </header>
+      <PageHero
+        photo={postPhoto(post)}
+        title={post.title}
+        sub={post.excerpt}
+        cta={<WhatsAppCTA message={message} context="hero" label="Ask about this" />}
+        chips={<p className="hero-note"><Link href={`/blog?topic=${cat.slug}#all-guides`}>{cat.name}</Link><span>{readMinutes(post)} min read</span><span>Updated {new Date(post.updated).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}</span></p>}
+      />
 
-      <div className="container post-layout">
-        <aside className="post-toc" aria-label="On this page">
-          <p className="post-toc-title">On this page</p>
+      <div className="nx-wrap ar">
+        <nav className="ar-toc" aria-label="On this page">
+          <p>On this page</p>
           <ol>
-            {post.sections.map((s) => (
-              <li key={s.heading}>
-                <a href={`#${anchor(s.heading)}`}>{s.heading}</a>
-              </li>
-            ))}
-            {post.faqs?.length ? (
-              <li>
-                <a href="#post-faq">Questions</a>
-              </li>
-            ) : null}
+            {post.sections.map((s) => <li key={s.heading}><a href={`#${slugOf(s.heading)}`}>{s.heading}</a></li>)}
+            <li><a href="#try">Try it</a></li>
+            {post.faqs?.length ? <li><a href="#post-faq">Questions</a></li> : null}
           </ol>
-        </aside>
+        </nav>
 
-        <article className="post-body">
-          <div className="tldr" role="note" aria-label="In short">
-            <p className="tldr-title">In short</p>
-            <ul>
-              {post.tldr.map((t) => (
-                <li key={t}>{t}</li>
-              ))}
-            </ul>
+        <article className="ar-body">
+          <div className={`ar-short hue-${cat.hue}`} role="note" aria-label="In short">
+            <h2>In short</h2>
+            <ul>{post.tldr.map((t) => <li key={t}><Check size={22} strokeWidth={2.6} aria-hidden="true" />{t}</li>)}</ul>
           </div>
-          {post.sections.map((s, i) => (
-            <div key={s.heading}>
-              {i === ctaAt ? (
-                <aside className="post-inline-cta" aria-label="Related building block">
-                  <p className="kicker">How we help</p>
-                  <BlockTile block={block} />
-                </aside>
+          {post.sections.map((s) => (
+            <section key={s.heading} id={slugOf(s.heading)}>
+              <h2>{s.heading}</h2>
+              {s.paragraphs.map((p) => <p key={p}>{p}</p>)}
+              {s.table ? (
+                <table>
+                  <thead><tr>{s.table.head.map((h, i) => <th key={i} scope="col">{h || <span className="sr-only">What</span>}</th>)}</tr></thead>
+                  <tbody>{s.table.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => (i ? <td key={i} data-h={s.table!.head.length > 2 ? s.table!.head[i] : undefined}>{c}</td> : <th key={i} scope="row">{c}</th>))}</tr>)}</tbody>
+                </table>
               ) : null}
-              <section id={anchor(s.heading)} aria-labelledby={`${anchor(s.heading)}-h`}>
-                <h2 id={`${anchor(s.heading)}-h`}>{s.heading}</h2>
-                {s.paragraphs.map((p) => (
-                  <p key={p}>{p}</p>
-                ))}
-              </section>
-            </div>
+            </section>
           ))}
+          <section id="try" className="ar-try">
+            <h2>{sample[0]}</h2>
+            {sample[1]}
+            <p>This is part of <Link href={`/systems/${block.slug}`}>{block.name}</Link>, built around how you work.</p>
+          </section>
           {post.faqs?.length ? (
-            <section id="post-faq" aria-labelledby="post-faq-h">
-              <h2 id="post-faq-h">Questions</h2>
+            <section id="post-faq">
+              <h2>Questions</h2>
               <FaqList items={post.faqs.map((f, i) => ({ key: `${post.slug}-${i}`, q: f.q, a: f.a, category: "custom" as const }))} />
             </section>
           ) : null}
-          <p className="post-updated">Last updated {new Date(post.updated).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })}.</p>
         </article>
       </div>
 
-      <section className="section surface-2" id="related" aria-labelledby="related-title">
-        <div className="container">
-          <SectionHead kicker="Keep reading" id="related-title" title="Related guides." />
-          <div className="blog-grid is-three">
-            {relatedPosts(post).map((p) => (
-              <BlogCard key={p.slug} post={p} />
-            ))}
-          </div>
-        </div>
-      </section>
+      <Section id="related" title="Read next" tone="mist">
+        <div className="gg">{relatedPosts(post).map((p) => <div key={p.slug}><BlogCard post={p} /></div>)}</div>
+      </Section>
     </Layout>
   );
 }

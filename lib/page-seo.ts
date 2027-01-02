@@ -42,7 +42,7 @@ function page(
 export const PAGE_SEO: Record<string, PageSeo> = {
   home: page(
     "Own Your Customers: Custom Business Software, All in One | Webify Bharat",
-    "Stop paying apps a cut of every repeat order. One custom system — website, ordering, payments, WhatsApp, CRM and marketing — with your customer list in your name.",
+    "Stop paying apps a cut of every repeat order. One custom system for your website, ordering, payments, WhatsApp, CRM and marketing, with your customer list in your name.",
     "/",
     ["Webify Bharat", "custom software for small business India", "all in one business software India", "one-stop business software", "easy business software for MSME", "own customer data", "direct ordering without commission", "Zomato Swiggy commission alternative", "MSME CRM ERP", "WhatsApp Business API", "website design India", "AI visibility"],
     [],
@@ -50,20 +50,20 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       { term: "What it is", value: "Custom software and marketing for Indian MSMEs, built and run for you" },
       { term: "You own", value: "Domain, brand, content, data and accounts" },
       { term: "Pricing", value: "Setup from ₹5,000, plans from ₹3,000/month, no lock-in" },
-      { term: "Contact", value: "WhatsApp — replies within a few hours, 7 days a week" },
+      { term: "Contact", value: "WhatsApp, replies within a few hours, 7 days a week" },
     ],
   ),
   "what-we-do": page(
-    "One-stop business software & marketing team | What we do",
-    "Strategy, custom software, marketing and care from one team on WhatsApp — instead of juggling five vendors. Compass, the 11 blocks, Reach and Care, explained.",
+    "Websites, online orders, business systems and marketing | Services",
+    "Four services for Indian small businesses, from ₹3,000 a month: website, online orders and payments, a full business system, and marketing. Hosting and support included.",
     "/what-we-do",
     ["what Webify Bharat does", "custom software MSME", "digital strategy India", "SEO and AI visibility"],
     [{ name: "What we do", path: "/what-we-do" }],
     [],
   ),
   organise: page(
-    "Organise your business in one simple system — easy for staff",
-    "Your business already works. We map how you sell, collect and follow up — then build one custom system around it, connected to the tools you already use.",
+    "Organise your business in one simple system, easy for staff",
+    "Your business already works. We map how you sell, collect and follow up, then build one custom system around it, connected to the tools you already use.",
     "/solutions/organise",
     ["custom system for small business", "replace Excel and WhatsApp chaos", "MSME CRM India"],
     [{ name: "Solutions", path: "/solutions/organise" }, { name: "Organise", path: "/solutions/organise" }],
@@ -71,7 +71,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   ),
   launch: page(
     "Launch a new business: registrations, website, payments in one go",
-    "Registrations, brand, website, payments, WhatsApp and books — a new business set up and ready on launch day, with our fee and government fees shown separately.",
+    "Registrations, brand, website, payments, WhatsApp and books: a new business set up and ready on launch day, with our fee and government fees shown separately.",
     "/solutions/launch",
     ["start a business India", "GST Udyam registration help", "new business website and payments"],
     [{ name: "Solutions", path: "/solutions/launch" }, { name: "Launch", path: "/solutions/launch" }],
@@ -79,14 +79,14 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   ),
   grow: page(
     "Grow: more customers, and keep more of what they pay",
-    "Direct ordering, dealer portals, international payments, automation, dashboards and marketing on Google, maps, ads and AI — for businesses already selling.",
+    "Direct ordering, dealer portals, international payments, automation, dashboards and marketing on Google, maps, ads and AI, for businesses already selling.",
     "/solutions/grow",
     ["grow small business online India", "direct ordering restaurant", "dealer portal", "international payments Stripe India"],
     [{ name: "Solutions", path: "/solutions/grow" }, { name: "Grow", path: "/solutions/grow" }],
     [],
   ),
   "how-we-work": page(
-    "How we build your business software — simple, over WhatsApp",
+    "How we build your business software: simple, over WhatsApp",
     "From one WhatsApp message to a live system: free discovery chat, private prototype walkthrough, written scope and price, design, build, launch and monthly care.",
     "/how-we-work",
     ["how Webify Bharat works", "custom website process", "software project process India"],
@@ -102,23 +102,23 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     [],
   ),
   prototypes: page(
-    "Prototype Room: we've already built for businesses like yours",
-    "Eight working prototypes — restaurant ordering, clinic booking, coaching admissions, retail, dealer portal, CRM/ERP, employee portal and exporter payments. Ask on WhatsApp for a walkthrough; your build is customised for your business.",
+    "Try our sample systems: restaurant, clinic and dealer portal",
+    "Place a food order, book a clinic slot or send a dealer order, and see it reach the business. Ask on WhatsApp for a walkthrough closer to your trade.",
     "/prototypes",
     ["software prototype small business", "restaurant ordering demo", "clinic booking demo", "CRM ERP demo India"],
     [{ name: "Prototypes", path: "/prototypes" }],
     [],
   ),
   systems: page(
-    "Custom business software modules — own your customers, not rent them",
-    "Eleven building blocks — website, store, payments, WhatsApp, CRM/ERP, staff portal, email, GST invoicing, registrations, dashboards, integrations — combined into one system for your business.",
+    "Custom business software modules: own your customers, not rent them",
+    "Eleven building blocks (website, store, payments, WhatsApp, CRM/ERP, staff portal, email, GST invoicing, registrations, dashboards, integrations) combined into one system for your business.",
     "/systems",
     ["custom software for small business India", "CRM ERP for MSME", "website and payments setup", "WhatsApp Business API setup"],
     [{ name: "Systems", path: "/systems" }],
     [],
   ),
   strategy: page(
-    "Strategy: Webify Compass — know what to build before you spend",
+    "Webify Compass strategy: know what to build before you spend",
     "Paid strategy sessions, digital audits and roadmaps for Indian MSMEs: build vs buy, Zoho or Odoo vs Google or Microsoft vs custom, with budget ranges. Session ₹5,000, audit ₹15,000, roadmap ₹30,000. Ongoing advisory: year-end statements, profitability, marketing strategy, with a free weekly live meeting.",
     "/strategy",
     ["digital strategy small business India", "Zoho vs Odoo vs custom", "business software roadmap", "profitability consulting MSME", "monthly MIS and annual report"],
@@ -126,7 +126,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     [],
   ),
   marketing: page(
-    "Marketing: get found on Google, maps, ads and AI — Webify Reach",
+    "Marketing: get found on Google, maps, ads and AI with Webify Reach",
     "SEO, Google and Meta ads, local maps listings, AI visibility and WhatsApp campaigns for Indian MSMEs. Honest work, no guaranteed rankings, ad spend paid to the platforms directly.",
     "/marketing",
     ["SEO for small business India", "Google Business Profile management", "AI visibility ChatGPT business", "Meta ads for local business"],
@@ -143,7 +143,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   ),
   pricing: page(
     "Business software pricing: a flat monthly fee, not a cut of every order",
-    "Four stages — Starter, Business, Command and Custom — with clear limits, add-ons and over-limit charges you approve first. Third-party costs shown separately. Estimate your scope and get an exact quote on WhatsApp.",
+    "Four stages (Starter, Business, Command and Custom) with clear limits, add-ons and over-limit charges you approve first. Third-party costs shown separately. Estimate your scope and get an exact quote on WhatsApp.",
     "/pricing",
     ["website and software pricing India", "monthly plan small business software", "CRM pricing India"],
     [{ name: "Pricing", path: "/pricing" }],
@@ -156,7 +156,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   ),
   about: page(
     "About Webify Bharat: custom software, your brand, your data",
-    "Webify Bharat builds and runs custom software for Indian businesses — websites, stores, payments, WhatsApp, CRM/ERP and marketing — fully remote over WhatsApp, from Kolkata.",
+    "Webify Bharat builds and runs custom software for Indian businesses (websites, stores, payments, WhatsApp, CRM/ERP and marketing), fully remote over WhatsApp, from Kolkata.",
     "/about",
     ["about Webify Bharat", "custom software company India", "small business software Kolkata"],
     [{ name: "About", path: "/about" }],
@@ -196,19 +196,19 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   ),
   "registrations-charges": page(
     "Registrations: charges outside our fee",
-    "Government fees, gateway fees, WhatsApp charges, licences and other costs billed by someone else — listed before you pay.",
+    "Government fees, gateway fees, WhatsApp charges, licences and other costs billed by someone else, listed before you pay.",
     "/registrations/charges",
     ["registration government fees", "additional charges"],
     [{ name: "Registrations", path: "/registrations" }, { name: "Charges", path: "/registrations/charges" }],
     [],
   ),
   terms: page("Terms of service", "The terms for Webify Bharat's monthly plans, custom builds, registrations and marketing services, in plain language.", "/terms", ["Webify Bharat terms"], [{ name: "Terms", path: "/terms" }], []),
-  privacy: page("Privacy policy", "What Webify Bharat collects, why, how long we keep it and your rights under India's Digital Personal Data Protection Act — including WhatsApp conversations.", "/privacy", ["Webify Bharat privacy", "DPDP"], [{ name: "Privacy", path: "/privacy" }], []),
+  privacy: page("Privacy policy", "What Webify Bharat collects, why, how long we keep it and your rights under India's Digital Personal Data Protection Act, including WhatsApp conversations.", "/privacy", ["Webify Bharat privacy", "DPDP"], [{ name: "Privacy", path: "/privacy" }], []),
   refund: page("Cancellations and refunds", "How cancelling a monthly plan works, what happens to your data, and when fees can and can't be refunded.", "/refund", ["Webify Bharat refund policy"], [{ name: "Refunds", path: "/refund" }], []),
 };
 
 const ANSWERS: Record<string, string> = {
-  home: "Webify Bharat helps Indian small businesses own their customers instead of renting them from apps and directories: it builds one custom system — website, direct ordering, payments, WhatsApp, billing and marketing — keeps it simple for staff, and runs it every month. The customer list, brand, domain and accounts stay in the client's name, with a full export if they leave.",
+  home: "Webify Bharat helps Indian small businesses own their customers instead of renting them from apps and directories: it builds one custom system (website, direct ordering, payments, WhatsApp, billing and marketing), keeps it simple for staff, and runs it every month. The customer list, brand, domain and accounts stay in the client's name, with a full export if they leave.",
 };
 
 export function getPageSeo(key: string): PageSeo {
@@ -309,22 +309,6 @@ export function getPageSeo(key: string): PageSeo {
 
   const fallback = PAGE_SEO.home;
   return { ...fallback, answer: ANSWERS[key] ?? fallback.answer };
-}
-
-export function seoHead(key: string) {
-  const s = getPageSeo(key);
-  return {
-    meta: [
-      { title: s.title },
-      { name: "description", content: s.description },
-      { name: "keywords", content: s.keywords.join(", ") },
-      { property: "og:title", content: s.title },
-      { property: "og:description", content: s.description },
-      { property: "og:url", content: `${SITE_URL}${s.path}` },
-      { name: "robots", content: "index, follow" },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}${s.path}` }],
-  };
 }
 
 export function pageMetadata(key: string) {

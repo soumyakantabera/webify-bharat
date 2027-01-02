@@ -1,215 +1,64 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { NavLink } from "@/lib/nav";
 
-type Menu = { id: string; label: string; panel: ReactNode; mobile: ReactNode };
-
-function isActive(pathname: string, to: string) {
-  if (to === "/") return pathname === "/";
-  return pathname === to || pathname.startsWith(`${to}/`);
+function current(pathname: string, to: string) {
+  const here = pathname.replace(/\/$/, "");
+  return here === to || here.startsWith(`${to}/`) ? ("page" as const) : undefined;
 }
 
-export default function HeaderClient({
-  logo,
-  ribbon,
-  menus,
-  mainLinks,
-  replyNote,
-  cta,
-  mobileMenu,
-  mobileWa,
-  icons,
-}: {
-  logo: ReactNode;
-  ribbon: ReactNode;
-  menus: Menu[];
-  mainLinks: NavLink[];
-  replyNote: string;
-  cta: ReactNode;
-  /** The full phone menu (server-rendered: photos, icons, chips). */
-  mobileMenu: ReactNode;
-  /** Compact WhatsApp button shown in the phone header. */
-  mobileWa: ReactNode;
-  icons: Record<"menu" | "close" | "caret", ReactNode>;
-}) {
+export default function HeaderClient({ logo, links, more, cta }: { logo: ReactNode; links: NavLink[]; more: NavLink[]; cta: ReactNode }) {
   const pathname = usePathname();
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
-  const [sheet, setSheet] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const progress = useRef<HTMLDivElement>(null);
-  const navRef = useRef<HTMLElement>(null);
-  const hoverTimer = useRef<number | undefined>(undefined);
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
 
-  const closeAll = useCallback(() => {
-    setOpenMenu(null);
-    setSheet(false);
-  }, []);
+  useEffect(() => setOpen(false), [pathname]);
 
-  // Close menus on navigation.
   useEffect(() => {
-    closeAll();
-  }, [pathname, closeAll]);
-
-  // Scroll: shrink header, drive the progress line.
-  useEffect(() => {
-    let raf = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const y = window.scrollY;
-        setScrolled(y > 8);
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        if (progress.current) progress.current.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
-      });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, []);
-
-  // Escape closes; click outside closes desktop menus.
-  useEffect(() => {
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      if (openMenu) {
-        const btn = document.getElementById(`mn-btn-${openMenu}`);
-        setOpenMenu(null);
-        btn?.focus();
-      }
-      if (sheet) setSheet(false);
-    };
-    const onDown = (e: PointerEvent) => {
-      if (openMenu && navRef.current && !navRef.current.contains(e.target as Node)) setOpenMenu(null);
+      setOpen(false);
+      button.current?.focus();
     };
     document.addEventListener("keydown", onKey);
-    document.addEventListener("pointerdown", onDown);
-    return () => {
-      document.removeEventListener("keydown", onKey);
-      document.removeEventListener("pointerdown", onDown);
-    };
-  }, [openMenu, sheet]);
-
-  // Lock page scroll behind the mobile sheet; start the sheet right under the header.
-  useEffect(() => {
-    if (sheet) {
-      const bottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom ?? 0;
-      document.documentElement.style.setProperty("--sheet-top", `${Math.max(0, Math.round(bottom))}px`);
-    }
-    document.body.classList.toggle("nav-open", sheet);
-    return () => document.body.classList.remove("nav-open");
-  }, [sheet]);
-
-  const hoverOpen = (id: string | null) => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    window.clearTimeout(hoverTimer.current);
-    hoverTimer.current = window.setTimeout(() => setOpenMenu(id), id ? 80 : 180);
-  };
-
-  const dismissRibbon = () => {
-    try {
-      localStorage.setItem("wb-ribbon", "off");
-    } catch {
-      /* private mode */
-    }
-    document.documentElement.dataset.ribbon = "off";
-  };
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <>
-      <div className="ribbon" role="region" aria-label="Announcement">
-        <div className="container ribbon-inner">
-          <p>{ribbon}</p>
-          <button type="button" className="ribbon-close" onClick={dismissRibbon} aria-label="Dismiss announcement">
-            {icons.close}
+    <header className="nx-header site-header">
+      <div className="nx-wrap nx-header-row">
+        <Link href="/" className="nx-home" aria-label="Webify Bharat home">
+          {logo}
+        </Link>
+        <nav className="nx-nav" aria-label="Primary">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} aria-current={current(pathname, l.href)}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="nx-header-end">
+          {cta}
+          <button ref={button} type="button" className="nx-burger" aria-expanded={open} aria-controls="nx-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((v) => !v)}>
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <path d={open ? "M4 4l12 12M16 4L4 16" : "M3 6h14M3 14h14"} />
+            </svg>
           </button>
         </div>
       </div>
-
-      <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
-        <div className="container sh-inner">
-          <Link href="/" className="sh-logo" aria-label="Webify Bharat home">
-            {logo}
-          </Link>
-
-          <nav className="sh-nav" aria-label="Primary" ref={navRef}>
-            <ul className="sh-list">
-              {menus.slice(0, 2).map((m) => (
-                <MenuItem key={m.id} menu={m} open={openMenu === m.id} setOpen={setOpenMenu} hoverOpen={hoverOpen} caret={icons.caret} />
-              ))}
-              {mainLinks.map((l) => (
-                <li key={l.href} className="sh-item">
-                  <Link href={l.href} className={`sh-link${isActive(pathname, l.href) ? " is-active" : ""}`} aria-current={isActive(pathname, l.href) ? "page" : undefined}>
-                    {l.label}
-                  </Link>
-                </li>
-              ))}
-              {menus.slice(2).map((m) => (
-                <MenuItem key={m.id} menu={m} open={openMenu === m.id} setOpen={setOpenMenu} hoverOpen={hoverOpen} caret={icons.caret} />
-              ))}
-            </ul>
-          </nav>
-
-          <div className="sh-right">
-            <span className="sh-reply">{replyNote}</span>
-            {cta}
-            <span className="sh-wa-mobile">{mobileWa}</span>
-            <button
-              type="button"
-              className={`sh-burger${sheet ? " is-open" : ""}`}
-              aria-expanded={sheet}
-              aria-controls="mobile-sheet"
-              onClick={() => setSheet((v) => !v)}
-            >
-              {sheet ? icons.close : icons.menu}
-              <span>{sheet ? "Close" : "Menu"}</span>
-            </button>
-          </div>
+      <nav id="nx-menu" className="nx-menu" aria-label="Menu" hidden={!open}>
+        <div className="nx-wrap">
+          {[...links, ...more].map((l) => (
+            <Link key={l.href} href={l.href} aria-current={current(pathname, l.href)} onClick={() => setOpen(false)}>
+              {l.label}
+            </Link>
+          ))}
         </div>
-        <div className="sh-progress" ref={progress} aria-hidden="true" />
-      </header>
-
-      <div id="mobile-sheet" className={`mobile-sheet${sheet ? " is-open" : ""}`} hidden={!sheet}>
-        <nav aria-label="Mobile">{mobileMenu}</nav>
-      </div>
-    </>
-  );
-}
-
-function MenuItem({
-  menu,
-  open,
-  setOpen,
-  hoverOpen,
-  caret,
-}: {
-  menu: Menu;
-  open: boolean;
-  setOpen: (id: string | null) => void;
-  hoverOpen: (id: string | null) => void;
-  caret: ReactNode;
-}) {
-  return (
-    <li className={`sh-item has-menu${open ? " is-open" : ""}`} onPointerEnter={() => hoverOpen(menu.id)} onPointerLeave={() => hoverOpen(null)}>
-      <button
-        type="button"
-        id={`mn-btn-${menu.id}`}
-        className="sh-link sh-menu-btn"
-        aria-expanded={open}
-        aria-controls={`mega-${menu.id}`}
-        onClick={() => setOpen(open ? null : menu.id)}
-      >
-        {menu.label}
-        {caret}
-      </button>
-      <div id={`mega-${menu.id}`} className={`mega mega-${menu.id}`} hidden={!open}>
-        {menu.panel}
-      </div>
-    </li>
+      </nav>
+    </header>
   );
 }

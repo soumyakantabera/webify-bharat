@@ -12,5 +12,5 @@ export function generateStaticParams() {
 export default async function Image({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const reg = getRegistration(slug);
-  return ogImage({ title: `${reg?.name ?? "Your registration"} — filed for you.`, kicker: "Registrations", accent: "indigo" });
+  return ogImage({ title: `${reg?.name ?? "Your registration"}, filed for you.`, kicker: "Registrations", accent: "indigo" });
 }

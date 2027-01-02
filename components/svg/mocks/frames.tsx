@@ -2,25 +2,25 @@ import type { ReactNode } from "react";
 
 /** Shared colours and frames for UI mocks (content-plan §17.3 #10). Generic UI, no third-party branding. */
 export const C = {
-  ink: "#1B1030",
-  ink2: "#4A4458",
-  muted: "#6F6A7A",
-  line: "#E7E2DA",
-  surface: "#FBFAF7",
-  surface2: "#F4F1EA",
-  rani: "#E6007E",
-  haldi: "#FFB400",
-  peacock: "#00A6A6",
-  indigo: "#2B1E6B",
-  marigold: "#FF6B00",
-  mehendi: "#4F8A10",
+  ink: "#0E1628",
+  ink2: "#46536A",
+  muted: "#5A667C",
+  line: "#D3DAE6",
+  surface: "#FFFFFF",
+  surface2: "#F3F5F9",
+  rani: "#1F45C9",
+  haldi: "#E2B04A",
+  peacock: "#1B6B52",
+  indigo: "#0F1C3F",
+  marigold: "#B5482F",
+  mehendi: "#1B6B52",
   wa: "#25D366",
-  raniT: "#FDE6F2",
-  haldiT: "#FFF4D6",
-  peacockT: "#DDF5F5",
-  indigoT: "#ECE9F6",
-  marigoldT: "#FFEBDD",
-  mehendiT: "#E9F2DE",
+  raniT: "#E8EDFB",
+  haldiT: "#FBF3E0",
+  peacockT: "#E4F0EB",
+  indigoT: "#E9ECF4",
+  marigoldT: "#F7EAE6",
+  mehendiT: "#E4F0EB",
 };
 
 /** A grey text placeholder line. */
@@ -73,16 +73,6 @@ export function BrowserBar({ title }: { title: string }) {
       <circle cx="36" cy="12" r="3.5" fill="#B9F6CA" />
       <rect x="60" y="6" width="220" height="12" rx="6" fill="#fff" />
       <Label x={70} y={15} size={8} weight={600} fill={C.muted}>{title}</Label>
-    </g>
-  );
-}
-
-/** "Sample data" chip — mandatory on any mock showing numbers (§13). */
-export function SampleChip({ x, y }: { x: number; y: number }) {
-  return (
-    <g>
-      <rect x={x} y={y} width="62" height="16" rx="8" fill={C.haldiT} stroke={C.haldi} />
-      <Label x={x + 31} y={y + 11} size={8} anchor="middle">Sample data</Label>
     </g>
   );
 }

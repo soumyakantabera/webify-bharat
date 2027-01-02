@@ -1,64 +1,48 @@
+import { KeyRound, MessageCircle, MonitorSmartphone } from "lucide-react";
 import type { Metadata } from "next";
+import Link from "next/link";
+import { CityExplorer } from "@/components/cities/CityExplorer";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
-import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { ArchWindows, Img } from "@/components/collage";
-import { CityExplorer } from "@/components/cities/CityExplorer";
-import { CityTile } from "@/components/cities/CityTile";
+import { Section } from "@/components/site/sections";
 import { IndiaDotMap } from "@/components/svg/IndiaDotMap";
-import { PageHero, SectionHead, StickerCard } from "@/components/tiles";
-import { cities, cityGreeting, CITY_ZONES } from "@/lib/cities";
+import { CitySearch } from "@/components/try/CitySearch";
+import { PageHero } from "@/components/tiles";
+import { WhatsAppCTA } from "@/components/WhatsAppCTA";
+import { cities, CITY_ZONES } from "@/lib/cities";
 import { pageMetadata } from "@/lib/page-seo";
 import { WA_MSG } from "@/lib/wa";
 
 export const metadata: Metadata = pageMetadata("cities");
+const ic = { size: 54, strokeWidth: 2.1, "aria-hidden": true } as const;
 
 export default function CitiesPage() {
-  const banners: Record<string, React.ReactNode> = {
-    all: <Img slot="IMG-C03" mask="rounded" width={900} height={300} />,
-    ...Object.fromEntries(CITY_ZONES.map((z) => [z.id, <Img key={z.id} slot={z.banner} mask="rounded" width={900} height={300} />])),
-  };
-
+  const list = [...cities].sort((a, b) => a.name.localeCompare(b.name));
   return (
-    <Layout cta={{ title: "Wherever you are, we're one WhatsApp away.", message: WA_MSG.default, webu: "scooter" }}>
+    <Layout cta={{ title: "Wherever you are, we're one WhatsApp away.", message: WA_MSG.default }}>
       <BreadcrumbLd seoKey={"cities"} />
       <PageHero
-        kicker="Cities"
-        title="From Leh to Port Blair — we build for your business, wherever you are."
-        sub="We work fully remote over WhatsApp — wherever you are. Same team, same process, same prices in every city."
+        photo="IMG-BL04"
+        title="From Leh to Port Blair, same team and same prices."
+        sub="We work over WhatsApp, wherever you are. The steps and the prices are the same in every city."
         cta={<WhatsAppCTA message={WA_MSG.default} context="hero" label="Talk about my business" />}
-        visual={<ArchWindows slots={["IMG-C01", "IMG-C02", "IMG-C05"]} tone="indigo" priority />}
-        tone="indigo"
       />
 
-      <section className="section surface-2" id="find-city" aria-labelledby="find-title">
-        <div className="container">
-          <SectionHead kicker={`${cities.length} cities`} id="find-title" title="Find your city." sub="Pick a region, or hover the map." />
-          <CityExplorer
-            zones={CITY_ZONES.map((z) => ({ id: z.id, label: z.label }))}
-            banners={banners}
-            map={<IndiaDotMap />}
-            items={cities.map((c) => ({ slug: c.slug, zone: c.zone, name: c.name, state: c.state, greeting: cityGreeting(c), node: <CityTile city={c} /> }))}
-          />
-        </div>
-      </section>
+      <Section id="find-city" title="Find your city" tone="mist">
+        <CityExplorer zones={CITY_ZONES.map(({ id, label }) => ({ id, label }))} map={<IndiaDotMap />} items={list.map(({ slug, zone, name, state, hub }) => ({ slug, zone, name, state: state.split(" (")[0], hub }))} />
+      </Section>
 
-      <section className="section" id="remote" aria-labelledby="remote-title">
-        <div className="container">
-          <SectionHead kicker="How remote works" id="remote-title" title="No office visit needed. Ever." align="center" />
-          <div className="sticker-grid is-three">
-            <StickerCard icon="ChatCircleDots" title="WhatsApp first" tone="mehendi">
-              Questions, updates and approvals happen in one chat with the team building your system.
-            </StickerCard>
-            <StickerCard icon="DeviceMobile" title="Screen-share walkthroughs" tone="peacock">
-              We show progress on a short call or video — you don't need a laptop to follow along.
-            </StickerCard>
-            <StickerCard icon="Key" title="Everything in your name" tone="haldi">
-              Domain, accounts and data are yours, wherever you're based.
-            </StickerCard>
-          </div>
+      <Section id="near" title="“Near me” works the same in every city" side lead={<>People search by what they need, then pick from the map. See what a filled-in profile does for you. <Link href="/marketing/local">How we look after it</Link>.</>}>
+        <CitySearch />
+      </Section>
+
+      <Section id="remote" title="No office visit needed" tone="mist">
+        <div className="tl">
+          <article className="hue-teal"><MessageCircle {...ic} /><h3>WhatsApp first</h3><p>Questions, updates and approvals happen in one chat with the team building your system.</p></article>
+          <article className="hue-indigo"><MonitorSmartphone {...ic} /><h3>We show you on a call</h3><p>We show progress on a short call or video. You don&apos;t need a laptop to follow along.</p></article>
+          <article className="hue-steel"><KeyRound {...ic} /><h3>Everything in your name</h3><p>The domain, accounts and data are yours, wherever you are.</p></article>
         </div>
-      </section>
+      </Section>
     </Layout>
   );
 }

@@ -1,15 +1,13 @@
 import { Fragment, type ReactNode } from "react";
-import { ArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight";
-import { ArrowLeft } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
-import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr/ArrowUpRight";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 /**
  * Inline arrow icons that replace the →, ← and ↗ characters in links and
- * running text. Safe in server and client components (direct Phosphor imports).
+ * running text. Safe in server and client components .
  */
 export function Arw({ dir = "right", flow = false }: { dir?: "right" | "left" | "out"; flow?: boolean }) {
   const P = dir === "left" ? ArrowLeft : dir === "out" ? ArrowUpRight : ArrowRight;
-  return <P size="1em" weight="bold" aria-hidden="true" className={`ic-arw ic-arw-${dir}${flow ? " is-flow" : ""}`} />;
+  return <P size="1em" strokeWidth={2} aria-hidden="true" className={`ic-arw ic-arw-${dir}${flow ? " is-flow" : ""}`} />;
 }
 
 /** Turns "Order → invoice → books" into text with arrow icons between the steps. */

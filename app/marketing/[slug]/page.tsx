@@ -1,21 +1,20 @@
-import { Arw } from "@/components/Glyph";
+import { Check, FileText, ChartLine, Search, Wrench } from "lucide-react";
 import type { Metadata } from "next";
-import { glossify } from "@/components/clarity/glossify";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Layout from "@/components/Layout";
 import { BreadcrumbLd } from "@/components/SeoLd";
 import { Icon } from "@/components/Icon";
 import { WhatsAppCTA } from "@/components/WhatsAppCTA";
-import { PhotoUiLayer } from "@/components/collage";
-import { BlockTile, Honeycomb } from "@/components/blocks";
-import { GlossaryChip } from "@/components/clarity";
 import { FaqList } from "@/components/FaqList";
-import { PageHero, SectionHead, StickerCard } from "@/components/tiles";
-import { AdCardMock, AiAnswerMock, BroadcastBubbles, MapPinCard, SearchResultMock } from "@/components/svg/mocks";
+import { Section } from "@/components/site/sections";
+import { LinkTiles } from "@/components/site/Tiles";
+import { PageHero } from "@/components/tiles";
+import { AdsView, AiView, CampaignView, LocalView, ReportView, SearchView } from "@/components/site/views";
 import { getBlock } from "@/lib/blocks";
+import { lower } from "@/lib/lower";
 import { pageMetadata } from "@/lib/page-seo";
-import { getReachService, reachServices, type ReachSlug } from "@/lib/reach";
+import { getReachService, REACH_HUE, REACH_LINE, reachServices, type ReachSlug } from "@/lib/reach";
 
 export const dynamicParams = false;
 
@@ -28,116 +27,64 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return pageMetadata(`reach:${slug}`);
 }
 
-const GLOSS_TERM: Partial<Record<ReachSlug, string>> = { seo: "SEO", ads: "SEM / Ads", "ai-visibility": "AI visibility" };
-const TONE: Record<ReachSlug, string> = { seo: "rani", ads: "marigold", local: "mehendi", "ai-visibility": "rani", campaigns: "marigold" };
 
-function Mock({ slug }: { slug: ReachSlug }) {
-  if (slug === "seo") return <SearchResultMock />;
-  if (slug === "ads") return <AdCardMock />;
-  if (slug === "local") return <MapPinCard />;
-  if (slug === "ai-visibility") return <AiAnswerMock />;
-  return <div className="phone-sm"><BroadcastBubbles /></div>;
+function Sample({ slug }: { slug: ReachSlug }) {
+  if (slug === "seo") return <SearchView kind="kirana" />;
+  if (slug === "ads") return <AdsView />;
+  if (slug === "local") return <LocalView />;
+  if (slug === "ai-visibility") return <AiView />;
+  return <CampaignView />;
 }
 
 const STEPS = [
-  { icon: "MagnifyingGlass", name: "Audit", text: "Where you show up today, and what's in the way." },
-  { icon: "FileText", name: "Plan", text: "A short plan with priorities and a budget, in writing." },
-  { icon: "Wrench", name: "Do", text: "We do the work, month after month." },
-  { icon: "ChartLineUp", name: "Report monthly", text: "What changed, what it brought in, what's next." },
+  { icon: Search, name: "Look", text: "Where you show up today, and what's in the way." },
+  { icon: FileText, name: "Plan", text: "A short plan with priorities and a budget, in writing." },
+  { icon: Wrench, name: "Do the work", text: "Month after month, by people you can message." },
+  { icon: ChartLine, name: "Report", text: "What changed, what it brought in, what's next." },
 ];
 
 export default async function ReachPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const r = getReachService(slug);
   if (!r) notFound();
-  const term = GLOSS_TERM[r.slug];
-  const others = reachServices.filter((o) => o.slug !== r.slug);
   return (
-    <Layout cta={{ title: r.promise, message: r.waMessage, webu: "pointing" }}>
+    <Layout cta={{ title: r.promise, message: r.waMessage }}>
       <BreadcrumbLd seoKey={`reach:${slug}`} />
       <PageHero
-        kicker={r.name}
-        tone={TONE[r.slug]}
         title={r.headline}
-        sub={
-          <>
-            {term ? <GlossaryChip term={term}>{r.kicker}</GlossaryChip> : glossify(r.kicker)}. Honest work, reported every month.
-          </>
-        }
+        sub={`${r.kicker}. Honest work, reported every month.`}
         cta={<WhatsAppCTA message={r.waMessage} context="hero" label={`Talk about ${r.short}`} />}
-        visual={
-          <PhotoUiLayer slot={r.photo} priority stickers={[]}>
-            <div className="sig-art"><Mock slug={r.slug} /></div>
-          </PhotoUiLayer>
-        }
+        visual={<Sample slug={r.slug} />}
       />
 
-      <section className="section" id="why" aria-labelledby="why-title">
-        <div className="container">
-          <SectionHead kicker="Why it matters" id="why-title" title={`Why ${r.short.toLowerCase()} is worth doing.`} />
-          <div className="sticker-grid">
-            {r.why.map((w) => (
-              <StickerCard key={w.title} icon={r.icon} title={w.title} tone={TONE[r.slug]}>{w.text}</StickerCard>
-            ))}
-          </div>
+      <Section id="why" title="Why it's worth doing, and what we do">
+        <div className="wy">
+          <ul>{r.why.map((w) => <li key={w.title}><h3>{w.title}</h3><p>{w.text}</p></li>)}</ul>
+          <article className={`hue-${REACH_HUE[r.slug]}`} id="what">
+            <Icon name={r.icon} size={64} />
+            <h3>What we do for you</h3>
+            <ul>{r.whatWeDo.map((w) => <li key={w}><Check size={20} strokeWidth={2.6} aria-hidden="true" />{w}</li>)}</ul>
+            <p>{r.pricingNote.replace(/^[^:]+: /, "").replace(/^./, (c) => c.toUpperCase())}</p>
+            <Link href="/pricing#reach">All marketing prices</Link>
+          </article>
         </div>
-      </section>
+      </Section>
 
-      <section className="section surface-2" id="what" aria-labelledby="what-title">
-        <div className="container">
-          <SectionHead kicker="What we do" id="what-title" title="The work, in plain words." />
-          <Honeycomb items={r.whatWeDo} accent={r.colour} />
-        </div>
-      </section>
+      <Section id="how" title="How each month goes" tone="navy" lead={r.caveat}>
+        <ol className="nx-steps is-4">{STEPS.map((s) => <li key={s.name}><s.icon size={42} strokeWidth={2.2} aria-hidden="true" /><h3>{s.name}</h3><p>{s.text}</p></li>)}</ol>
+      </Section>
 
-      <section className="section" id="how" aria-labelledby="how-title">
-        <div className="container">
-          <SectionHead kicker="How it works" id="how-title" title="Audit → plan → do → report monthly." />
-          <ol className="mini-road">
-            {STEPS.map((s, i) => (
-              <li key={s.name}>
-                <span className="mini-road-dot"><Icon name={s.icon} size={20} /></span>
-                <span className="mono">Step {i + 1}</span>
-                <strong>{s.name}</strong>
-                <span>{s.text}</span>
-              </li>
-            ))}
-          </ol>
-          <div className="caveat-box" role="note">
-            <Icon name="ShieldCheck" size={22} />
-            <p><strong>The honest part:</strong> {r.caveat}</p>
-          </div>
-        </div>
-      </section>
+      <Section id="report" title="The report you get" side lead="Tap a week, then a source. Yours carries your own numbers.">
+        <ReportView />
+      </Section>
 
-      <section className="section surface-2" id="related" aria-labelledby="related-title">
-        <div className="container">
-          <SectionHead kicker="Works best with" id="related-title" title="Pairs well with" sub={`Other Reach services: ${others.map((o) => o.short).join(", ")}.`} />
-          <div className="related-grid">
-            {r.related.map((b) => <BlockTile key={b} block={getBlock(b)!} />)}
-          </div>
-          <ul className="reach-chips">
-            {others.map((o) => (
-              <li key={o.slug} style={{ ["--accent" as string]: `var(${o.colour})` }}>
-                <Link href={`/marketing/${o.slug}`}><Icon name={o.icon} size={18} /> {o.short}</Link>
-              </li>
-            ))}
-          </ul>
-          <div className="price-note-box">
-            <Icon name="Tag" size={22} />
-            <div>
-              <strong>{r.pricingNote}</strong> <Link href="/pricing#reach" className="text-link">All Reach plans <Arw /></Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Section id="related" title="Works better together with" tone="mist" lead={<>It also leans on {r.related.map((b, i) => <span key={b}>{i ? " and " : ""}<Link href={`/systems/${b}`}>{lower(getBlock(b)!.becomes).replace(/^A /, "a ")}</Link></span>)}.</>}>
+        <LinkTiles items={reachServices.filter((o) => o.slug !== r.slug).map((o) => ({ href: `/marketing/${o.slug}`, icon: o.icon, name: o.short, text: o.promise, hue: REACH_HUE[o.slug], price: REACH_LINE[o.slug] }))} />
+      </Section>
 
-      <section className="section" id="faq" aria-labelledby="faq-title">
-        <div className="container narrow">
-          <SectionHead kicker="Poochho — ask us" id="faq-title" title={`${r.short}: questions, answered.`} />
-          <FaqList items={r.faqs.map((f, i) => ({ key: `${r.slug}-${i}`, q: f.q, a: f.a, category: "process" as const }))} />
-        </div>
-      </section>
+      <Section id="faq" title="Questions owners ask" side>
+        <FaqList items={r.faqs.map((f, i) => ({ key: `${r.slug}-${i}`, q: f.q, a: f.a, category: "process" as const }))} />
+      </Section>
     </Layout>
   );
 }

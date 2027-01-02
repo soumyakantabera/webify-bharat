@@ -4,7 +4,7 @@ import { ogImage, OG_CONTENT_TYPE, OG_SIZE } from "@/lib/og";
 export const dynamic = "force-static";
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = "Webify Reach — marketing services";
+export const alt = "Webify Reach: marketing services";
 
 export function generateStaticParams() {
   return reachServices.map((s) => ({ slug: s.slug }));

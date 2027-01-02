@@ -1,33 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_URL } from "@/lib/site-url";
-import "./globals.css";
-import "./pricing-ui.css";
-import "./home-pricing.css";
-import "./blog-images.css";
-import "./about-brand.css";
-import "./perf-a11y.css";
-import "./button-anim.css";
-import "./site-motion.css";
-import "./lazy-load.css";
-import "./skeleton.css";
-import "./photo-caption.css";
-import "./claim-panel.css";
-import "./offer-pages.css";
-import "./pro-chart.css";
-import "./color-tiles.css";
-import "./service-grid.css";
-import "./hero-shot.css";
-import "./hero-overlay.css";
-import "./rangoli.css";
-import "./sections.css";
-import "./pillars.css";
-import "./places.css";
-import "./rest.css";
-import "./flat.css";
-import { baloo, jetbrains, manrope } from "./fonts";
+import "./base.css";
+import "./proto.css";
+import "./site.css";
+import { fontVariables } from "./fonts";
 
 export const viewport: Viewport = {
-  themeColor: "#2B1E6B",
+  themeColor: "#0E1628",
   width: "device-width",
   initialScale: 1,
 };
@@ -49,8 +28,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${baloo.variable} ${manrope.variable} ${jetbrains.variable}`}>
-      <body className={manrope.className}>
+    <html lang="en" className={fontVariables}>
+      <body>
         {children}
       </body>
     </html>

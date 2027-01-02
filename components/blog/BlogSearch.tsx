@@ -1,6 +1,8 @@
 "use client";
 
+import { LayoutGrid } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { SearchField } from "@/components/form";
 
 type Item = { slug: string; category: string; text: string; node: ReactNode };
 
@@ -8,7 +10,7 @@ type Item = { slug: string; category: string; text: string; node: ReactNode };
  * Blog search + category chips (§9.14). Filters pre-rendered cards on the
  * client; `?q=` and `?topic=` in the URL pre-fill the search and chip (matches the site's SearchAction).
  */
-export function BlogSearch({ categories, items, empty }: { categories: { slug: string; name: string }[]; items: Item[]; empty: ReactNode }) {
+export function BlogSearch({ categories, items, empty }: { categories: { slug: string; name: string; count: number; icon: ReactNode }[]; items: Item[]; empty: ReactNode }) {
   const [q, setQ] = useState("");
   const [cat, setCat] = useState("all");
   useEffect(() => {
@@ -25,23 +27,17 @@ export function BlogSearch({ categories, items, empty }: { categories: { slug: s
   }, [q, cat, items]);
 
   return (
-    <div className="blog-search">
-      <label className="blog-search-box">
-        <span className="sr-only">Search guides</span>
-        <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search guides — e.g. UPI, WhatsApp, GST" />
-      </label>
-      <div className="filter-chips" role="group" aria-label="Filter by topic">
-        {[{ slug: "all", name: "All" }, ...categories].map((c) => (
-          <button key={c.slug} type="button" className={cat === c.slug ? "is-on" : undefined} aria-pressed={cat === c.slug} onClick={() => setCat(c.slug)}>
-            {c.name}
-          </button>
-        ))}
+    <div className="gs">
+      <SearchField label="Search guides" value={q} onChange={setQ} placeholder="Search guides: UPI, WhatsApp, GST" />
+      <div className="gn" role="group" aria-label="Filter by topic">
+        <button type="button" aria-pressed={cat === "all"} onClick={() => setCat("all")}><LayoutGrid size={30} strokeWidth={2.2} aria-hidden="true" />All<b>{items.length}</b></button>
+        {categories.map((c) => <button key={c.slug} type="button" aria-pressed={cat === c.slug} onClick={() => setCat(c.slug)}>{c.icon}{c.name}<b>{c.count}</b></button>)}
       </div>
       <p className="sr-only" aria-live="polite">
         {shown.length} guides shown
       </p>
       {shown.length ? (
-        <div className="blog-grid">
+        <div className="gg">
           {shown.map((i) => (
             <div key={i.slug}>{i.node}</div>
           ))}

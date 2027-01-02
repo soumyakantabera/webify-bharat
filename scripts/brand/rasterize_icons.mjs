@@ -3,7 +3,7 @@
  * Run after build_logos.py: node scripts/brand/rasterize_icons.mjs
  * Uses Playwright's Chromium (preinstalled in the dev container).
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
@@ -18,8 +18,8 @@ try {
 const root = resolve(import.meta.dirname, "../..");
 const read = (p) => readFileSync(resolve(root, p), "utf8");
 const jobs = [
-  { svg: "app/icon.svg", out: "public/favicon-16.png", size: 16 },
-  { svg: "app/icon.svg", out: "public/favicon-32.png", size: 32 },
+  { svg: "scripts/brand/favicon-small.svg", out: "public/favicon-16.png", size: 16 },
+  { svg: "scripts/brand/favicon-small.svg", out: "public/favicon-32.png", size: 32 },
   { svg: "app/icon.svg", out: "public/favicon-48.png", size: 48 },
   { svg: "app/icon.svg", out: "public/icon-192.png", size: 192 },
   { svg: "app/icon.svg", out: "public/icon-512.png", size: 512 },
@@ -28,7 +28,7 @@ const jobs = [
   { svg: "scripts/brand/apple.svg", out: "public/apple-touch-icon.png", size: 180 },
 ];
 
-const browser = await playwright.chromium.launch();
+const browser = await playwright.chromium.launch(existsSync("/opt/pw-browsers/chromium") ? { executablePath: "/opt/pw-browsers/chromium" } : {});
 const page = await browser.newPage();
 for (const job of jobs) {
   await page.setViewportSize({ width: job.size, height: job.size });

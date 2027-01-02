@@ -129,10 +129,3 @@ export const trades: Trade[] = [
     grow: ["Onboard new staff in minutes", "Access removed the day someone leaves", "One dashboard for the owner"],
   },
 ];
-
-/** Tabs used by the Organise and Grow showcases (§9.2 #5). */
-export const SHOWCASE_TRADES = ["kirana", "clinic", "restaurant", "manufacturer", "coaching"];
-
-export function getTrade(slug: string) {
-  return trades.find((t) => t.slug === slug);
-}

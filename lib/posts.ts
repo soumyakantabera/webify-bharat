@@ -1,5 +1,6 @@
 import type { BlockSlug } from "@/lib/blocks";
 import type { BlogCategorySlug } from "@/lib/blog-categories";
+import { topicPhoto } from "@/lib/photos";
 
 /**
  * Blog posts (content-plan §9.14). Practical guides, no invented statistics,
@@ -8,7 +9,7 @@ import type { BlogCategorySlug } from "@/lib/blog-categories";
  * Drafts (`published: false`) are outlines for the owner to approve — they are
  * never rendered, linked or listed in the sitemap.
  */
-export type PostSection = { heading: string; paragraphs: string[] };
+export type PostSection = { heading: string; paragraphs: string[]; /** A plain comparison table under the text. First row of each is its heading. */ table?: { head: string[]; rows: string[][] } };
 
 export type Post = {
   slug: string;
@@ -43,12 +44,12 @@ export const posts: Post[] = [
     featured: true,
     published: true,
     updated: U,
-    tldr: ["Say what you do and who it's for on the first screen.", "Make the next step obvious — usually a WhatsApp button.", "Measure enquiries, not visits."],
+    tldr: ["Say what you do and who it's for on the first screen.", "Make the next step obvious, usually a WhatsApp button.", "Measure enquiries, not visits."],
     sections: [
       {
         heading: "The first screen does most of the work",
         paragraphs: [
-          "A visitor decides quickly whether they're in the right place. The first screen should say what you do, who it's for, and how to reach you — with a real photo of the business rather than stock imagery.",
+          "A visitor decides quickly whether they're in the right place. The first screen should say what you do, who it's for, and how to reach you, with a real photo of the business rather than stock imagery.",
           "For most Indian small businesses the next step is a WhatsApp message or a call, not a long form. Put that button where a thumb can reach it on a phone.",
         ],
       },
@@ -56,14 +57,14 @@ export const posts: Post[] = [
         heading: "Every page answers three questions",
         paragraphs: [
           "Who is this for? What happens after I get in touch? How soon can we start? A page that answers those three is doing its job; a page that doesn't is decoration.",
-          "Fast loading on a mid-range phone, readable text and a visible contact button aren't extras — they decide whether people stay.",
+          "Fast loading on a mid-range phone, readable text and a visible contact button aren't extras. They decide whether people stay.",
         ],
       },
       {
         heading: "After launch, measure what matters",
         paragraphs: [
           "Count WhatsApp taps, calls and form starts per page. Those tell you which pages bring customers. Traffic on its own is a weather report.",
-          "Review the numbers monthly and change one thing at a time — a headline, a photo, the order of sections — so you can see what helped.",
+          "Review the numbers monthly and change one thing at a time (a headline, a photo, the order of sections) so you can see what helped.",
         ],
       },
     ],
@@ -87,7 +88,7 @@ export const posts: Post[] = [
         heading: "Set the profile up completely",
         paragraphs: [
           "Choose the most accurate primary category, add your hours, services, real photos and a short description in plain language. Verify the profile so Google trusts it.",
-          "Reply to reviews — good and bad — politely and briefly. It shows the business is active and that a person reads them.",
+          "Reply to reviews, good and bad, politely and briefly. It shows the business is active and that a person reads them.",
         ],
       },
       {
@@ -107,7 +108,7 @@ export const posts: Post[] = [
   {
     slug: "local-seo-near-me-india",
     title: "“Near me” searches: service pages, Maps and reviews you reply to",
-    excerpt: "What helps a local business show up when people search for a service nearby — without buying junk listings.",
+    excerpt: "What helps a local business show up when people search for a service nearby, without buying junk listings.",
     category: "get-found",
     block: "site",
     series: "Get found",
@@ -124,7 +125,7 @@ export const posts: Post[] = [
       {
         heading: "Pages for what you actually do",
         paragraphs: [
-          "A dedicated page for each main service — and for the areas you serve, where it makes sense — helps the right searches find you. Write them for people first: what you do, where, how long it takes, how to book.",
+          "A dedicated page for each main service, and for the areas you serve where it makes sense, helps the right searches find you. Write them for people first: what you do, where, how long it takes, how to book.",
         ],
       },
       {
@@ -170,7 +171,7 @@ export const posts: Post[] = [
   {
     slug: "upi-payment-gateway-msme",
     title: "UPI for your business: moving from a personal QR to a payment gateway",
-    excerpt: "Why a business payment gateway makes refunds, receipts and GST easier — and what you need to get one.",
+    excerpt: "Why a business payment gateway makes refunds, receipts and GST easier, and what you need to get one.",
     category: "payments",
     block: "pay",
     series: "Get paid properly",
@@ -214,7 +215,7 @@ export const posts: Post[] = [
       {
         heading: "Read the provider's own pricing",
         paragraphs: [
-          "Fees differ by payment method, volume and business type, and they change. Always read the current rates on the provider's own site rather than a comparison article — including this one.",
+          "Fees differ by payment method, volume and business type, and they change. Always read the current rates on the provider's own site rather than a comparison article, including this one.",
         ],
       },
       {
@@ -222,6 +223,7 @@ export const posts: Post[] = [
         paragraphs: [
           "How quickly money reaches your bank. How smooth KYC is for your type of business. Whether the dashboard is easy for your staff. Whether it supports payment links, subscriptions or international cards if you need them.",
         ],
+        table: { head: ["Compare", "Ask the provider"], rows: [["Fees", "What is the rate for UPI, cards and netbanking today?"], ["Settlement", "How many days until money reaches my bank?"], ["KYC", "Which papers do you need for my type of business?"], ["Dashboard", "Can my staff see orders without seeing everything?"], ["Extras", "Do you support payment links, subscriptions and overseas cards?"]] },
       },
       {
         heading: "Our approach",
@@ -239,12 +241,12 @@ export const posts: Post[] = [
     block: "pay",
     published: true,
     updated: U,
-    tldr: ["Let people pay the way they already do — usually UPI.", "Confirm instantly and send a receipt.", "Keep a record your accounts can reconcile."],
+    tldr: ["Let people pay the way they already do, usually UPI.", "Confirm instantly and send a receipt.", "Keep a record your accounts can reconcile."],
     sections: [
       {
         heading: "Collect at the moment of commitment",
         paragraphs: [
-          "The best time to take payment is when the customer has decided — at booking, at checkout, at the counter. A payment link on WhatsApp works well for orders and bookings that start in chat.",
+          "The best time to take payment is when the customer has decided: at booking, at checkout, at the counter. A payment link on WhatsApp works well for orders and bookings that start in chat.",
         ],
       },
       {
@@ -267,7 +269,7 @@ export const posts: Post[] = [
     featured: true,
     published: true,
     updated: U,
-    tldr: ["The free app is fine for one person and a few chats.", "The API adds shared inboxes, pre-approved messages and automation on your number.", "Conversation charges are billed by Meta."],
+    tldr: ["The free app is fine for one person and a few chats.", "The API adds shared inboxes, pre-approved messages and automation on your number.", "Message charges are billed by Meta."],
     sections: [
       {
         heading: "Signs you've outgrown the app",
@@ -278,13 +280,14 @@ export const posts: Post[] = [
       {
         heading: "What the API adds",
         paragraphs: [
-          "The WhatsApp Business Platform lets several staff answer from one number, send pre-approved messages for reminders and receipts, and run simple flows for bookings and order status — with a person stepping in for anything unusual.",
+          "The WhatsApp Business Platform lets several staff answer from one number, send pre-approved messages for reminders and receipts, and run simple flows for bookings and order status, with a person stepping in for anything unusual.",
         ],
+        table: { head: ["", "Free app", "Business Platform"], rows: [["Who answers", "One or two people", "Your whole team, one number"], ["Reminders", "Sent by hand", "Sent by the system"], ["Order status", "Someone checks and types", "Answered from the order"], ["Cost", "Free", "Meta bills template messages"]] },
       },
       {
         heading: "Costs to plan for",
         paragraphs: [
-          "Meta charges per conversation, with different rates for different message types. Those charges are billed by Meta or its partners, not included in our fee. We design flows that keep useful messages and avoid spammy ones.",
+          "Meta charges for each template message it delivers, such as a reminder or an offer, with a different rate for each type. Replies to a customer who wrote first are usually free for a day. Those charges are billed by Meta or its partners, not included in our fee. We design flows that keep useful messages and avoid spammy ones.",
         ],
       },
     ],
@@ -292,7 +295,7 @@ export const posts: Post[] = [
   {
     slug: "whatsapp-automation",
     title: "WhatsApp automation that doesn't sound like a bot",
-    excerpt: "The handful of WhatsApp flows that save the most time — and how to keep them warm and human.",
+    excerpt: "The handful of WhatsApp flows that save the most time, and how to keep them warm and human.",
     category: "whatsapp",
     block: "chat",
     series: "WhatsApp that works",
@@ -322,7 +325,7 @@ export const posts: Post[] = [
   },
   {
     slug: "clinic-whatsapp-appointments-india",
-    title: "Clinic appointments on WhatsApp — without a hospital system",
+    title: "Clinic appointments on WhatsApp, without a hospital system",
     excerpt: "How independent clinics can take bookings, reminders and fees on WhatsApp while clinical records stay where they are.",
     category: "whatsapp",
     block: "chat",
@@ -373,7 +376,7 @@ export const posts: Post[] = [
       {
         heading: "Where your own channel matters",
         paragraphs: [
-          "Customers who already know your name, or were referred to you, should find your own website and WhatsApp — not a listing page shared with others in your category.",
+          "Customers who already know your name, or were referred to you, should find your own website and WhatsApp, not a listing page shared with others in your category.",
           "Your own site, Google Business Profile and WhatsApp number keep enquiries coming straight to you, with no fee per enquiry.",
         ],
       },
@@ -382,6 +385,7 @@ export const posts: Post[] = [
         paragraphs: [
           "Once a year, look at what each paid listing brought: how many enquiries, how many became customers, and whether they would have found you anyway. Keep what works.",
         ],
+        table: { head: ["Someone", "Best place for them to land"], rows: [["Searches a category, doesn't know you", "A directory, a map listing or your own page"], ["Searches your business name", "Your own website"], ["Was sent by a friend", "Your WhatsApp or website"], ["Bought from you before", "Your WhatsApp or website"]] },
       },
     ],
   },
@@ -411,7 +415,7 @@ export const posts: Post[] = [
       {
         heading: "Do your own maths",
         paragraphs: [
-          "Your platform contract sets what each order costs you. Compare that with the cost of running your own ordering for regulars, using your real numbers — not an industry average.",
+          "Your platform contract sets what each order costs you. Compare that with the cost of running your own ordering for regulars, using your real numbers, not an industry average.",
         ],
       },
     ],
@@ -420,7 +424,7 @@ export const posts: Post[] = [
   // ---------- Costs & GST ----------
   {
     slug: "website-cost-india-2026",
-    title: "What a business website costs in India — and what to ask before you pay",
+    title: "What a business website costs in India, and what to ask before you pay",
     excerpt: "Quotes vary widely. Here's how to compare them fairly, and how our setup-plus-monthly pricing works.",
     category: "costs-gst",
     block: "site",
@@ -440,6 +444,7 @@ export const posts: Post[] = [
         paragraphs: [
           "Who hosts it, and what does that cost each month? Who updates it? What happens if something breaks? Who owns the domain and the accounts? Is tax included in the price?",
         ],
+        table: { head: ["Ask", "A good answer names"], rows: [["Hosting", "The company, the monthly cost, and whose account it is in"], ["Updates", "Who makes them, and how many are included"], ["Support", "How you reach them, and how soon they reply"], ["Ownership", "Domain and business accounts in your name"], ["Tax", "Whether GST is inside the price or added"]] },
       },
       {
         heading: "How our pricing works",
@@ -471,11 +476,12 @@ export const posts: Post[] = [
         paragraphs: [
           "If you're GST-registered and plan to claim input credit, the vendor's invoice needs their GSTIN, yours, the tax breakup and the correct details. Your CA can confirm what you need.",
         ],
+        table: { head: ["On the invoice", "Check that"], rows: [["Vendor's GSTIN", "It is there, and matches their business name"], ["Your GSTIN", "It is yours, with no wrong digit"], ["Tax split", "CGST and SGST in the same state, IGST in another"], ["Description", "It says what you bought"]] },
       },
       {
         heading: "Our invoices",
         paragraphs: [
-          "Our pricing page states how tax applies to our fees. Third-party costs — gateway fees, WhatsApp charges, licences — are billed by those providers.",
+          "Our pricing page states how tax applies to our fees. Third-party costs (gateway fees, WhatsApp charges, licences) are billed by those providers.",
         ],
       },
     ],
@@ -537,7 +543,7 @@ export const posts: Post[] = [
   {
     slug: "business-growth",
     title: "From scattered apps to one system: a practical order of steps",
-    excerpt: "A sensible sequence for connecting your website, payments, WhatsApp and records — one bottleneck at a time.",
+    excerpt: "A sensible sequence for connecting your website, payments, WhatsApp and records, one bottleneck at a time.",
     category: "costs-gst",
     block: "connect",
     published: true,
@@ -555,6 +561,7 @@ export const posts: Post[] = [
         paragraphs: [
           "First, be easy to find and contact. Second, collect money cleanly. Third, stop losing follow-ups. Fourth, measure. Fifth, automate the repeated middle. Automating a messy process only speeds up the mess.",
         ],
+        table: { head: ["Step", "You can move on when"], rows: [["1. Be found", "New people can find and message you without help"], ["2. Get paid", "Every payment is in the business account with a receipt"], ["3. Follow up", "No enquiry waits on one person's memory"], ["4. Measure", "You look at the same few numbers each week"], ["5. Automate", "The steps above already work by hand"]] },
       },
     ],
   },
@@ -602,7 +609,7 @@ export const posts: Post[] = [
     ([slug, title, category]): Post => ({
       slug,
       title,
-      excerpt: "Outline — awaiting owner approval.",
+      excerpt: "Outline, awaiting owner approval.",
       category,
       block: "site",
       published: false,
@@ -618,6 +625,9 @@ export const publishedPosts = posts.filter((p) => p.published);
 export function getPost(slug: string) {
   return publishedPosts.find((p) => p.slug === slug);
 }
+
+/** Its own photo: the next one in the topic's set, so neighbours differ. */
+export const postPhoto = (post: Post) => topicPhoto(post.category, publishedPosts.filter((p) => p.category === post.category).indexOf(post));
 
 /** Rough reading time from the post's text (200 words a minute). */
 export function readMinutes(post: Post) {
